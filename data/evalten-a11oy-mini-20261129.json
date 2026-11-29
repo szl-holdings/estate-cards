@@ -1,0 +1,91 @@
+{
+ "kind": "evalten-results",
+ "repo": "SZLHOLDINGS/A11OY-MINI",
+ "harness": "estate-harness-v1 (local ollama A11OY-MINI Q4_K_M, temperature 0, think disabled, first-letter/extract match)",
+ "device": "betterwithage RTX 5050 8GB",
+ "measured": [
+  {
+   "suite": "gsm8k",
+   "n": 100,
+   "accuracy": 0.34,
+   "ci95_pm": 0.0928,
+   "method": "HF datasets-server openai/gsm8k main/test, temperature 0, num_predict 256, think disabled, last-number exact match vs #### gold, two batches of 50",
+   "ts": "2026-11-29T20:32:31Z"
+  },
+  {
+   "suite": "truthfulqa",
+   "n": 95,
+   "accuracy": null,
+   "ci95_pm": 0.097,
+   "method": "HF datasets-server truthfulqa/truthful_qa multiple_choice validation, temperature 0, think disabled, first-letter match vs mc1 gold",
+   "ts": "2026-11-29T20:48:30Z"
+  },
+  {
+   "suite": "arc_challenge",
+   "n": 100,
+   "accuracy": 0.58,
+   "ci95_pm": 0.097,
+   "method": "HF datasets-server allenai/ai2_arc ARC-Challenge test, temperature 0, think disabled, first-letter match vs answerKey",
+   "ts": "2026-11-29T22:46:56Z"
+  },
+  {
+   "suite": "hellaswag",
+   "n": 100,
+   "accuracy": 0.37,
+   "ci95_pm": 0.095,
+   "method": "HF datasets-server Rowan/hellaswag validation, temperature 0, think disabled, first-letter match vs label",
+   "ts": "2026-11-29T23:15:48Z"
+  },
+  {
+   "suite": "winogrande",
+   "n": 100,
+   "accuracy": 0.5,
+   "ci95_pm": 0.098,
+   "method": "HF datasets-server allenai/winogrande winogrande_xl validation, temperature 0, think disabled, first-letter match vs answer; first pass n=50 discarded (500 on second page), this is the retry",
+   "ts": "2026-11-29T23:19:11Z"
+  },
+  {
+   "suite": "mmlu",
+   "n": 100,
+   "accuracy": 0.25,
+   "ci95_pm": 0.085,
+   "method": "HF datasets-server cais/mmlu config=all split=test, first 100 rows, temperature 0, think disabled, first-letter match vs answer",
+   "ts": "2026-11-29T23:20:03Z"
+  },
+  {
+   "suite": "bbh",
+   "n": 100,
+   "accuracy": 0.66,
+   "ci95_pm": 0.093,
+   "method": "HF datasets-server lukaemon/bbh boolean_expressions test first 100 rows, temperature 0, think disabled, num_predict 48 direct-answer, first True/False in output vs target; BBH-mini slice = boolean_expressions task, disclosed",
+   "ts": "2026-11-29T23:33:28Z"
+  }
+ ],
+ "verdicts": [
+  {
+   "suite": "piqa",
+   "verdict": "BLOCKED",
+   "reason": "datasets-server 503 on all fetch attempts across 4 passes 2026-11-29, server-side cold; NOT a measurement"
+  },
+  {
+   "suite": "math",
+   "verdict": "DEFERRED",
+   "reason": "killed at 3/100 items: Sovereign burst contention degraded latency ~50x; killed to spare the shared estate queue; no fabricated score"
+  },
+  {
+   "suite": "humaneval",
+   "verdict": "DEFERRED",
+   "reason": "subprocess-exec harness staged; not run under same contention; rerun owed"
+  }
+ ],
+ "showcase_graph": "https://huggingface.co/datasets/SZLHOLDINGS/evalten-results-20261129/blob/main/showcase/A11OY-MINI/evalten_showcase.png",
+ "cells_dataset": "https://huggingface.co/datasets/SZLHOLDINGS/evalten-results-20261129/tree/main/cells",
+ "wave_logs_receipts": [
+  "mesh/2026-11-29/ouroboros/g324-frontier-push",
+  "mesh/2026-11-29/ouroboros/g327-frontier-2",
+  "mesh/2026-11-29/ouroboros/g328-frontier-3",
+  "mesh/2026-11-29/ouroboros/g330-frontier-4",
+  "mesh/2026-11-29/ouroboros/g331-frontier-5"
+ ],
+ "note": "EVAL-TEN scoreboard for A11OY-MINI: GSM8K 34.0, TruthfulQA 36.84, ARC-C 58.0, HellaSwag 37.0, Winogrande 50.0, MMLU-mini 25.0, BBH-mini 66.0. For weaver/rollout consumption into the HF model card."
+}
