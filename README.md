@@ -17,6 +17,7 @@ language. No invented history, no fake benchmarks.
 | `weaver/cards.py` | Card renderers. Doctrine: NEVER delete existing README content. Curated READMEs get a clearly-marked appended showcase section; bare repos get a composed card. Every card carries the receipt footer with generated_at and card id. |
 | `weaver/policy.py` | Repo -> canonical GitHub source mapping, first-wave priority list. |
 | `weaver/rollout_hf.py` | DRY-RUN by default. Explicit `--apply` and `SZL_HF_CARD_PUBLISH_TOKEN` are required for model/dataset writes. **Space README writes are denied**: only each GitHub source owner may publish its sealed Space artifacts and manifest in the approved window. |
+| `tools/croissant11.py` | Croissant 1.1 JSON-LD builder for flagship datasets: fail-closed, facts measured from file bytes, RAI never invented (missing listed), deterministic output staged under `data/croissant-11/`. Compatibility mapping, no certification claim; vocabulary version recorded. |
 | `data/` | Audit snapshots (historical views, keep every one). |
 | `queue.jsonl` | The rollout queue (kind, repo, purpose). |
 | `rollout_receipts.jsonl` | Per-repo commit receipts. |
