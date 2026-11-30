@@ -1,0 +1,132 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "format": "cr:format",
+    "isLiveDataset": "cr:isLiveDataset",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "path": "cr:path",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "SZL Holdings"
+  },
+  "dateModified": "2026-11-29T23:33:28Z",
+  "description": "EVAL-TEN scoreboard for A11OY-MINI: GSM8K 34.0, TruthfulQA 36.84, ARC-C 58.0, HellaSwag 37.0, Winogrande 50.0, MMLU-mini 25.0, BBH-mini 66.0. For weaver/rollout consumption into the HF model card.",
+  "distribution": {
+    "@type": "cr:FileObject",
+    "contentSize": "3604",
+    "encodingFormat": "application/json",
+    "name": "evalten-a11oy-mini-20261129.json",
+    "sha256": "2cef2dd531c9df536d8873be4a4cb5bfdfdc0c4f4373093a409a76bbd29808e9",
+    "url": "https://github.com/szl-holdings/estate-cards/blob/main/data/evalten-a11oy-mini-20261129.json"
+  },
+  "isLiveDataset": false,
+  "license": "MIT",
+  "name": "evalten-a11oy-mini-20261129",
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "description": "7 records (measured)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "suite"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "name": "n"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Float",
+          "description": "nullable: yes (measured)",
+          "name": "accuracy"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Float",
+          "name": "ci95_pm"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "method"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "ts"
+        }
+      ],
+      "name": "measured"
+    },
+    {
+      "@type": "cr:RecordSet",
+      "description": "3 records (measured)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "suite"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "verdict"
+        },
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "reason"
+        }
+      ],
+      "name": "verdicts"
+    },
+    {
+      "@type": "cr:RecordSet",
+      "description": "5 text items (measured)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "item"
+        }
+      ],
+      "name": "wave_logs_receipts"
+    }
+  ],
+  "url": "https://huggingface.co/datasets/SZLHOLDINGS/evalten-results-20261129"
+}
