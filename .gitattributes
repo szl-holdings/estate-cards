@@ -1,0 +1,2 @@
+# The Croissant verifier compares the serialized UTF-8 metadata byte for byte.
+data/croissant-11/*.jsonld text eol=lf

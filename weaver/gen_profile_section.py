@@ -68,7 +68,7 @@ def render(audit: dict) -> tuple[str, str]:
         "![Fleet](assets/graphs/org-fleet.svg)\n\n"
         "![Space stages](assets/graphs/org-spaces.svg)\n\n"
         "![Mesh families](assets/graphs/org-mesh.svg)\n\n"
-        "[Rollout receipts](https://github.com/szl-holdings/estate-cards/blob/main/rollout_receipts.jsonl) "
+        "[Rollout receipts](https://github.com/szl-holdings/estate-cards/blob/main/data/rollout_receipts.jsonl) "
         "record attempts, not guaranteed successful publication.\n"
     )
     return summary, detail

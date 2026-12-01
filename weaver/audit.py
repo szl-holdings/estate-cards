@@ -4,38 +4,25 @@ Every number is labeled MEASURED with source + UTC. Output: data/audit-<ts>.json
 """
 import json
 import os
-import subprocess
 import sys
 import time
 import urllib.request
 import urllib.error
-import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from weaver import charts  # smoke-test import
+from weaver.github_measurements import GH_ORG, gh, gh_commit_estimate, gh_open_prs, now
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN = open('C:/Users/steph/.cache/huggingface/token', encoding='utf-8').read().strip()
 H = {'Authorization': 'Bearer ' + TOKEN}
 ORG = 'SZLHOLDINGS'
-GH_ORG = 'szl-holdings'
-
-
-def now():
-    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
 def get(url, timeout=60):
     req = urllib.request.Request(url, headers=H)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8'))
-
-
-def gh(args, timeout=120):
-    r = subprocess.run(['gh'] + args, capture_output=True, text=True, timeout=timeout)
-    if r.returncode != 0:
-        raise RuntimeError('gh failed: ' + (r.stderr or '')[:200])
-    return r.stdout
 
 
 def hf_census(kind):
@@ -64,38 +51,6 @@ def gh_census():
     return {'label': 'MEASURED', 'source': 'gh repo list ' + GH_ORG,
             'fetched_at': now(), 'total': len(repos),
             'private': [r['name'] for r in repos if r.get('isPrivate')], 'items': repos}
-
-
-def gh_open_prs():
-    raw = gh(['api', 'search/issues', '-f', 'q=' + GH_ORG.lstrip('szl-holdings') and ('org:' + GH_ORG + ' type:pr state:open'), '-f', 'per_page=1', '--jq', '.total_count'])
-    return {'label': 'MEASURED', 'source': 'gh api search/issues', 'fetched_at': now(),
-            'open_prs': int(raw.strip())}
-
-
-def gh_commit_estimate(repos_top):
-    """Sum last-page Link header counts for the N most recently updated repos."""
-    total = 0
-    detail = {}
-    for name in repos_top:
-        try:
-            r = subprocess.run(['gh', 'api', 'repos/%s/%s/commits?per_page=1' % (GH_ORG, name)],
-                               capture_output=True, timeout=60)
-            link = r.headers.get('Link') if hasattr(r, 'headers') else None
-            # gh api does not expose headers in capture_output; use --jq on response of list endpoint in pages
-            raw = gh(['api', 'repos/%s/%s/commits?per_page=1' % (GH_ORG, name), '--include'])
-            for line in raw.splitlines():
-                if line.startswith('link:') and 'rel="last"' in line:
-                    for part in line.split(','):
-                        if 'rel="last"' in part:
-                            for seg in part.split('&'):
-                                if seg.startswith('page='):
-                                    total += int(seg.split('=')[1].rstrip('">'))
-                                    detail[name] = int(seg.split('=')[1].rstrip('">'))
-        except Exception:
-            pass
-    return {'label': 'MEASURED_SUBSET_TOP20_UPDATED', 'source': 'gh api commits Link last-page',
-            'fetched_at': now(), 'repos_measured': sorted(detail),
-            'commits_total_subset': total, 'detail': detail}
 
 
 def hf_space_runtime(spaces):

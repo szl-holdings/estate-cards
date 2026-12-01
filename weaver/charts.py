@@ -44,6 +44,7 @@ def _num(v):
 
 def _empty(w, h, title):
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">' % (w, h, w, h)]
+    out.append("<title>%s</title><desc>No admissible data.</desc>" % _esc(title or "Chart"))
     if title:
         out.append(_txt(10, 18, title, 13, INK, "start", 600))
     out.append(_txt(w / 2, h / 2, "no admissible data - UNKNOWN", 11, SILVER_MID, "middle"))
@@ -150,21 +151,34 @@ def donut(parts_, size=170, hole=0.62, title=None, legend=True):
 
 
 def hbar(items, width=720, row_h=30, title=None):
-    """items: [(label, value, color?)] top-down horizontal bars."""
-    h = 28 + row_h * len(items) + 8
-    lab_w = 210
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">' % (width, h, width, h)]
+    """Render measured, nonnegative quantities on a common zero-based scale."""
+    if not items:
+        return _empty(width, 72, title or "Horizontal bar chart")
+    if any(isinstance(value, bool) or not math.isfinite(value) or value < 0 for _, value, *_ in items):
+        raise ValueError("bar values must be finite and nonnegative")
+    h = 36 + row_h * len(items)
+    label_length = max(len(str(item[0])) for item in items)
+    lab_w = min(max(210, 16 + 7 * label_length), width * 0.46)
+    plot_w = max(0, width - lab_w - min(110, width * 0.16))
+    vmax = max(value for _, value, *_ in items)
+    name = _esc(title or "Horizontal bar chart")
+    description = _esc("; ".join("%s: %s" % (label, _num(value)) for label, value, *_ in items))
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
+           'role="img" aria-label="%s"><title>%s</title><desc>%s</desc>'
+           '<rect width="100%%" height="100%%" rx="8" fill="#ffffff"/>' %
+           (width, h, width, h, name, name, description)]
     if title:
         out.append(_txt(12, 18, title, 13, INK, "start", 600))
-    vmax = max((v for _, v, *_ in items), default=1) or 1
     for i, item in enumerate(items):
-        label, value = item[0], item[1]
-        col = item[2] if len(item) > 2 and item[2] else SERIES[i % len(SERIES)]
+        label, value = item[:2]
+        color = item[2] if len(item) > 2 and item[2] else SERIES[i % len(SERIES)]
         y = 30 + i * row_h
-        bw = (value / vmax) * (width - lab_w - 110)
+        bar_width = value / vmax * plot_w if vmax else 0
         out.append(_txt(8, y + row_h / 2 + 4, label, 11.5, INK, "start", 500))
-        out.append('<rect x="%d" y="%d" width="%d" height="%.0f" rx="4" fill="%s" fill-opacity="0.88"/>' % (lab_w, y + 6, max(bw, 2), row_h - 14, col))
-        out.append(_txt(lab_w + max(bw, 2) + 8, y + row_h / 2 + 4, _num(value), 10.5, SILVER_LO))
+        out.append('<rect x="%.1f" y="%.1f" width="%.12g" height="%.1f" rx="4" fill="%s" '
+                   'fill-opacity="0.88"/>' %
+                   (lab_w, y + 6, bar_width, row_h - 14, _esc(color)))
+        out.append(_txt(lab_w + bar_width + 8, y + row_h / 2 + 4, _num(value), 10.5, SILVER_LO))
     out.append("</svg>")
     return "".join(out)
 
