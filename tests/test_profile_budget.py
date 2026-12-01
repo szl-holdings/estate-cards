@@ -63,5 +63,50 @@ class ProfileRenderingTests(unittest.TestCase):
             render(data)
 
 
+def row(name, **values):
+    return dict({"name": name, "isPrivate": False, "primaryLanguage": {"name": "Python"},
+                 "stargazerCount": 0}, **values)
+
+
+def catalog(*items, **values):
+    audit = fixture()
+    audit["gh"].update({"label": "MEASURED", "fetched_at": "2026-11-20T03:48:09Z",
+                        "items": list(items), **values})
+    return render(audit)[1].split("## GitHub repository evidence\n", 1)[1]
+
+
+class RepositoryCatalogTests(unittest.TestCase):
+    def test_source_navigation_accessible_chart_and_real_zero(self):
+        page = catalog(row("beta"), row("alpha", primaryLanguage={"name": "C++"}, stargazerCount=12))
+        self.assertIn("captured 2026-11-20T03:48:09Z", page)
+        self.assertIn("accTitle:", page)
+        self.assertIn('"C++" : 1', page)
+        self.assertIn("| C++ | 1 |", page)
+        self.assertIn("| Python | 0 | [beta Actions](https://github.com/szl-holdings/beta/actions)", page)
+        self.assertLess(page.index("[alpha]"), page.index("[beta]"))
+        self.assertEqual(page, catalog(row("alpha", primaryLanguage={"name": "C++"}, stargazerCount=12), row("beta")))
+
+    def test_ambiguous_and_restricted_repositories_are_absent(self):
+        page = catalog(row("yes"), row("restricted", isPrivate=True), row("internal", visibility="INTERNAL"),
+                       row("shadow"), row("DUP"), row("dup", isPrivate=True), row("unknown", isPrivate=None),
+                       row("bad](https://example.com)"), row(".."), private=["SHADOW"])
+        self.assertIn("1 repository marked public at capture from 9 observed rows", page)
+        for marker in ("restricted", "internal", "shadow", "DUP", "/dup", "/unknown", "example.com", "/.."):
+            self.assertNotIn(marker, page)
+
+    def test_missing_metrics_stay_unknown_and_labels_are_safe(self):
+        page = catalog(row("example", stargazerCount=True, primaryLanguage={"name": 'x" : 100'}))
+        self.assertIn("| Unknown | Unknown |", page)
+        self.assertIn('"Unknown" : 1', page)
+        self.assertNotIn('x"', page)
+
+    def test_unmeasured_empty_or_unverified_sections_do_not_invent_charts(self):
+        for page in (catalog(label="UNKNOWN"), catalog(fetched_at="yesterday"), catalog(private=None)):
+            self.assertIn("unavailable", page)
+            self.assertNotIn("mermaid", page)
+        self.assertIn("0 repositories marked public at capture from 0 observed rows", catalog())
+        self.assertNotIn("mermaid", catalog())
+
+
 if __name__ == "__main__":
     unittest.main()
