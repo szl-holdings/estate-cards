@@ -5,12 +5,71 @@ contract belongs to .github; this generator never increases that limit.
 """
 from __future__ import annotations
 
+from collections import Counter
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UTC_STAMP = re.compile(r"^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$")
+
+
+REPO_NAME = re.compile(r"[A-Za-z0-9_.-]{1,100}")
+LANGUAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .+#-]{0,55}")
+
+
+def _repository_catalog(census: dict) -> str:
+    """Render only individually measured, unambiguous public GitHub rows."""
+    heading = "## GitHub repository evidence\n\n"
+    unavailable = heading + "Public repository details are unavailable for this snapshot.\n"
+    items = census.get("items")
+    stamp = census.get("fetched_at")
+    restricted = census.get("private", [])
+    if (census.get("label") != "MEASURED" or not isinstance(items, list)
+            or not isinstance(stamp, str) or not UTC_STAMP.fullmatch(stamp)
+            or not isinstance(restricted, list) or not all(isinstance(n, str) for n in restricted)):
+        return unavailable
+
+    withheld = {n.casefold() for n in restricted}
+    seen = Counter(row["name"].casefold() for row in items
+                   if isinstance(row, dict) and isinstance(row.get("name"), str))
+    public = []
+    for row in items:
+        if not isinstance(row, dict) or not isinstance(row.get("name"), str):
+            continue
+        name = row["name"]
+        if (row.get("isPrivate") is not False or row.get("visibility", "PUBLIC") != "PUBLIC"
+                or name.casefold() in withheld or seen[name.casefold()] != 1
+                or not REPO_NAME.fullmatch(name) or name in {".", ".."}):
+            continue
+        lang = row.get("primaryLanguage")
+        lang = lang.get("name") if isinstance(lang, dict) else None
+        language = lang if isinstance(lang, str) and LANGUAGE.fullmatch(lang) else "Unknown"
+        stars = row.get("stargazerCount")
+        public.append((name, language, stars if type(stars) is int and stars >= 0 else "Unknown"))
+
+    noun = "repository" if len(public) == 1 else "repositories"
+    lines = [heading.rstrip(), "",
+             f"GitHub census captured {stamp}. This directory lists {len(public)} "
+             f"{noun} marked public at capture from {len(items)} observed rows. Private, ambiguous and "
+             "unverified entries are omitted. Source and Actions links open GitHub's current pages.", ""]
+    if not public:
+        return "\n".join(lines) + "\n"
+    counts = sorted(Counter(lang for _, lang, _ in public).items(), key=lambda item: (-item[1], item[0]))
+    lines.extend(["### Primary languages in the listed repositories", "",
+                  "Each repository contributes once. Unknown indicates a missing or unusable language.", "",
+                  "```mermaid", "pie", "    accTitle: Primary languages in listed public repositories",
+                  "    accDescr: Repository counts by primary language. The exact counts follow the chart."])
+    lines.extend(f'    "{lang}" : {count}' for lang, count in counts)
+    lines.extend(["```", "", "| Primary language | Repositories |", "| --- | ---: |"])
+    lines.extend(f"| {lang} | {count} |" for lang, count in counts)
+    lines.extend(["", "### Repository directory", "",
+                  "| Repository | Primary language | Stars at capture | Workflow history |",
+                  "| --- | --- | ---: | --- |"])
+    for name, language, stars in sorted(public, key=lambda row: row[0].casefold()):
+        url = f"https://github.com/szl-holdings/{name}"
+        lines.append(f"| [{name}]({url}) | {language} | {stars} | [{name} Actions]({url}/actions) |")
+    return "\n".join(lines) + "\n"
 
 
 def _count(source: dict, *path: str) -> int:
@@ -71,6 +130,7 @@ def render(audit: dict) -> tuple[str, str]:
         "[Rollout receipts](https://github.com/szl-holdings/estate-cards/blob/main/data/rollout_receipts.jsonl) "
         "record attempts, not guaranteed successful publication.\n"
     )
+    detail += "\n" + _repository_catalog(audit["gh"])
     return summary, detail
 
 
