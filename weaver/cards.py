@@ -21,6 +21,9 @@ from weaver import source_guard
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD_MARK = '<!-- szl:showcase-card v1'
+CARD_TIMESTAMP = re.compile(
+    re.escape(CARD_MARK) + r' generated ([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z) '
+)
 README_LIMIT = 1_000_000
 README_MAX_BYTES = 512_000
 REPO_METADATA_LIMIT = 131_072
@@ -294,19 +297,26 @@ def build_card(kind, repo_id, audit, current_readme, purpose=None, meta_extra=No
     if current_readme and len(current_readme.strip()) > 500 and CARD_MARK not in current_readme:
         # curated README exists: append a clearly-marked showcase section, never delete
         section = '\n\n---\n\n## SZL estate showcase card\n\n' + fresh + '\n' + footer
-        out = current_readme.rstrip() + '\n' + section
-        # strip the duplicated top title from the appended copy
-        return out, assets, 'append'
+        return current_readme + section, assets, 'append'
     if current_readme and CARD_MARK in current_readme:
         # Replace exactly one managed section. Never accumulate duplicates or
         # erase unmarked authored material under an unexpected marker shape.
         heading = '\n\n---\n\n## SZL estate showcase card\n\n'
         if current_readme.count(heading) != 1 or current_readme.count(CARD_MARK) != 1:
             raise ValueError('SOURCE_CARD_SECTION_UNBOUND')
-        if current_readme.index(heading) > current_readme.index(CARD_MARK):
+        body_start = current_readme.index(heading) + len(heading)
+        marker_start = current_readme.index(CARD_MARK)
+        timestamp = CARD_TIMESTAMP.match(current_readme, marker_start)
+        if marker_start < body_start or timestamp is None:
             raise ValueError('SOURCE_CARD_SECTION_UNBOUND')
-        pre = current_readme.split(heading, 1)[0].rstrip()
-        return pre + '\n' + heading + fresh + '\n' + footer, assets, 'replace-marked'
+        # Reconstruct the complete v1 footer, including its repository-bound ID.
+        # A closing tag in a later author's section cannot end a truncated footer.
+        previous_footer = _footer(kind, repo_id, timestamp.group(1))
+        if not current_readme.startswith(previous_footer, marker_start):
+            raise ValueError('SOURCE_CARD_SECTION_UNBOUND')
+        suffix_start = marker_start + len(previous_footer)
+        content = current_readme[:body_start] + fresh + '\n' + footer + current_readme[suffix_start:]
+        return content, assets, 'replace-marked'
     # no real README: compose fresh (preserve YAML front-matter if any)
     fm = ''
     if current_readme and current_readme.lstrip().startswith('---'):

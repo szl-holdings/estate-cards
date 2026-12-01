@@ -105,11 +105,44 @@ class CardTruthTest(unittest.TestCase):
         self.assertIn("mesh-receipts.svg", assets)
         self.assertIn('src="assets/szl-card/mesh-receipts.svg"', body)
 
+    def test_refresh_preserves_exact_prefix_and_suffix_for_all_card_kinds(self):
+        repo = "SZLHOLDINGS/example"
+        heading = "\n\n---\n\n## SZL estate showcase card\n\n"
+        prefix = "# Authored content ▷  \n\n" + heading
+        suffix = "\r\n\r\n<!-- HOLO3D:v1 -->\r\nLater section with <sub>credits</sub>.  \n"
+        for kind in ("model", "dataset", "space"):
+            with self.subTest(kind=kind):
+                footer = cards._footer(kind, repo, "2026-11-20T06:11:56Z")
+                before = prefix + "Old showcase\n" + footer + suffix
+                with patch.object(cards, "now", return_value="2026-11-30T23:30:00Z"):
+                    after, _, mode = cards.build_card(kind, repo, AUDIT, before)
+                    repeat, _, _ = cards.build_card(kind, repo, AUDIT, after)
+                self.assertEqual(mode, "replace-marked")
+                self.assertTrue(after.startswith(prefix))
+                self.assertTrue(after.endswith(suffix))
+                self.assertNotIn("Old showcase", after)
+                self.assertEqual(repeat, after)
+
+    def test_refresh_refuses_truncated_mismatched_and_duplicate_footers(self):
+        repo = "SZLHOLDINGS/example"
+        prefix = "# Curated\n\n---\n\n## SZL estate showcase card\n\nOld showcase\n"
+        footer = cards._footer("space", repo, "2026-11-20T06:11:56Z")
+        for ambiguous in (
+            footer.split("\n", 1)[0] + "\n<sub>A later author's note</sub>",
+            footer.removesuffix("</sub>") + "\n\nAnother section</sub>",
+            cards._footer("space", "SZLHOLDINGS/different", "2026-11-20T06:11:56Z"),
+            footer + "\n" + footer,
+        ):
+            with self.subTest(ambiguous=ambiguous), self.assertRaisesRegex(
+                ValueError, "SOURCE_CARD_SECTION_UNBOUND"
+            ):
+                cards.build_card("space", repo, AUDIT, prefix + ambiguous)
+
     def test_curated_readme_is_appended_not_replaced(self):
-        existing = "# Curated source\n" + "Historical details.\n" * 40
+        existing = "# Curated source\n" + "Historical details.\n" * 40 + "\r\n  \t"
         body, _, mode = cards.build_card("space", "SZLHOLDINGS/example", AUDIT, existing)
         self.assertEqual(mode, "append")
-        self.assertTrue(body.startswith(existing.rstrip()))
+        self.assertTrue(body.startswith(existing))
         self.assertIn("SZL estate showcase card", body)
 
     def test_http_404_without_metadata_proof_stays_held(self):
