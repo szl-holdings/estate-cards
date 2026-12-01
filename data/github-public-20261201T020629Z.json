@@ -1,0 +1,1662 @@
+{
+  "organization": "szl-holdings",
+  "source": "GitHub GraphQL organization.repositories(privacy: PUBLIC), ordered by name",
+  "label": "MEASURED",
+  "fetched_at": "2026-12-01T02:06:29Z",
+  "items": [
+    {
+      "name": ".github",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "a-11-oy.github.io",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "a11oy",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "a11oy-factory",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "a11oy-net",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "acoustic-validation",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "aifor-science-protocol",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "alloyscape-sandbox-artifex",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "alloyscape-sandbox-pliny",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Shell"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "amaru",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "anatomy",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 2
+    },
+    {
+      "name": "ayllu",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "ayllu-hf-space",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "ChaskaLLM",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "ci-witness-action",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "cosmos",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "counsel",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "curation-atlas",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "david-leads",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "developers",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "docs-site",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "energy-attest-holo",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "estate-cards",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "evidence-doctrine",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "evidence-studio",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "evidence-typed-formula-governance",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": null,
+      "stargazerCount": 0
+    },
+    {
+      "name": "fail-closed-governed-ai-services",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": null,
+      "stargazerCount": 0
+    },
+    {
+      "name": "formal-ai-underwriting",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "frontier-54-runs",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "frontier-55-runs",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "frontier-bench",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "frontier-compass",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "frontier-console",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "frontier-unification",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Rust"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "gdw-frontier",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "governance-as-code",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "governed-inference-meter",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "governed-norm-holo",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "governed-receipt-spec",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "hatun-mcp",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "holographic-unify",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "immune",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "immune-lattice",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "khipu-consensus",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "khipu-hologram",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": null,
+      "stargazerCount": 0
+    },
+    {
+      "name": "khipu-lab",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "khipu-pages",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "khipu-sda-core",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "khipu-x1",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "killinchu",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "lambda-gate-holo",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "lean-kernel",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "lean-rlvr-proving-ground",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "lutar-lean",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Lean"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "lyte-lattice",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "lyte-services",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "memory-covenant-spec",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "nexus",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "ouroboros",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "platform",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "puriq-live",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "puzzle-frontier",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "quant-curve",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "receipt-chain-live",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "registry-mirror",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "retrieval-bench",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "rosie",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "sda",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "CSS"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "sentra",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-abstention-frontier",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-asset-registry",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-atelier",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-block-kv",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-blocked",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-brand",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-build-env",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-calibration",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-ci-witness",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-command-lab",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-constellation",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-cookbook",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-cram",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-crosscheck",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-data-core",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-defensive-control-plane",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-doctrine",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-drift",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-eclipse",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-energy-attest",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-energy-mcp",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-engine-bench",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-evidence-core",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "szl-evidence-litellm",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-evidence-mandate",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-experiments",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-fleet-overlay",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-forge",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-formula-ledger",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-formulas",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-frontier",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-gov",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-governed-norm",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-govsign",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-guardrail-receipt",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "szl-holdings.github.io",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-humanitarian-causal-twin",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-inference-gateway",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-invariants",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-kernel-attest",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-kernels",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-kernels-live",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-khipu",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1
+    },
+    {
+      "name": "szl-khipu-scholar",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-lake",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-lambda-gate",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-ledger",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-maskmod",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-mesh",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-microscopy-pilot",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-muhu-frontier",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-nemo",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-org-health",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-organ-integrity",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-otel-mesh",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-ouroboros",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-papers",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "TeX"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-pin",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-platform",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-portal",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-provctl",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-provctl-live",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-quant",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-quant-bench",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-quant-witness",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-real-estate",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-receipt",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-receipt-attn",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-repo-template",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-retrieval-bench",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-router",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-science-forum-corpus",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-second-brain",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-seismic-review",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-serve",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-skills",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-sovereign-os",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-specdecode",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-substrate",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-telemetry",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-trust",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-typesafe-triage",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-uds-deployment",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Shell"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-v14",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-vertical-forge",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-vertical-portal",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szl-wave1-report",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "szlholdings.com",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "the-grid",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "uds-bundles",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "vertical-services",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "vgl-cold-replay",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "vsp-otel",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "warhacker-demo",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": true,
+      "primaryLanguage": {
+        "name": "Shell"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "wink-observatory",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "yarqa",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    },
+    {
+      "name": "YARQA-ATTN",
+      "isPrivate": false,
+      "visibility": "PUBLIC",
+      "isArchived": false,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 0
+    }
+  ]
+}

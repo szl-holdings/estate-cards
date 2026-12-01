@@ -2,6 +2,8 @@
 
 SZL builds repository cards from dated observations a reader can inspect. The card generator serves both [GitHub](https://github.com/szl-holdings) and [Hugging Face](https://huggingface.co/SZLHOLDINGS).
 
+Browse the [public GitHub repository directory](docs/public-repositories.md) for a dated language breakdown and direct links to source and workflow history.
+
 ![Counts of receipt files by family in the November 23, 2026 mesh listing](assets/org-mesh.svg)
 
 The bars count files in a historical directory listing. A receipt can record an attempt, a failure or a successful run. For an engineering review, compare the [capture](data/audit-20261123T044522Z.json) with the [graph generator](weaver/org_graphs.py). Run `python -m weaver.org_graphs` from the repository root to rebuild the profile assets offline from the checked-in audit.
