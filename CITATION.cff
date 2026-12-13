@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "estate-cards"
+abstract: "Receipt-honest showcase card system for the SZL estate: HF + GitHub repos, deterministic SVG graphs, KANCHAY design"
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/estate-cards"
+license: MIT

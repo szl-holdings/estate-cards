@@ -8,6 +8,10 @@ Browse the [public GitHub repository directory](docs/public-repositories.md) for
 
 The bars count files in a historical directory listing. A receipt can record an attempt, a failure or a successful run. For an engineering review, compare the [capture](data/audit-20261123T044522Z.json) with the [graph generator](weaver/org_graphs.py). Run `python -m weaver.org_graphs` from the repository root to rebuild the profile assets offline from the checked-in audit.
 
+## Scope and data boundary
+
+The repository builds cards from dated observations and retains audit snapshots as historical views. Whether it is non-clinical, accepts patient data or PHI, or is synthetic-only is UNKNOWN because the excerpt states none of these boundaries.
+
 ## What is here
 
 | Path | What it is |
@@ -49,6 +53,15 @@ Design reviewed 2026-11-20 by Kimi K3.1 Pro (design receipt sha256
 - Failed and interrupted runs are retained on training charts, not hidden.
 - Amateur cards maximize badges and decimals; these cards maximize hierarchy, whitespace,
   direct labels, explicit baselines, and reproducible queries.
+
+## What this is NOT
+
+- The receipt bars are not counts of successful runs: they count files in a historical directory listing, and a receipt can record an attempt, failure, or successful run.
+- `generated_at` is not a substitute for `observed_at`; every number requires a status label, UTC observation time, and source.
+- Cards do not fill unavailable chart slots: they allow at most three charts, omit unavailable charts, and never expand platform download counts into invented history.
+- `weaver.rollout_hf` is not write-enabled by default: it is DRY-RUN unless explicitly applied, and a general `--apply` without `--repo` refuses all writes.
+- Space README writes are not permitted; only each GitHub source owner may publish its sealed Space artifacts and manifest in the approved window.
+- Croissant 1.1 output is not a certification claim; missing RAI facts are listed rather than invented.
 
 ## License
 
