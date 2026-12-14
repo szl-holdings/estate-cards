@@ -1,0 +1,110 @@
+{
+ "label": "MEASURED (kimi-k3.1-pro README audits, CTO-reviewed)",
+ "date": "2026-11-24",
+ "tranche": 6,
+ "method": "Ollama kimi-k3.1-pro:cloud via DC; strict-JSON prompt; CTO review",
+ "repos_audited": 9,
+ "cumulative_coverage": "59/159 repos (tranches 1-6)",
+ "note": "agents-studio was on the list in error (HF Space name, not a GitHub repo - same class of correction as tranche 5); 9 valid audits",
+ "org_wide_patterns": [
+  "AGENT-FLEET REPOS ARE THE WEAKEST CLUSTER YET: mean ~4.1 vs estate ~5.6 - the estate's autonomous agents present worst to outsiders",
+  "szl-infra-warden scores 2/10 - near-empty: no purpose, install, config, tests, or policy",
+  "UNCLOSED CODE FENCE BUG now in 4 repos (estate-gardener, eternal-auditor + prior 2) - confirmed systemic",
+  "Space-mirror boilerplate defects repeat identically across repos: 'receipt-bearing dataset' mislabel vs actual Docker app (5 repos this tranche), Space links omitting /spaces/, canonical-source pointing to org not repo, static RUNNING dated 2026-11-14 vs card timestamps 11-20/26",
+  "Mojibake + '?? = Conjecture 1' recur in 6 of 9",
+  "LAP174 receipt path + 2026-12-09 repair date unverified/unlinked across cyber-shield, infra-warden, research-council, dream-architect"
+ ],
+ "scores": {
+  "curation-atlas": 7,
+  "szl-dream-architect": 6,
+  "eternal-auditor": 5,
+  "szl-chief-engineer": 5,
+  "szl-receipts-chain": 4,
+  "estate-gardener": 4,
+  "szl-cyber-shield": 3,
+  "szl-research-council": 3,
+  "szl-infra-warden": 2
+ },
+ "audits": {
+  "agents-studio": {
+   "finding": "CORRECTED PRE-EMPTIVELY: HF Space name, not a GitHub repo - excluded"
+  },
+  "curation-atlas": {
+   "overall": 7,
+   "key_findings": [
+    "emoji ??? placeholder",
+    "verify unusual 2026-11-02 resolver cutoff (possible date error)",
+    "UNKNOWN non-clinical scope"
+   ]
+  },
+  "estate-gardener": {
+   "overall": 4,
+   "key_findings": [
+    "unclosed Run-it fence breaks rendering",
+    "Dockerfile contradiction (mirror claims vs skipped)",
+    "paused 11-12 vs RUNNING 11-14 conflict",
+    "'receipt-bearing dataset' mislabel"
+   ]
+  },
+  "eternal-auditor": {
+   "overall": 5,
+   "key_findings": [
+    "unclosed fence",
+    "Dockerfile contradiction",
+    "Space link omits /spaces/",
+    "alignment asserted without commit SHAs"
+   ]
+  },
+  "szl-chief-engineer": {
+   "overall": 5,
+   "key_findings": [
+    "mojibake incl. emoji",
+    "'receipt-bearing dataset' vs Docker Space",
+    "canonical source inconsistent",
+    "RUNNING 11-14 to 11-26 dates need revalidation"
+   ]
+  },
+  "szl-cyber-shield": {
+   "overall": 3,
+   "key_findings": [
+    "no purpose/install/usage",
+    "PHI boundary UNKNOWN",
+    "LAP174 + wave-logs paths unlinked"
+   ]
+  },
+  "szl-dream-architect": {
+   "overall": 6,
+   "key_findings": [
+    "hard-coded RUNNING 11-14 no evidence",
+    "'live hub metrics' is static SVG 11-26",
+    "HF URL omits /spaces/",
+    "duplicate H1s; excerpt meta-wording"
+   ]
+  },
+  "szl-infra-warden": {
+   "overall": 2,
+   "key_findings": [
+    "near-empty: purpose, install, config, tests, policy all missing",
+    "mirror freshness unassessable - no revision/commit/sync-date",
+    "restoration claims not checkable from README"
+   ]
+  },
+  "szl-research-council": {
+   "overall": 3,
+   "key_findings": [
+    "clinical/data boundary UNKNOWN",
+    "'ourobosos-loop' misspelled",
+    "LAP174 provenance not pinned"
+   ]
+  },
+  "szl-receipts-chain": {
+   "overall": 4,
+   "key_findings": [
+    "two H1s + duplicate generated content",
+    "'receipt-bearing dataset' vs live explorer conflict",
+    "deployed revision f3d760db9f links to tree/main not the revision",
+    "static RUNNING 11-14 predates card 11-20/26 timestamps"
+   ]
+  }
+ }
+}
