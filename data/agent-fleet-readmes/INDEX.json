@@ -1,0 +1,41 @@
+{
+ "program": "agent-fleet-README v1",
+ "date": "2026-12-14",
+ "source": "deep-pass tranche 6 audits (kimi-k3.1-pro, CTO-reviewed)",
+ "why": "agent-fleet repos scored mean 4.1 vs estate 5.6 \u2014 the estate's autonomous agents present worst to outsiders",
+ "usage": "Each <repo>.md below is a ready-to-apply README. Merge into the target repo's main branch (or PR), then resolve the audit findings listed in the header note.",
+ "repos": {
+  "szl-infra-warden": {
+   "title": "Infrastructure Warden \u2014 estate infra watchdog",
+   "prior_score": 2
+  },
+  "szl-cyber-shield": {
+   "title": "Cyber Shield \u2014 estate security surface",
+   "prior_score": 3
+  },
+  "szl-research-council": {
+   "title": "Research Council \u2014 estate research review organ",
+   "prior_score": 3
+  },
+  "estate-gardener": {
+   "title": "Estate Gardener \u2014 estate maintenance loop",
+   "prior_score": 4
+  },
+  "szl-receipts-chain": {
+   "title": "SZL Receipts Chain \u2014 interactive receipts explorer",
+   "prior_score": 4
+  },
+  "szl-chief-engineer": {
+   "title": "Chief Engineer \u2014 estate engineering agent",
+   "prior_score": 5
+  },
+  "eternal-auditor": {
+   "title": "Eternal Auditor \u2014 continuous audit agent",
+   "prior_score": 5
+  },
+  "szl-dream-architect": {
+   "title": "Dream Architect \u2014 estate design agent",
+   "prior_score": 6
+  }
+ }
+}

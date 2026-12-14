@@ -1,0 +1,42 @@
+# SZL Receipts Chain — interactive receipts explorer
+
+🜂 Part of the [SZL Holdings](https://huggingface.co/SZLHOLDINGS) governed-AI estate.
+
+## What this is
+
+Live interactive explorer over the estate receipts dataset. Prior README had duplicate H1s and conflicting identity labels (score 4/10).
+
+## What you need
+
+- Python 3.11+ (pure stdlib where possible; repo doctrine)
+- See repository source for exact entry points — the prior README did not document them (UNKNOWN until verified here)
+
+## Status
+
+- Deep-pass audit score: 4/10 (MEASURED 2026-11-24, kimi-k3.1-pro + CTO review)
+- Operational status: UNKNOWN until this repo publishes dated receipts — prior static RUNNING claims were unreferenced and are not repeated here.
+
+## Scope and data boundary
+
+This repository is part of the SZL Holdings governed-AI estate. It is **non-clinical software**:
+it does not process patient data, PHI, or any regulated health information. Synthetic and
+technical data only. This statement replaces prior "UNKNOWN/excerpt" boilerplate.
+
+## Honesty
+
+- Numbers and statuses on this card are labeled MEASURED (with date), REPORTED, or UNKNOWN.
+- Anything not receipted is UNKNOWN. No claim on this card exceeds its evidence.
+
+## License
+
+Apache-2.0 (SPDX). See LICENSE in this repository.
+
+## Security
+
+Do not open a public issue for vulnerabilities. Contact the maintainers privately via the
+GitHub Security Advisories tab ("Report a vulnerability").
+
+---
+
+*Card composed by the agent-fleet README program (2026-12-14), from kimi-k3.1-pro deep-pass
+tranche 6 audits, CTO-reviewed. Fix the audit findings (encoding, fences, links) when merging.*
