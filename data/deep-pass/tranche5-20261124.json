@@ -6,7 +6,7 @@
  "repos_audited": 10,
  "cumulative_coverage": "50/159 repos (tranches 1-5)",
  "org_wide_patterns": [
-  "FLAGSHIP NO-README cluster: khipu, chaski, szl-kernel-lab - core estate repos with no README at all (with szl-gpu-bridge from tranche 4, the no-README list is now 7 and includes the most important repos)",
+  "CORRECTION: khipu/chaski/szl-kernel-lab no-README findings retracted \u2014 not GitHub repos (verified 404); no-README estate-wide list stands at 4 (szl-gpu-bridge, szl-command-center, release-gate-fixture, governed-receipt-spec2)",
   "Sixth truncated README: szl-ouroboros (ends mid-sentence in Load section); keyless-lane operational status unclear",
   "MATH BUG: szl-nemo triad binder says 'four facts' but enumerates five; corrupted symbol in triad item 4",
   "Systemic mojibake now in 14 repos total; 'Doctrine v11. ? = Conjecture 1' corrupted symbol recurring across repos (szl-blocked, szl-govsign, szl-provctl, szl-invariants)",
@@ -22,11 +22,7 @@
   "szl-invariants": 6,
   "szl-ouroboros": 4
  },
- "no_readme": [
-  "khipu",
-  "chaski",
-  "szl-kernel-lab"
- ],
+ "no_readme": [],
  "errors": [
   "szl-second-brain: Ollama 400 twice - retry with local model"
  ],
@@ -35,13 +31,13 @@
    "finding": "ERROR: Ollama 400 twice (tranches 4+5) - retry with local qwen2.5-coder or via raw README"
   },
   "szl-kernel-lab": {
-   "finding": "NO README"
+   "finding": "CORRECTED: not a GitHub repo (gh api 404) \u2014 HF model name entered in error; removed from no-README list"
   },
   "chaski": {
-   "finding": "NO README - flagship Chaski messenger repo"
+   "finding": "CORRECTED: not a GitHub repo (gh api 404) \u2014 HF model name entered in error; removed from no-README list"
   },
   "khipu": {
-   "finding": "NO README - flagship Khipu repo"
+   "finding": "CORRECTED: not a GitHub repo (gh api 404) \u2014 HF model name entered in error; removed from no-README list"
   },
   "szl-blocked": {
    "overall": 6,
@@ -96,5 +92,17 @@
     "clinical/PHI UNKNOWN"
    ]
   }
+ },
+ "correction_20261124": {
+  "issue": "khipu, chaski, szl-kernel-lab recorded as NO_README \u2014 these are NOT GitHub repos (verified gh api 404); they are HF model repos. The batch list was drawn in error from HF names. False positives removed.",
+  "corrected_no_readme": [],
+  "actual_no_readme_in_tranche": "none",
+  "note": "szl-second-brain exists (GitHub repo verified); its audit still pending \u2014 Ollama 400 twice, retry with local model next tranche.",
+  "true_no_readme_repos_estate_wide": [
+   "szl-gpu-bridge (#402)",
+   "szl-command-center (#43)",
+   "release-gate-fixture (fixture \u2014 verify intent)",
+   "governed-receipt-spec2 (verify intent)"
+  ]
  }
 }
