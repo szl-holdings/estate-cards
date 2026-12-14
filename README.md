@@ -4,6 +4,8 @@ SZL builds repository cards from dated observations a reader can inspect. The ca
 
 Browse the [public GitHub repository directory](docs/public-repositories.md) for a dated language breakdown and direct links to source and workflow history.
 
+[Public frontier showcase](docs/PUBLIC_SHOWCASE.md): dated public-only inventory, isometric evidence graphic, exact reproduction commands, and an organization-card candidate.
+
 ![Counts of receipt files by family in the November 23, 2026 mesh listing](assets/org-mesh.svg)
 
 The bars count files in a historical directory listing. A receipt can record an attempt, a failure or a successful run. For an engineering review, compare the [capture](data/audit-20261123T044522Z.json) with the [graph generator](weaver/org_graphs.py). Run `python -m weaver.org_graphs` from the repository root to rebuild the profile assets offline from the checked-in audit.
