@@ -1,0 +1,113 @@
+{
+ "label": "MEASURED (kimi-k3.1-pro README audits, CTO-reviewed)",
+ "date": "2026-11-24",
+ "tranche": 4,
+ "method": "Ollama kimi-k3.1-pro:cloud via DC; strict-JSON prompt; CTO review",
+ "repos_audited": 10,
+ "cumulative_coverage": "40/159 repos (tranches 1-4)",
+ "org_wide_patterns": [
+  "CRITICAL: szl-gpu-bridge - the CANONICAL receipts-chain repo - has NO README",
+  "Fifth truncated README: szl-forge (ends 'It is retired for '); a11oy ends with dangling '-' + unclosed markup",
+  "MATH HONESTY: lutar-lean Conjecture 1 labeled OPEN in one place, machine-checked FALSE in another; README ends mid-table",
+  "szl-forge overclaim: 'receipt-carrying launches for every model' vs entries marked ROADMAP/UNKNOWN/untrained/publication_eligible:false",
+  "a11oy: verification example uses mutable :latest with no pinned digest - not a reproducible verification; ecosystem-stage 'operational' unreconciled with UNKNOWN reachability",
+  "Mojibake continues: a11oy, szl-forge, lutar-lean (damages theorem names/formulas)",
+  "'The excerpt does not establish...' unresolved audit prose persists in rosie/amaru/sentra (systemic template artifact)",
+  "Two archival preprint repos (fail-closed, evidence-typed) score 8-9 - cleanest in the estate"
+ ],
+ "scores": {
+  "fail-closed-governed-ai-services": 8,
+  "evidence-typed-formula-governance": 8,
+  "szl-forge": 6,
+  "amaru": 6,
+  "sentra": 6,
+  "rosie": 5,
+  "a11oy": 4,
+  "lutar-lean": 4
+ },
+ "no_readme": [
+  "szl-gpu-bridge (CANONICAL RECEIPTS-CHAIN REPO - top priority fix)"
+ ],
+ "errors": [
+  "szl-second-brain: Ollama 400 - refetch next tranche"
+ ],
+ "audits": {
+  "a11oy": {
+   "overall": 4,
+   "key_findings": [
+    "encoding corrupted throughout incl. formulas/invariant",
+    "live-surface wording internally inconsistent (paths 'exist' vs reachability UNKNOWN)",
+    "ecosystem-stage 'operational' vs 'Stage: Capability-specific checks required' unreconciled",
+    "verification example uses mutable :latest, no pinned digest - not reproducible",
+    "README ends with dangling '-' + unclosed markup - possibly truncated"
+   ]
+  },
+  "szl-gpu-bridge": {
+   "finding": "NO README AT ALL - this is the canonical receipts-chain repo (szl-gpu-bridge -> SZLHOLDINGS/frontier-54-runs). Highest-priority README gap in the estate."
+  },
+  "szl-forge": {
+   "overall": 6,
+   "key_findings": [
+    "overclaim: 'for every model' vs ROADMAP/UNKNOWN/untrained entries",
+    "'Verify in 60s' only syntax-compiles 3 files - not a verification",
+    "Demo link points to HF org not a runnable demo",
+    "ends mid-sentence: 'It is retired for '",
+    "mojibake in header separators"
+   ]
+  },
+  "lutar-lean": {
+   "overall": 4,
+   "key_findings": [
+    "README ENDS MID-TABLE; widespread mojibake damages theorem names/formulas",
+    "Conjecture 1 labeled OPEN AND machine-checked FALSE - math-honesty contradiction to resolve",
+    "locked-count history (5-to-8) unreconciled with F4/F7 upgrades",
+    "pinned SHAs/badges don't establish current main status; PENDING kernel verification obscures claims",
+    "scope section is self-referential excerpt commentary"
+   ]
+  },
+  "fail-closed-governed-ai-services": {
+   "overall": 8,
+   "key_findings": [
+    "artifact location ambiguous: repo vs Zenodo for reproducibility package",
+    "needs BibTeX + checksum verification steps",
+    "cleanest audit so far - no stale/wrong findings"
+   ]
+  },
+  "evidence-typed-formula-governance": {
+   "overall": 8,
+   "key_findings": [
+    "needs citation/BibTeX + reproduction instructions",
+    "no stale/wrong findings - clean"
+   ]
+  },
+  "rosie": {
+   "overall": 5,
+   "key_findings": [
+    "'GET /healthz only' contradicts 4 documented Khipu endpoints",
+    "unresolved 'excerpt' audit prose",
+    "verify 'added 2026-12-12' timestamp - belongs in changelog",
+    "no license/support/security links"
+   ]
+  },
+  "amaru": {
+   "overall": 6,
+   "key_findings": [
+    "'GET /healthz only' ambiguous vs 4 later endpoints",
+    "'fresh sampled span id' conflates span ID with W3C sampled flag",
+    "config table omits runtime Khipu key settings",
+    "UNKNOWN clinical/PHI stance"
+   ]
+  },
+  "sentra": {
+   "overall": 6,
+   "key_findings": [
+    "scope is unresolved audit prose - boundary UNKNOWN",
+    "'rebuilt organ v2' untied to release/changelog",
+    "needs OTLP failure behavior + digest-based image verification docs"
+   ]
+  },
+  "szl-second-brain": {
+   "finding": "ERROR: Ollama 400 Bad Request - refetch in next tranche"
+  }
+ }
+}
