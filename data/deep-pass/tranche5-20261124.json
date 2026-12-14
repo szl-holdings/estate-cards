@@ -1,0 +1,100 @@
+{
+ "label": "MEASURED (kimi-k3.1-pro README audits, CTO-reviewed)",
+ "date": "2026-11-24",
+ "tranche": 5,
+ "method": "Ollama kimi-k3.1-pro:cloud via DC; strict-JSON prompt; CTO review",
+ "repos_audited": 10,
+ "cumulative_coverage": "50/159 repos (tranches 1-5)",
+ "org_wide_patterns": [
+  "FLAGSHIP NO-README cluster: khipu, chaski, szl-kernel-lab - core estate repos with no README at all (with szl-gpu-bridge from tranche 4, the no-README list is now 7 and includes the most important repos)",
+  "Sixth truncated README: szl-ouroboros (ends mid-sentence in Load section); keyless-lane operational status unclear",
+  "MATH BUG: szl-nemo triad binder says 'four facts' but enumerates five; corrupted symbol in triad item 4",
+  "Systemic mojibake now in 14 repos total; 'Doctrine v11. ? = Conjecture 1' corrupted symbol recurring across repos (szl-blocked, szl-govsign, szl-provctl, szl-invariants)",
+  "'The excerpt does not establish...' audit residue persists everywhere",
+  "szl-provctl documents its OWN stale Hub publication: Hub v1 lacks fixes #18/#21/#22/#23/#25 present on GitHub main, and no GitHub release exists so the drift check cannot detect the gap",
+  "szl-second-brain: persistent Ollama 400 across two tranches - possibly cloud-filtered repo name; needs local-model retry"
+ ],
+ "scores": {
+  "szl-nemo": 8,
+  "szl-provctl": 7,
+  "szl-blocked": 6,
+  "szl-govsign": 6,
+  "szl-invariants": 6,
+  "szl-ouroboros": 4
+ },
+ "no_readme": [
+  "khipu",
+  "chaski",
+  "szl-kernel-lab"
+ ],
+ "errors": [
+  "szl-second-brain: Ollama 400 twice - retry with local model"
+ ],
+ "audits": {
+  "szl-second-brain": {
+   "finding": "ERROR: Ollama 400 twice (tranches 4+5) - retry with local qwen2.5-coder or via raw README"
+  },
+  "szl-kernel-lab": {
+   "finding": "NO README"
+  },
+  "chaski": {
+   "finding": "NO README - flagship Chaski messenger repo"
+  },
+  "khipu": {
+   "finding": "NO README - flagship Khipu repo"
+  },
+  "szl-blocked": {
+   "overall": 6,
+   "key_findings": [
+    "mojibake; 'Doctrine v11. ? = Conjecture 1' corrupted",
+    "audit-report residue in two passages",
+    "quarantine/maturity undated and uncertain",
+    "no clinical/data policy"
+   ]
+  },
+  "szl-govsign": {
+   "overall": 6,
+   "key_findings": [
+    "mojibake incl. Conjecture 1 symbol",
+    "'404 as of 2026-11-12' time-sensitive claim",
+    "duplicate negative-scope sections",
+    "UNKNOWN data boundary"
+   ]
+  },
+  "szl-provctl": {
+   "overall": 7,
+   "key_findings": [
+    "documents own stale Hub publication (missing #18/#21/#22/#23/#25 vs GitHub main); no GitHub release so weekly drift check cannot detect gap",
+    "dated 2026-11-06 status needs current verification",
+    "excerpt residue"
+   ]
+  },
+  "szl-nemo": {
+   "overall": 8,
+   "key_findings": [
+    "MATH: 'four facts' enumerated as five",
+    "'? is the weighted geometric mean' corrupted symbol",
+    "hard-coded version/test-count/date claims prone to staleness",
+    "usage references files not supplied; Python snippet uses undefined variables"
+   ]
+  },
+  "szl-invariants": {
+   "overall": 6,
+   "key_findings": [
+    "mojibake; Conjecture 1 symbol unresolved",
+    "duplicated lineage disclaimer",
+    "'if present' selfcheck - unverifiable"
+   ]
+  },
+  "szl-ouroboros": {
+   "overall": 4,
+   "key_findings": [
+    "README ends mid-sentence in Load section - 6th truncated repo",
+    "provider wording stale: three lanes described, 'Neither provider' elsewhere",
+    "keyless-lane 'now uses' vs failed runs - operational status unclear",
+    "mojibake incl. 'Aylluawpa Yachay'",
+    "clinical/PHI UNKNOWN"
+   ]
+  }
+ }
+}
