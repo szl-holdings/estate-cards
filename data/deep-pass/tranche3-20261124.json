@@ -1,0 +1,114 @@
+{
+ "label": "MEASURED (kimi-k3.1-pro README audits, CTO-reviewed)",
+ "date": "2026-11-24",
+ "tranche": 3,
+ "method": "Ollama kimi-k3.1-pro:cloud via DC; strict-JSON prompt; CTO review",
+ "repos_audited": 10,
+ "org_wide_patterns": [
+  "Third no-README repo: governed-receipt-spec2 (verify intent)",
+  "Fourth truncated README: nexus (ends 'A source merge alon')",
+  "UNCLOSED CODE FENCES breaking Markdown rendering: measured-honesty-census, prove-it (systemic writing bug)",
+  "Serialization artifact: measured-honesty-census contains '[object Object]' as preserved README content",
+  "Dockerfile contradictions: prove-it + measured-honesty-census claim Docker builds that sections say were skipped",
+  "truth-router scores 1/10 - worst repo yet (no purpose, no install, no API examples, no license)",
+  "Mojibake continues: nexus, szl-khipu-scholar (formula corruption: 'Lorenz (?, ?, ?)')"
+ ],
+ "scores": {
+  "szl-humanitarian-causal-twin": 8,
+  "szl-abstention-frontier": 7,
+  "szl-khipu-scholar": 7,
+  "nexus": 5,
+  "prove-it": 5,
+  "living-anatomy": 4,
+  "measured-honesty-census": 3,
+  "szl-marketing": 3,
+  "truth-router": 1
+ },
+ "no_readme": [
+  "governed-receipt-spec2"
+ ],
+ "audits": {
+  "living-anatomy": {
+   "overall": 4,
+   "key_findings": [
+    "three different capture dates (11-14/11-20/11-26) - current status unclear",
+    "'receipt-bearing dataset' label vs actual Docker/Uvicorn app",
+    "HF Space link omits /spaces/ - likely broken",
+    "encoding placeholders ('??', provenance markers)"
+   ]
+  },
+  "measured-honesty-census": {
+   "overall": 3,
+   "key_findings": [
+    "Dockerfile contradiction: intro says repo builds it, later says skipped - build UNVERIFIED",
+    "Run it code fence unclosed - breaks Markdown rendering, swallows content",
+    "data boundary is excerpt meta-text, actual policy UNKNOWN",
+    "preserved backing README is literally '[object Object]'",
+    "RUNNING status dated 2026-11-14 - revalidate"
+   ]
+  },
+  "nexus": {
+   "overall": 5,
+   "key_findings": [
+    "README ends mid-sentence at 'A source merge alon'",
+    "widespread encoding loss corrupts formulas ('Lorenz (?, ?, ?)', 'VCO ? VCF')",
+    "front matter placeholder 'emoji: ???'; NEXUS vs NEXUS MK-II unreconciled",
+    "reproducibility claimed with no local build/test commands"
+   ]
+  },
+  "prove-it": {
+   "overall": 5,
+   "key_findings": [
+    "Docker quickstart unreliable - Dockerfile listed as skipped",
+    "source-binding says no GitHub source identified - conflicts with this repo existing",
+    "mislabels app as 'receipt-bearing dataset'; non-Space HF link",
+    "unclosed Run it fence + stray closing fence"
+   ]
+  },
+  "szl-abstention-frontier": {
+   "overall": 7,
+   "key_findings": [
+    "doctrine says every number links a receipt - result tables have no receipt links",
+    "Quickstart uses R4/R3 on research HOLD without labeling",
+    "no dated current-status section; historical results dominate"
+   ]
+  },
+  "szl-humanitarian-causal-twin": {
+   "overall": 8,
+   "key_findings": [
+    "path mismatch: repo name vs quickstart cd szl-humanitarian-causal-twin-poc",
+    "'P&ID?graph' corrupted label",
+    "no evaluate API example"
+   ]
+  },
+  "szl-khipu-scholar": {
+   "overall": 7,
+   "key_findings": [
+    "mojibake in artifact/evidence/footer lines",
+    "CONTRADICTION: example says receipts verified against pinned lane keys; two sections say no keys pinned",
+    "4B TRAINING ETA lacks as-of date",
+    "'every step signs its work' broader than enumerated evidence"
+   ]
+  },
+  "szl-marketing": {
+   "overall": 3,
+   "key_findings": [
+    "'restored verbatim' unsubstantiated - no hashes/diff/space revision",
+    "receipt path 'wave-logs mesh/...' unlinked",
+    "no Space revision or sync date - mirror freshness unknown",
+    "PHI/clinical policy remains UNKNOWN meta-text"
+   ]
+  },
+  "truth-router": {
+   "overall": 1,
+   "key_findings": [
+    "no purpose, no install, no API examples, no license, no tests",
+    "HF Space referenced without URL",
+    "'LAP133 fire' unexplained internal shorthand"
+   ]
+  },
+  "governed-receipt-spec2": {
+   "finding": "NO README AT ALL - third no-README repo (verify intent; may be successor to governed-receipt-spec)"
+  }
+ }
+}
