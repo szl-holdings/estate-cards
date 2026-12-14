@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="title desc">
+<title id="title">SZL public estate, isometric inventory</title>
+<desc id="desc">GitHub repos: 231; HF models: 0; HF datasets: 0; HF Spaces: 38. Kernels unknown. Observed 2026-12-14T12:27:36Z. Public repository counts, not quality or training outcomes.</desc>
+<rect width="760" height="400" rx="20" fill="#030f29"/>
+<g font-family="system-ui, sans-serif">
+<text x="32" y="45" font-size="25" font-weight="700" fill="#e8eef9">SZL / Λ / Khipu</text>
+<text x="32" y="73" font-size="13" fill="#a8bbd4">PUBLIC ESTATE • DATED OBSERVATION • COMMON LINEAR SCALE</text>
+<g fill="none" stroke="#2e4669" stroke-width="1">
+<path d="M32 300H728 M32 245H728 M32 190H728 M32 135H728"/>
+</g>
+<path d="M62 128.0h90v172.0h-90Z" fill="#b8cde7"/>
+<path d="M152 128.0l18 -12v172.0l-18 12Z" fill="#607a9b"/>
+<path d="M62 128.0l18 -12h90l-18 12Z" fill="#e4ecfa"/>
+<text x="107" y="106.0" text-anchor="middle" font-size="22" font-weight="700" fill="#f1f5ff">231</text>
+<text x="107" y="324" text-anchor="middle" font-size="13" fill="#d5e0ef">GitHub repos</text>
+<path d="M240 300h90" stroke="#df735f" stroke-width="2"/>
+<text x="285" y="278.0" text-anchor="middle" font-size="22" font-weight="700" fill="#f1f5ff">0</text>
+<text x="285" y="324" text-anchor="middle" font-size="13" fill="#d5e0ef">HF models</text>
+<path d="M418 300h90" stroke="#38bdb0" stroke-width="2"/>
+<text x="463" y="278.0" text-anchor="middle" font-size="22" font-weight="700" fill="#f1f5ff">0</text>
+<text x="463" y="324" text-anchor="middle" font-size="13" fill="#d5e0ef">HF datasets</text>
+<path d="M596 271.71h90v28.29h-90Z" fill="#cda64a"/>
+<path d="M686 271.71l18 -12v28.29l-18 12Z" fill="#8b6727"/>
+<path d="M596 271.71l18 -12h90l-18 12Z" fill="#f4d992"/>
+<text x="641" y="249.70999999999998" text-anchor="middle" font-size="22" font-weight="700" fill="#f1f5ff">38</text>
+<text x="641" y="324" text-anchor="middle" font-size="13" fill="#d5e0ef">HF Spaces</text>
+<text x="32" y="361" font-size="12" fill="#a8bbd4">MEASURED 2026-12-14T12:27:36Z · public listings only</text>
+<text x="32" y="381" font-size="12" fill="#a8bbd4">Kernels: UNKNOWN · zero visible does not mean zero owned</text>
+</g></svg>
