@@ -1,0 +1,268 @@
+{
+ "label": "MEASURED (kimi-k3.1-pro README audits, reviewed by session CTO)",
+ "date": "2026-11-24",
+ "method": "Ollama kimi-k3.1-pro:cloud via DC on owner device; prompt: README audit -> compact JSON; results reviewed for accuracy",
+ "tranche": 1,
+ "repos_audited": 10,
+ "org_wide_patterns": [
+  "UTF-8/mojibake encoding corruption in READMEs across multiple repos (governed-receipt-spec, YARQA-ATTN, szl-frontier, szl-portal, szl-org-health)",
+  "Truncated READMEs: governed-receipt-spec (ends mid-link), szl-org-health (ends mid-sentence)",
+  "Missing quickstart/prerequisites section in 8/10",
+  "Honesty overclaims: estate-cards 'peer-reviewed' (AI review only), szl-ledger tamper-evidence (unsigned receipts), szl-portal gateway-health, szl-vertical-portal 'All 78 Spaces'",
+  "GOVERNANCE BUG: szl-asset-registry drift gate is fail-open when pins file absent \u2014 conflicts with fail-closed doctrine",
+  "szl-vertical-portal census timestamp appears future-dated \u2014 verify"
+ ],
+ "audits": {
+  "governed-receipt-spec": {
+   "has_what_you_need": false,
+   "title_quality": 8,
+   "overall": 6,
+   "missing_sections": [
+    "prerequisites/platforms/install",
+    "complete examples with expected PASS/FAIL output (README ends mid-link)",
+    "spec maturity/versioning/changelog",
+    "contributing/security/support"
+   ],
+   "stale_or_wrong": [
+    "encoding corruption (separators/doctrine marker)",
+    "60-second command runs pytest not receipt verification",
+    "'offline'/'one command' misleading",
+    "signer-identity implication vs stated trust boundary",
+    "time-sensitive browser-Space status"
+   ],
+   "quick_wins": [
+    "repair encoding + restore truncated Examples",
+    "one prerequisites-to-verification quickstart",
+    "move internals to linked docs",
+    "add spec status/versioning + support links",
+    "align tagline with trust boundary"
+   ]
+  },
+  "YARQA-ATTN": {
+   "has_what_you_need": true,
+   "title_quality": 6,
+   "overall": 7,
+   "missing_sections": [
+    "prerequisites (Python/PyTorch/kernels/OS/arch)",
+    "source-tree install for non-Hub example",
+    "release/compat notes v0 vs Hub v1",
+    "contributing/support/security"
+   ],
+   "stale_or_wrong": [
+    "encoding corruption",
+    "2026-10-05 historical import marked 'import-LIVE' as current status",
+    "binding file named SZL_SOURCE_BINDING.json vs SZL_KERNEL_SOURCE.json unexplained",
+    "'v0 refuses CUDA' unreconciled with v1 branch"
+   ],
+   "quick_wins": [
+    "descriptive title",
+    "fix encoding; overview-first layout",
+    "label historical block; add current verification",
+    "unify binding-file terminology + version table",
+    "add prerequisites + support links"
+   ]
+  },
+  "szl-ledger": {
+   "has_what_you_need": false,
+   "title_quality": 9,
+   "overall": 5,
+   "missing_sections": [
+    "prerequisites/install (unpublished source)",
+    "current release status + implemented-vs-planned",
+    "API/CLI reference (timestamps, errors, exit codes)",
+    "threat model for ledger/SCITT",
+    "dev/test/conformance instructions",
+    "contributing/security/changelog/LICENSE"
+   ],
+   "stale_or_wrong": [
+    "status inconsistent: scaffold vs operational claims",
+    "tamper-and-rehash detection overclaimed for unsigned receipts (self-consistent rewrite possible without trusted anchor)",
+    "SCITT citation not reproducibly pinned",
+    "hash preimage/canonicalization unstated",
+    "Python append requires timestamp; CLI does not"
+   ],
+   "quick_wins": [
+    "reconcile status; quickstart before SCITT deep-dive",
+    "qualify tamper-evidence + document threat model",
+    "specify hash preimages/timestamps + CLI examples",
+    "pin SCITT citation",
+    "add test commands + LICENSE links"
+   ]
+  },
+  "szl-data-core": {
+   "has_what_you_need": false,
+   "title_quality": 8,
+   "overall": 6,
+   "missing_sections": [
+    "requirements/install",
+    "runnable quickstart",
+    "API details (schemas, errors, concurrency, persistence)",
+    "project status/CI/repo+HF links",
+    "contributing/support/security"
+   ],
+   "stale_or_wrong": [
+    "2026-11-22 owner directive + device-specific self-test lack commit/CI verification",
+    "'every stored row is receipt-verified' ambiguous",
+    "HF mirror asserted but not linked"
+   ],
+   "quick_wins": [
+    "add Python/SQLite versions + quickstart",
+    "example receipt JSON + error codes",
+    "document WAL/concurrency/migrations/tamper limits",
+    "replace static self-test with CI results",
+    "link mirror/LICENSE; move narrative to history"
+   ]
+  },
+  "szl-vertical-portal": {
+   "has_what_you_need": false,
+   "title_quality": 7,
+   "overall": 5,
+   "missing_sections": [
+    "demo URL + CI/Pages badges",
+    "prerequisites/build/deploy commands",
+    "census refresh + schema + cadence",
+    "architecture guide + screenshot",
+    "contributing/license"
+   ],
+   "stale_or_wrong": [
+    "Live page placeholder \u2014 Pages not enabled",
+    "census timestamp 2026-11-20T23:15Z appears future-dated \u2014 verify",
+    "'All 78 Spaces' overclaims anonymous census (private assets excluded)",
+    "counts lack last-verified metadata",
+    "'link is the live truth' ambiguous vs build-time snapshots"
+   ],
+   "quick_wins": [
+    "enable Pages + badges",
+    "copy-paste quickstart",
+    "link BUILD-RECEIPT.json/ALIGNMENT-3D.md/LEADERS.md/validators",
+    "qualify counts by scope+timestamp",
+    "add screenshots incl. 3D fallback"
+   ]
+  },
+  "szl-frontier": {
+   "has_what_you_need": true,
+   "title_quality": 8,
+   "overall": 7,
+   "missing_sections": [
+    "config/env vars",
+    "usage walkthrough with output",
+    "architecture map",
+    "troubleshooting/support",
+    "contributing/security",
+    "LICENSE section"
+   ],
+   "stale_or_wrong": [
+    "broken encoding throughout (HF emoji, doctrine text)",
+    "retained gate table misleading (round 1 20/20; rounds 2-3 'held'; round 4 omitted)",
+    "EVALUATION/OPERATIONAL/Production HOLD not reconciled or dated",
+    "point-in-time claims lack as-of dates"
+   ],
+   "quick_wins": [
+    "repair encoding",
+    "remove duplicate logo/nested H1",
+    "reconcile + date statuses with evidence links",
+    "current four-round gate table",
+    "usage example + links"
+   ]
+  },
+  "szl-portal": {
+   "has_what_you_need": true,
+   "title_quality": 8,
+   "overall": 8,
+   "missing_sections": [
+    "local quickstart (frontend/backend/Worker)",
+    "contributing/support/security",
+    "CI/release status + audit snapshot owner/cadence"
+   ],
+   "stale_or_wrong": [
+    "PyPI/gateway observations are 2026-11-19 snapshots needing re-verification",
+    "/health ok does not substantiate 'live revenue-gated gateway'",
+    "'Aligned across PyPI/Cloudflare' implies published despite NOT_PUBLISHED/NOT_DEPLOYED",
+    "mojibake in 'GitHub ? Hugging Face' + footer"
+   ],
+   "quick_wins": [
+    "fix mojibake; validate UTF-8",
+    "link PRs + dated evidence",
+    "make ALIGNMENT/INVESTOR/DEVELOPER/RUNBOOK clickable",
+    "copy-paste local quickstart",
+    "clarify alignment wording vs audit state"
+   ]
+  },
+  "estate-cards": {
+   "has_what_you_need": false,
+   "title_quality": 6,
+   "overall": 6,
+   "missing_sections": [
+    "install/prerequisites",
+    "config/auth for GitHub+HF audits (permissions, rate limits)",
+    "end-to-end card generation + GitHub workflow with sample output",
+    "testing/troubleshooting/contributing"
+   ],
+   "stale_or_wrong": [
+    "claims GitHub support but no GitHub generation path in Usage",
+    "'peer-reviewed' substantiated only by AI design review \u2014 misleading",
+    "2026-11-20 incident narrative has no resolution/current status"
+   ],
+   "quick_wins": [
+    "clone-to-dry-run quickstart",
+    "document credentials/permissions/rate limits",
+    "generated-card example or narrow the claim",
+    "move incident hashes to linked record",
+    "rename review claim accurately + link LICENSE/tests"
+   ]
+  },
+  "szl-asset-registry": {
+   "has_what_you_need": false,
+   "title_quality": 7,
+   "overall": 7,
+   "missing_sections": [
+    "prerequisites/install/auth",
+    "quickstart (generate/validate/regenerate/drift-gate)",
+    "schemas for asset_map/pins/backlog/receipts",
+    "CI enforcement details + files index",
+    "license/contributing/security"
+   ],
+   "stale_or_wrong": [
+    "129-row prior-sweep vs 666-648=18 reconciliation unclear",
+    "666/648 to 397/356/41 transition not bridged",
+    "regenerate inputs (org_audit.json/hf_census.json) unexplained",
+    "MISSING PINS FILE RETURNS EXIT 0 (fail-open) \u2014 bypassable, conflicts with fail-closed doctrine unless informational-only",
+    "Files section omits referenced tools; truncated hashes"
+   ],
+   "quick_wins": [
+    "5-minute quickstart",
+    "historical narrative to docs + dated status table",
+    "document schemas with examples",
+    "make missing pins fail closed in enforcing CI",
+    "complete Files index + support links"
+   ]
+  },
+  "szl-org-health": {
+   "has_what_you_need": false,
+   "title_quality": 6,
+   "overall": 5,
+   "missing_sections": [
+    "prerequisites/runtime/credential scopes",
+    "install/config",
+    "quickstart with dashboard URL + output",
+    "architecture/glossary",
+    "dev/testing",
+    "troubleshooting",
+    "contributing/security/license"
+   ],
+   "stale_or_wrong": [
+    "README ENDS MID-SENTENCE ('Scoped Space readiness projection') \u2014 truncated",
+    "broken replacement chars in nav",
+    "Kernels mentioned later but omitted from inventory scope",
+    "unexplained 2026-11-17 guard date"
+   ],
+   "quick_wins": [
+    "newcomer overview + dashboard link + screenshot",
+    "prereqs/env/token table + quickstart",
+    "restore truncated ending + fix nav",
+    "TOC + move collector details to docs",
+    "dev/test commands + support links"
+   ]
+  }
+ }
+}

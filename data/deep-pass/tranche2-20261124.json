@@ -1,0 +1,222 @@
+{
+ "label": "MEASURED (kimi-k3.1-pro README audits, CTO-reviewed)",
+ "date": "2026-11-24",
+ "tranche": 2,
+ "method": "Ollama kimi-k3.1-pro:cloud via DC; strict-JSON audit prompt; CTO review of every result",
+ "repos_audited": 10,
+ "org_wide_patterns": [
+  "2 repos with NO README at all: szl-command-center, release-gate-fixture (fixture may be intentional - verify)",
+  "2 more truncated READMEs: gdw-frontier (ends 'When a governe'), szl-defensive-control-plane (ends mid security-reporting instruction)",
+  "Mojibake/encoding corruption continues (frontier-compass, gdw-frontier, szl-defensive-control-plane, szl-v14, alloyscape-sandbox-artifex) - systemic across tranches 1+2",
+  "'UNKNOWN data-boundary' meta-text blocks appear in several repos (excerpt boilerplate) - unresolved policy text",
+  "puzzle-frontier: 'contamination-free' overclaim - violates same honesty rigor as Behnamian certified-puzzle methodology",
+  "frontier-compass lowest score yet (4)"
+ ],
+ "audits": {
+  "szl-inference-gateway": {
+   "overall": 7,
+   "title_quality": 8,
+   "missing": [
+    "current release/deployment status with dated evidence",
+    "prerequisites incl. Cloudflare/JWKS provisioning",
+    "config + CLI reference",
+    "ops/security runbook",
+    "dev/test + PyPI changelog"
+   ],
+   "stale_or_wrong": [
+    "'receipts linked above' dangles - no receipts linked",
+    "reachability observation historical but presented as 'as deployed'",
+    "'nothing serves until verified' conflicts with diagnostic fallback",
+    "public GET behavior ambiguous"
+   ],
+   "quick_wins": [
+    "lead with current status + evidence appendix",
+    "read-only quickstart w/ intentional nonzero exit explained",
+    "config/CLI/public-route tables",
+    "reconcile diagnostic-server wording",
+    "test commands + troubleshooting runbook"
+   ]
+  },
+  "frontier-compass": {
+   "overall": 4,
+   "title_quality": 7,
+   "missing": [
+    "prerequisites/permissions",
+    "quickstart for nightly workflows",
+    "config: schedules, pinned AxiomMath commits",
+    "outputs/artifacts location",
+    "architecture terms (observer vs watch)",
+    "contributing/security/license"
+   ],
+   "stale_or_wrong": [
+    "corrupted separators in header",
+    "data-boundary paragraph is meta-text about an excerpt - actual PHI/synthetic policy unstated",
+    "unlinked '(moved from .github#776)' note opaque"
+   ],
+   "quick_wins": [
+    "fix separators + one-sentence overview",
+    "What-you-need + quickstart",
+    "document config/schedules/pins/outputs",
+    "replace UNKNOWN excerpt boilerplate with real policy",
+    "relative links + clarify migration note"
+   ]
+  },
+  "frontier-console": {
+   "overall": 8,
+   "title_quality": 8,
+   "missing": [
+    "prerequisites (Python/Docker versions)",
+    "config reference",
+    "live console URL + screenshot",
+    "troubleshooting",
+    "contributing/security/LICENSE"
+   ],
+   "stale_or_wrong": [
+    "emoji ?? placeholder unresolved",
+    "'Evaluation and measured results' contains no actual measurements/date/revision",
+    "non-clinical UNKNOWN unresolved",
+    "proof_url self-referential"
+   ],
+   "quick_wins": [
+    "fix emoji + prominent links",
+    "prereqs + config table + Docker commands",
+    "revision-bound verification results or rename section",
+    "resolve non-clinical UNKNOWN",
+    "LICENSE/support links"
+   ]
+  },
+  "gdw-frontier": {
+   "overall": 6,
+   "title_quality": 6,
+   "missing": [
+    "License",
+    "security + definitive PHI policy",
+    "contributing/support",
+    "consolidated config reference",
+    "troubleshooting + expected output"
+   ],
+   "stale_or_wrong": [
+    "README ENDS MID-SENTENCE at 'When a governe' - truncated",
+    "encoding corruption in header + diagram",
+    "title does not match repo name; GDW/GDW-X/Wave 34/Wave 37/v0.3.0 naming unreconciled",
+    "quickstart prereqs incomplete (OpenSSL, Python)",
+    "data-boundary is meta-text, policy UNKNOWN"
+   ],
+   "quick_wins": [
+    "restore truncated ending + fix UTF-8",
+    "align title + doc map",
+    "enforceable data policy + LICENSE/SECURITY",
+    "reproducible clean-checkout quickstart",
+    "TOC; move wave history to docs"
+   ]
+  },
+  "szl-command-center": {
+   "overall": null,
+   "title_quality": null,
+   "finding": "NO README AT ALL"
+  },
+  "szl-defensive-control-plane": {
+   "overall": 8,
+   "title_quality": 9,
+   "missing": [
+    "Python quickstart for signed-event flow",
+    "License",
+    "contributing/support",
+    "config reference + key rotation",
+    "release/changelog pointer"
+   ],
+   "stale_or_wrong": [
+    "mojibake in header",
+    "clinical/patient-data sentence stale/copied - not this repo's boundary",
+    "README TRUNCATED MID-SENTENCE in security-reporting section ('Do not open a public issue c')",
+    "version 0.4.0 hard-coded in prose + Docker example - verify"
+   ],
+   "quick_wins": [
+    "repair truncated security ending + separators",
+    "rewrite data-handling boundary",
+    "runnable quickstart",
+    "License/support/release links",
+    "config table + release checklist"
+   ]
+  },
+  "szl-v14": {
+   "overall": 5,
+   "title_quality": 6,
+   "missing": [
+    "plain-English overview",
+    "prerequisites (Python/OS)",
+    "fresh-clone quickstart",
+    "CLI reference (doctor/audit/verify-claims/deploy/remediate/export)",
+    "snapshot interpretation guide",
+    "safety/permissions model + support"
+   ],
+   "stale_or_wrong": [
+    "mojibake separators",
+    "'live snapshots' vs fixed 2026-08-31 capture date conflict",
+    "payload_builder commands not runnable from root",
+    "blanket 'Read-only' claim vs deploy/remediate/dns apply",
+    "HF 44/38/47 and CF 6003/6103 unlabeled"
+   ],
+   "quick_wins": [
+    "fix separators + OPERATOR_PACKET first-read link",
+    "plain overview",
+    "tested fresh-clone quickstart",
+    "document read-only guarantee vs mutating commands",
+    "date/label every snapshot metric"
+   ]
+  },
+  "release-gate-fixture": {
+   "overall": null,
+   "title_quality": null,
+   "finding": "NO README AT ALL (note: fixture repo - README may be intentionally absent; verify intent)"
+  },
+  "alloyscape-sandbox-artifex": {
+   "overall": 5,
+   "title_quality": 5,
+   "missing": [
+    "access prerequisites",
+    "resolved data-governance boundary (PHI/synthetic)",
+    "archive provenance (date/source/owner/successor)",
+    "descriptions of INBOX/craft/projects",
+    "support/contact"
+   ],
+   "stale_or_wrong": [
+    "encoding artifacts",
+    "data-boundary is unresolved meta-commentary (UNKNOWN)",
+    "INBOX/craft/projects called 'files' without types established"
+   ],
+   "quick_wins": [
+    "descriptive title + fix encoding",
+    "approved data classification + PHI rules",
+    "linked contents table",
+    "archive provenance",
+    "access note + dedupe disclaimers"
+   ]
+  },
+  "puzzle-frontier": {
+   "overall": 6,
+   "title_quality": 6,
+   "missing": [
+    "prerequisites (Python/system deps)",
+    "source install + env config (x402/Cloudflare)",
+    "dataset schema (bank IDs, answers_by_id) + grading example",
+    "testing + solver certification repro",
+    "decontamination methodology + citations",
+    "contributing/support/security"
+   ],
+   "stale_or_wrong": [
+    "PyPI 404 status dated 2026-11-19 - re-verify",
+    "'install from source below' but no clone URL",
+    "'contamination-free'/'never in any training corpus' overclaim - fresh seeds alone don't prove it (see Behnamian paper: same rigor)",
+    "'Zero LLM calls' ambiguous for an LLM eval project"
+   ],
+   "quick_wins": [
+    "prereqs + copy-paste clone/install/run",
+    "define answers_by_id + grading example",
+    "re-check PyPI",
+    "link certification/decontamination evidence + soften absolutes",
+    "config table + test links"
+   ]
+  }
+ }
+}
