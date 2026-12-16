@@ -48,7 +48,7 @@ for kind, key in (('model', 'hf_models'), ('dataset', 'hf_datasets'), ('space', 
         if item.get('private'):
             private_note.append({'kind': kind, 'repo': item['id']})
 
-with open(os.path.join(ROOT, 'queue.jsonl'), 'w', encoding='utf-8') as f:
+with open(os.path.join(ROOT, 'data', 'queue.jsonl'), 'w', encoding='utf-8') as f:
     for q in queue:
         f.write(json.dumps(q, ensure_ascii=False) + chr(10))
 with open(os.path.join(ROOT, 'data', 'private-at-audit.json'), 'w', encoding='utf-8') as f:
