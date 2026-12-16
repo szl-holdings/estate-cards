@@ -42,24 +42,47 @@ def _num(v):
         return str(v)
 
 
-def _empty(w, h, title):
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">' % (w, h, w, h)]
-    out.append("<title>%s</title><desc>No admissible data.</desc>" % _esc(title or "Chart"))
+def _capture_line(source, captured_at):
+    """A source and capture time the caller already holds. Never invents a status label."""
+    parts = []
+    if isinstance(source, str) and source:
+        parts.append(source)
+    if isinstance(captured_at, str) and captured_at:
+        parts.append("captured " + captured_at)
+    return " · ".join(parts)
+
+
+def _svg_start(w, h, title, desc, fallback):
+    """Open an SVG whose ink sits on an explicit paper rect, so a dark page cannot hide it."""
+    name = _esc(title or fallback)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
+            'role="img" aria-label="%s"><title>%s</title><desc>%s</desc>'
+            '<rect x="0" y="0" width="%d" height="%d" fill="%s"/>' %
+            (w, h, w, h, name, name, _esc(desc), w, h, PAPER))
+
+
+def _empty(w, h, title, note=""):
+    note = note or ""
+    svg_h = h + (22 if note else 0)
+    out = [_svg_start(w, svg_h, title, "No admissible data.", "Chart")]
     if title:
         out.append(_txt(10, 18, title, 13, INK, "start", 600))
-    out.append(_txt(w / 2, h / 2, "no admissible data - UNKNOWN", 11, SILVER_MID, "middle"))
+    out.append(_txt(w / 2, h / 2, "no admissible data - UNKNOWN", 11, INK, "middle"))
+    if note:
+        out.append(_txt(10, svg_h - 8, note, 11, INK))
     out.append("</svg>")
     return "".join(out)
 
 
 def line_chart(series, width=720, height=280, x_labels=None, y_fmt=None,
-               title=None, legend=None, fill_area=False):
+               title=None, legend=None, fill_area=False, source=None, captured_at=None):
     """series: list of dicts {name, points:[(x,y), ...]} on a shared numeric x scale."""
     w, h = width, height
     ml, mr, mt, mb = 58, 16, 30, 34
+    note = _capture_line(source, captured_at)
     pts_all = [p for s_ in series for p in s_.get("points", [])]
     if not pts_all:
-        return _empty(w, h, title)
+        return _empty(w, h, title, note)
     xs = [p[0] for p in pts_all]
     ys = [p[1] for p in pts_all]
     xmin, xmax, ymin, ymax = min(xs), max(xs), min(ys), max(ys)
@@ -67,7 +90,10 @@ def line_chart(series, width=720, height=280, x_labels=None, y_fmt=None,
         ymax = ymin + 1.0
     def X(x): return ml + (x - xmin) / ((xmax - xmin) or 1.0) * (w - ml - mr)
     def Y(y): return mt + (1 - (y - ymin) / (ymax - ymin)) * (h - mt - mb)
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">' % (w, h, w, h)]
+    desc = "; ".join(
+        "%s (%d points)" % (s_.get("name") or "series", len(s_.get("points") or [])) for s_ in series)
+    svg_h = h + (18 if note else 0)
+    parts = [_svg_start(w, svg_h, title, desc or "Line chart", "Line chart")]
     if title:
         parts.append(_txt(ml, 16, title, 13, INK, "start", 600))
     for i in range(5):
@@ -97,22 +123,27 @@ def line_chart(series, width=720, height=280, x_labels=None, y_fmt=None,
     if x_labels:
         for xv, lab in x_labels:
             parts.append(_txt(X(xv), h - mb + 14, lab, 10, SILVER_LO, "middle"))
+    if note:
+        parts.append(_txt(ml, svg_h - 6, note, 11, INK))
     parts.append("</svg>")
     return "".join(parts)
 
 
-def donut(parts_, size=170, hole=0.62, title=None, legend=True):
+def donut(parts_, size=170, hole=0.62, title=None, legend=True, source=None, captured_at=None):
     """parts_: [(label, value, color?)]"""
+    note = _capture_line(source, captured_at)
     w = size + (250 if legend else 0)
     h = max(size, 26 + 22 * len(parts_))
     if not parts_:
-        return _empty(w, h, title)
+        return _empty(w, h, title, note)
     if any(not math.isfinite(v) or v < 0 for _, v, *_ in parts_):
         raise ValueError("donut values must be finite and nonnegative")
     total = sum(v for _, v, *_ in parts_)
     single_sector = sum(v > 0 for _, v, *_ in parts_) == 1
     cx, cy, r = size / 2, h / 2, min(size, h) / 2 - 8
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">' % (w, h, w, h)]
+    svg_h = h + (20 if note else 0)
+    desc = "; ".join("%s: %s" % (item[0], _num(item[1])) for item in parts_)
+    out = [_svg_start(w, svg_h, title, desc or "Donut chart", "Donut chart")]
     if title:
         out.append(_txt(10, 16, title, 13, INK, "start", 600))
         cy = cy + 8
@@ -146,29 +177,38 @@ def donut(parts_, size=170, hole=0.62, title=None, legend=True):
             ly = 26 + i * 22
             out.append('<rect x="%d" y="%d" width="11" height="11" rx="2" fill="%s"/>' % (size + 12, ly - 11, col))
             out.append(_txt(size + 30, ly, "%s: %s" % (item[0], _num(item[1])), 11, SILVER_LO))
+    if note:
+        out.append(_txt(10, svg_h - 6, note, 11, INK))
     out.append("</svg>")
     return "".join(out)
 
 
-def hbar(items, width=720, row_h=30, title=None):
-    """Render measured, nonnegative quantities on a common zero-based scale."""
+def hbar(items, width=720, row_h=30, title=None, source=None, captured_at=None):
+    """Render nonnegative quantities on a common zero-based scale.
+
+    Category names are the direct labels. A zero baseline and end tick are the axis.
+    Color is only a series swatch, so there is no second legend. source and
+    captured_at are printed only when the caller supplies them.
+    """
+    note = _capture_line(source, captured_at)
     if not items:
-        return _empty(width, 72, title or "Horizontal bar chart")
+        return _empty(width, 72, title or "Horizontal bar chart", note)
     if any(isinstance(value, bool) or not math.isfinite(value) or value < 0 for _, value, *_ in items):
         raise ValueError("bar values must be finite and nonnegative")
-    h = 36 + row_h * len(items)
     label_length = max(len(str(item[0])) for item in items)
     lab_w = min(max(210, 16 + 7 * label_length), width * 0.46)
     plot_w = max(0, width - lab_w - min(110, width * 0.16))
     vmax = max(value for _, value, *_ in items)
-    name = _esc(title or "Horizontal bar chart")
-    description = _esc("; ".join("%s: %s" % (label, _num(value)) for label, value, *_ in items))
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
-           'role="img" aria-label="%s"><title>%s</title><desc>%s</desc>'
-           '<rect width="100%%" height="100%%" rx="8" fill="#ffffff"/>' %
-           (width, h, width, h, name, name, description)]
+    axis_y = 30 + row_h * len(items) + 4
+    h = axis_y + (36 if note else 18)
+    description = "; ".join("%s: %s" % (label, _num(value)) for label, value, *_ in items)
+    if note:
+        description = description + ". " + note
+    out = [_svg_start(width, h, title, description, "Horizontal bar chart")]
     if title:
         out.append(_txt(12, 18, title, 13, INK, "start", 600))
+    out.append('<line x1="%.1f" y1="28" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' %
+               (lab_w, lab_w, axis_y, SILVER_LO))
     for i, item in enumerate(items):
         label, value = item[:2]
         color = item[2] if len(item) > 2 and item[2] else SERIES[i % len(SERIES)]
@@ -178,7 +218,13 @@ def hbar(items, width=720, row_h=30, title=None):
         out.append('<rect x="%.1f" y="%.1f" width="%.12g" height="%.1f" rx="4" fill="%s" '
                    'fill-opacity="0.88"/>' %
                    (lab_w, y + 6, bar_width, row_h - 14, _esc(color)))
-        out.append(_txt(lab_w + bar_width + 8, y + row_h / 2 + 4, _num(value), 10.5, SILVER_LO))
+        out.append(_txt(lab_w + bar_width + 8, y + row_h / 2 + 4, _num(value), 10.5, INK))
+    out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' %
+               (lab_w, axis_y, lab_w + plot_w, axis_y, SILVER_LO))
+    out.append(_txt(lab_w, axis_y + 12, "0", 10, INK, "start"))
+    out.append(_txt(lab_w + plot_w, axis_y + 12, _num(vmax), 10, INK, "end"))
+    if note:
+        out.append(_txt(12, h - 8, note, 11, INK))
     out.append("</svg>")
     return "".join(out)
 
@@ -194,6 +240,6 @@ def sparkline(points, width=160, height=36, color=CORAL):
     def X(x): return 2 + (x - xmin) / ((xmax - xmin) or 1) * (width - 4)
     def Y(y): return 3 + (1 - (y - ymin) / (ymax - ymin)) * (height - 6)
     poly = " ".join("%.1f,%.1f" % (X(p[0]), Y(p[1])) for p in points)
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">'
+    return (_svg_start(width, height, None, "Sparkline", "Sparkline") +
             '<polyline points="%s" fill="none" stroke="%s" stroke-width="1.8" stroke-linecap="round"/></svg>'
-            % (width, height, width, height, poly, color))
+            % (poly, color))

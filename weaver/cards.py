@@ -172,30 +172,60 @@ def _footer(kind, repo_id, ts, extra=''):
     return body
 
 
-def evidence_charts(audit, repo_id):
+def _measured_mesh_names_dataset(repo_id, mesh):
+    """The mesh chart describes one dataset listing, and only a MEASURED one.
+
+    A file list without mesh.label == MEASURED is not a measured observation.
+    The audit source must name this dataset as a whole token. A GitHub mapping
+    is not that observation, and neither is the organization fallback.
+    """
+    if type(repo_id) is not str or not PUBLIC_REPO.fullmatch(repo_id):
+        return False
+    if not isinstance(mesh, dict) or mesh.get('label') != 'MEASURED':
+        return False
+    files = mesh.get('files')
+    if not isinstance(files, list) or not files:
+        return False
+    source = mesh.get('source')
+    if not isinstance(source, str) or not source or len(source) > 240:
+        return False
+    slug = repo_id.split('/', 1)[1]
+    return re.search(
+        r'(?<![A-Za-z0-9_.-])' + re.escape(slug) + r'(?![A-Za-z0-9_.-])', source) is not None
+
+
+def evidence_charts(audit, repo_id, kind=None):
     """Return dict {asset_name: svg} of honest charts for this repo, from audit data only."""
     out = {}
     # org context donut for every card (small, honest)
     m = audit['hf_models']['total']
     d = audit['hf_datasets']['total']
     s = audit['hf_spaces']['total']
+    generated_at = audit.get('generated_at')
     out['org-context.svg'] = charts.donut(
-        [('models', m), ('datasets', d), ('spaces', s)], title='Estate artifacts (MEASURED %s)' % audit['generated_at'])
-    # mesh receipts timeline facts if present
-    mesh_files = audit.get('mesh', {}).get('files') or []
-    if mesh_files:
+        [('models', m), ('datasets', d), ('spaces', s)],
+        title='Estate artifacts (MEASURED %s)' % generated_at,
+        captured_at=generated_at if isinstance(generated_at, str) else None)
+    # The mesh listing is one dataset's files. It is not estate-wide evidence.
+    mesh = audit.get('mesh') or {}
+    if kind == 'dataset' and _measured_mesh_names_dataset(repo_id, mesh):
         fam = {}
-        for f in mesh_files:
+        for f in mesh['files']:
             key = os.path.basename(f).split('-20')[0].split('-v1')[0][:34]
             fam[key] = fam.get(key, 0) + 1
         top = sorted(fam.items(), key=lambda kv: -kv[1])[:12]
-        out['mesh-receipts.svg'] = charts.hbar([(k, v) for k, v in top],
-                                               title='Receipt families on khipu-scholar-runs mesh/ (MEASURED)')
+        slug = repo_id.split('/', 1)[1]
+        fetched_at = mesh.get('fetched_at')
+        out['mesh-receipts.svg'] = charts.hbar(
+            [(k, v) for k, v in top],
+            title='Receipt families on %s mesh/ (MEASURED)' % slug,
+            source=mesh.get('source'),
+            captured_at=fetched_at if isinstance(fetched_at, str) else None)
     return out
 
 
 def model_card(repo_id, audit, meta_extra=None):
-    charts_assets = evidence_charts(audit, repo_id)
+    charts_assets = evidence_charts(audit, repo_id, 'model')
     kind = 'model'
     src = policy.MAP.get(repo_id)
     name = repo_id.split('/')[-1]
@@ -230,9 +260,11 @@ def model_card(repo_id, audit, meta_extra=None):
     body.append('')
     body.append('## Evidence')
     body.append('')
-    if charts_assets:
+    if 'org-context.svg' in charts_assets:
         body.append('<p><img src="assets/szl-card/org-context.svg" alt="Estate context" width="420" /></p>')
+    if 'mesh-receipts.svg' in charts_assets:
         body.append('<p><img src="assets/szl-card/mesh-receipts.svg" alt="Receipt families" width="720" /></p>')
+    if charts_assets:
         body.append('')
         body.append('Charts are deterministic stdlib SVG generated from the audit snapshot '
                     '(%s, MEASURED). Where this repo lacks a measured curve, we say UNKNOWN rather than invent one.' % audit['generated_at'])
@@ -246,7 +278,7 @@ def model_card(repo_id, audit, meta_extra=None):
 
 
 def _data_or_space_card(kind, repo_id, audit, purpose):
-    charts_assets = evidence_charts(audit, repo_id)
+    charts_assets = evidence_charts(audit, repo_id, kind)
     name = repo_id.split('/')[-1]
     if kind == 'space':
         namespace = 'spaces'
@@ -271,7 +303,8 @@ def _data_or_space_card(kind, repo_id, audit, purpose):
         body.append('- **GitHub organization:** %s (repository mapping unavailable)' % policy.GH)
     body.append('')
     if 'mesh-receipts.svg' in charts_assets:
-        body.append('<p><img src="assets/szl-card/mesh-receipts.svg" alt="Estate receipt families" width="720" /></p>')
+        slug = repo_id.split('/', 1)[-1]
+        body.append('<p><img src="assets/szl-card/mesh-receipts.svg" alt="Receipt families on %s mesh/" width="720" /></p>' % slug)
         body.append('')
     return '\n'.join(body), charts_assets
 
