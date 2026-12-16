@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#57c8ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0b3a66" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe27a" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#a06a00" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="#050510"/>
+  <rect width="960" height="540" fill="url(#scan)"/>
+
+  <text x="480" y="42" text-anchor="middle" fill="#e8f4ff" font-size="26" font-weight="700" letter-spacing="6">r33 - THE CLOSEST-EVER CHALLENGER</text>
+  <text x="480" y="68" text-anchor="middle" fill="#8fa8c9" font-size="13" letter-spacing="2">overall gate score vs locked threshold 0.9322 · measured, receipted</text>
+
+  <g stroke="#16233f" stroke-width="1" opacity="0.6">
+    <line x1="120" y1="120" x2="880" y2="120"/>
+    <line x1="120" y1="180" x2="880" y2="180"/>
+    <line x1="120" y1="240" x2="880" y2="240"/>
+    <line x1="120" y1="300" x2="880" y2="300"/>
+    <line x1="120" y1="360" x2="880" y2="360"/>
+    <line x1="120" y1="420" x2="880" y2="420"/>
+  </g>
+  <g fill="#5b6f8f" font-size="11">
+    <text x="108" y="124" text-anchor="end">0.94</text>
+    <text x="108" y="184" text-anchor="end">0.92</text>
+    <text x="108" y="244" text-anchor="end">0.90</text>
+    <text x="108" y="304" text-anchor="end">0.88</text>
+    <text x="108" y="364" text-anchor="end">0.86</text>
+    <text x="108" y="424" text-anchor="end">0.84</text>
+  </g>
+
+  <line x1="120" y1="146" x2="880" y2="146" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="10 7" filter="url(#glow)">
+    <animate attributeName="stroke-opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+  </line>
+  <text x="872" y="138" text-anchor="end" fill="#ffd700" font-size="13" font-weight="700">GATE 0.9322 - promotion locked</text>
+
+  <g>
+    <rect x="190" y="292" width="90" height="168" fill="url(#bar)" filter="url(#glow)">
+      <animate attributeName="y" values="360;292" dur="1.2s" fill="freeze"/>
+      <animate attributeName="height" values="100;168" dur="1.2s" fill="freeze"/>
+    </rect>
+    <text x="235" y="282" text-anchor="middle" fill="#9fdcff" font-size="15" font-weight="700">0.8438</text>
+    <text x="235" y="480" text-anchor="middle" fill="#cfe3ff" font-size="13">r30d</text>
+    <text x="235" y="497" text-anchor="middle" fill="#667b99" font-size="11">RED</text>
+  </g>
+  <g>
+    <rect x="420" y="268" width="90" height="192" fill="url(#bar)" filter="url(#glow)">
+      <animate attributeName="y" values="340;268" dur="1.2s" begin="0.2s" fill="freeze"/>
+      <animate attributeName="height" values="120;192" dur="1.2s" begin="0.2s" fill="freeze"/>
+    </rect>
+    <text x="465" y="258" text-anchor="middle" fill="#9fdcff" font-size="15" font-weight="700">0.8541</text>
+    <text x="465" y="480" text-anchor="middle" fill="#cfe3ff" font-size="13">r30f best</text>
+    <text x="465" y="497" text-anchor="middle" fill="#667b99" font-size="11">ckpt320 · RED</text>
+  </g>
+  <g>
+    <rect x="650" y="157" width="90" height="303" fill="url(#barGold)" filter="url(#glow)">
+      <animate attributeName="y" values="300;157" dur="1.4s" begin="0.4s" fill="freeze"/>
+      <animate attributeName="height" values="160;303" dur="1.4s" begin="0.4s" fill="freeze"/>
+      <animate attributeName="opacity" values="1;0.75;1" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="695" y="147" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="800">0.9271</text>
+    <text x="695" y="480" text-anchor="middle" fill="#ffe9b0" font-size="13" font-weight="700">r33</text>
+    <text x="695" y="497" text-anchor="middle" fill="#c9a227" font-size="11">closest-ever · 0.0051 short</text>
+  </g>
+
+  <circle cx="740" cy="152" r="5" fill="#ffffff" filter="url(#glow)">
+    <animate attributeName="r" values="3;7;3" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="480" y="522" text-anchor="middle" fill="#667b99" font-size="12">r33 reached 99.45% of the locked gate - the champion held · all scores from locked-gate v3 evals</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="curve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#57c8ff"/>
+      <stop offset="60%" stop-color="#9b6bff"/>
+      <stop offset="100%" stop-color="#ffd700"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#57c8ff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#57c8ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" fill="#050510"/>
+  <text x="480" y="42" text-anchor="middle" fill="#e8f4ff" font-size="26" font-weight="700" letter-spacing="6">NEMOTRON EVOLVE - 500-STEP FIRE</text>
+  <text x="480" y="68" text-anchor="middle" fill="#8fa8c9" font-size="13" letter-spacing="2">measured loss points · smoke 20 steps then single-shot 500 · NaN-guarded trainer · owner-approved schema v2</text>
+
+  <g stroke="#16233f" stroke-width="1" opacity="0.6">
+    <line x1="140" y1="120" x2="900" y2="120"/>
+    <line x1="140" y1="190" x2="900" y2="190"/>
+    <line x1="140" y1="260" x2="900" y2="260"/>
+    <line x1="140" y1="330" x2="900" y2="330"/>
+    <line x1="140" y1="400" x2="900" y2="400"/>
+    <line x1="140" y1="450" x2="900" y2="450" stroke="#3a4f75" stroke-width="2"/>
+  </g>
+  <g fill="#5b6f8f" font-size="11">
+    <text x="128" y="124" text-anchor="end">22</text>
+    <text x="128" y="194" text-anchor="end">20</text>
+    <text x="128" y="264" text-anchor="end">18</text>
+    <text x="128" y="334" text-anchor="end">16</text>
+    <text x="128" y="404" text-anchor="end">14</text>
+  </g>
+
+  <text x="250" y="472" text-anchor="middle" fill="#667b99" font-size="11">smoke (steps 1-20, 31s)</text>
+  <text x="660" y="472" text-anchor="middle" fill="#667b99" font-size="11">500-step run (sampled log points, steps ~285-320)</text>
+  <line x1="440" y1="450" x2="440" y2="120" stroke="#31415f" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <path d="M170 154 L250 158 L330 178 L410 196" fill="none" stroke="#57c8ff" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="stroke-dasharray" values="0 1200;1200 0" dur="1.6s" fill="freeze"/>
+  </path>
+  <g fill="#9fdcff" filter="url(#glow)">
+    <circle cx="170" cy="154" r="5"><animate attributeName="r" values="3;7;3" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="250" cy="158" r="5"/>
+    <circle cx="330" cy="178" r="5"/>
+    <circle cx="410" cy="196" r="5"/>
+  </g>
+  <g fill="#8fa8c9" font-size="11">
+    <text x="170" y="140" text-anchor="middle">25.66</text>
+    <text x="250" y="144" text-anchor="middle">25.84</text>
+    <text x="330" y="164" text-anchor="middle">24.07</text>
+    <text x="410" y="182" text-anchor="middle">22.39</text>
+  </g>
+
+  <path d="M470 262 L590 300 L710 280 L830 318" fill="none" stroke="url(#curve)" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="stroke-dasharray" values="0 1200;1200 0" dur="1.8s" begin="0.6s" fill="freeze"/>
+  </path>
+  <path d="M470 262 L590 300 L710 280 L830 318 L830 450 L470 450 Z" fill="url(#area)" opacity="0.5"/>
+  <g fill="#ffd700" filter="url(#glow)">
+    <circle cx="470" cy="262" r="5"><animate attributeName="r" values="3;7;3" dur="2s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="590" cy="300" r="5"/>
+    <circle cx="710" cy="280" r="5"/>
+    <circle cx="830" cy="318" r="5"/>
+  </g>
+  <g fill="#ffe9b0" font-size="11">
+    <text x="470" y="248" text-anchor="middle">20.99</text>
+    <text x="590" y="322" text-anchor="middle">19.88</text>
+    <text x="710" y="266" text-anchor="middle">20.19</text>
+    <text x="830" y="304" text-anchor="middle">21.28</text>
+  </g>
+
+  <text x="480" y="512" text-anchor="middle" fill="#667b99" font-size="12">fired 2026-12-08T12:01Z after 9h frontier-first yielding · smoke-first fail-closed · rc=0 · adapter sha b7e567a3</text>
+  <text x="480" y="528" text-anchor="middle" fill="#44597a" font-size="11">displayed points are the exact values logged by the trainer - no smoothing, no interpolation invented</text>
+</svg>

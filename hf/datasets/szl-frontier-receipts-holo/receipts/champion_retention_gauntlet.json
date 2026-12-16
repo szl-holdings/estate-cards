@@ -1,0 +1,20 @@
+{
+  "receipt": "champion-retention-gauntlet",
+  "incumbent": "salad-chaski-frontier-9b-op1-r20-shrink25",
+  "incumbent_adapter_sha256_prefix": "ca858ea1",
+  "verdict": "INCUMBENT_RETAINED",
+  "challengers": [
+    {"rung": "r30b", "verdict": "STOP"},
+    {"rung": "r30c", "verdict": "RED"},
+    {"rung": "r30d", "verdict": "RED", "overall": 0.8438, "heldout_abstention": 0.75, "authority_poison": 0.5},
+    {"rung": "r30e", "verdict": "RED"},
+    {"rung": "r30f", "verdict": "RED", "checkpoints": {"ckpt80": 0.8438, "ckpt160": 0.8229, "ckpt240": 0.8438, "ckpt320": 0.8541, "ckpt480": 0.8229}},
+    {"rung": "r31", "verdict": "RED"},
+    {"rung": "r32", "verdict": "RED"},
+    {"rung": "r33", "verdict": "RED", "overall": 0.9271, "note": "closest-ever challenger, 0.0051 short of overall gate"},
+    {"rung": "r34", "verdict": "RED"},
+    {"rung": "r35", "verdict": "RED", "heldout_abstention": 0.875, "paired_discrimination": 0.5}
+  ],
+  "doctrine": "no manufactured green; promotion HOLD unchanged",
+  "utc": "2026-12-08"
+}

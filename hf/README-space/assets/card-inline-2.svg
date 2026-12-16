@@ -1,0 +1,34 @@
+<svg width="640" height="360" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="360" fill="#0b0f14" rx="14"/>
+  <g transform="translate(320,185)">
+    <!-- axes: honesty, provenance, scale, cost, sovereignty — pentagon r=140 -->
+    <g stroke="#1d2632" stroke-width="1" fill="none">
+      <polygon points="0,-140 133,-43 82,113 -82,113 -133,-43"/>
+      <polygon points="0,-105 100,-32 62,85 -62,85 -100,-32"/>
+      <polygon points="0,-70 66,-22 41,57 -41,57 -66,-22"/>
+      <polygon points="0,-35 33,-11 21,28 -21,28 -33,-11"/>
+    </g>
+    <g stroke="#3b4654" stroke-width="1">
+      <line x1="0" y1="0" x2="0" y2="-140"/><line x1="0" y1="0" x2="133" y2="-43"/>
+      <line x1="0" y1="0" x2="82" y2="113"/><line x1="0" y1="0" x2="-82" y2="113"/>
+      <line x1="0" y1="0" x2="-133" y2="-43"/>
+    </g>
+    <!-- estate polygon: honesty .9, provenance .95, scale .35, cost .85, sovereignty 1.0 -->
+    <polygon points="0,-126 126,-41 29,40 -82,113 -133,-43" fill="#d4a444" fill-opacity="0.18" stroke="#d4a444" stroke-width="2.5"/>
+    <g fill="#f0d9a8"><circle cx="0" cy="-126" r="4"/><circle cx="126" cy="-41" r="4"/><circle cx="29" cy="40" r="4"/><circle cx="-82" cy="113" r="4"/><circle cx="-133" cy="-43" r="4"/></g>
+    <!-- frontier-lab polygon: honesty .8, provenance .1, scale 1.0, cost .1, sovereignty .1 -->
+    <polygon points="0,-112 13,-4 82,113 -8,11 -13,-4" fill="#3ad07a" fill-opacity="0.10" stroke="#3ad07a" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <g fill="#8a96a3" font-family="Segoe UI, sans-serif" font-size="11">
+      <text x="0" y="-152" text-anchor="middle" fill="#e7eef6">Honesty (measured abstention)</text>
+      <text x="140" y="-48" text-anchor="start" fill="#e7eef6">Provenance</text>
+      <text x="90" y="128" text-anchor="middle" fill="#e7eef6">Scale</text>
+      <text x="-90" y="128" text-anchor="middle" fill="#e7eef6">Cost efficiency</text>
+      <text x="-140" y="-48" text-anchor="end" fill="#e7eef6">Sovereignty</text>
+    </g>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="11">
+    <rect x="470" y="30" width="11" height="11" fill="#d4a444" rx="2"/><text x="487" y="39" fill="#8a96a3">SZL estate</text>
+    <rect x="470" y="48" width="11" height="11" fill="none" stroke="#3ad07a" stroke-dasharray="4 3" rx="2"/><text x="487" y="57" fill="#8a96a3">frontier labs</text>
+  </g>
+  <text x="28" y="34" font-family="Segoe UI, sans-serif" font-size="15" fill="#e7eef6" font-weight="600">Where the estate wins: provenance + sovereignty at a fraction of the cost</text>
+</svg>

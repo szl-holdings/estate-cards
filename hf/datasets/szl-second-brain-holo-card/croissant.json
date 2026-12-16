@@ -1,0 +1,72 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "dct": "http://purl.org/dc/terms/",
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileProperty": "cr:fileProperty",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "sc": "https://schema.org/",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform",
+  "equivalentProperty": "cr:equivalentProperty",
+  "samplingRate": "cr:samplingRate"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "szl-second-brain-holo-card",
+ "description": "SZL Second Brain — Frontier Review Handles (SZLHOLDINGS/szl-second-brain-holo-card), a dataset in the SZL Holdings estate on Hugging Face. Second Brain · Frontier Review Handles SZL Holo-Stats 3D Live hub metrics, isometric holo render, geometrically non-overlapping, 2026-11-26T23:15Z. Receipts: SZLHOLDINGS/wave-logs mesh/2026-11-26/ouroboros/holo3d-cards/ Inspect 144 attributed review candidates through public citation handles, source references and reproducible digests. Artifact: Public research and repository citation handles · Stage: DISCOVERED_REVIEW_REQUIRED Explore in Command Lab ·",
+ "url": "https://huggingface.co/datasets/SZLHOLDINGS/szl-second-brain-holo-card",
+ "identifier": "SZLHOLDINGS/szl-second-brain-holo-card",
+ "sameAs": "https://huggingface.co/datasets/SZLHOLDINGS/szl-second-brain-holo-card",
+ "license": "other",
+ "creator": {
+  "@type": "sc:Organization",
+  "name": "SZL Holdings",
+  "url": "https://huggingface.co/SZLHOLDINGS"
+ },
+ "datePublished": "2026-11-30",
+ "keywords": [
+  "retrieval",
+  "provenance",
+  "review-required",
+  "szl-holdings"
+ ],
+ "inLanguage": [
+  "en"
+ ]
+}

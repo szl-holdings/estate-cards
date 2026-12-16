@@ -1,0 +1,20 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "README.md",
+  "assets",
+  "assets/szl-card",
+  "assets/szl-card/mesh-receipts.svg",
+  "assets/szl-card/org-context.svg",
+  "frontier-handles.public.jsonl",
+  "frontier-state.v1.json",
+  "publication.json"
+ ],
+ "generated_utc": "2026-11-26T23:15:13Z",
+ "head": "5020abd3c9f5a6923ac199863b1f0d136ba377c0",
+ "kind": "dataset",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/szl-second-brain-frontier-candidates",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}

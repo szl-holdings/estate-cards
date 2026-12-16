@@ -1,0 +1,10 @@
+SZL Holdings
+
+This repository is published by SZL Holdings (https://huggingface.co/SZLHOLDINGS).
+
+The Apache License 2.0 in LICENSE applies to repository artifacts published by SZL Holdings
+(configuration, receipts, evaluation outputs, tooling and documentation).
+
+If any model weights or data here derive from a third-party base, the upstream license and
+terms continue to apply and take precedence for those components. Provenance is recorded in
+the repository card where known.

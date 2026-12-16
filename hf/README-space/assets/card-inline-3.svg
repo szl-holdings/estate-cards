@@ -1,0 +1,17 @@
+<svg width="700" height="120" viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="120" fill="#0b0f14" rx="12"/>
+  <g font-family="Segoe UI, sans-serif">
+    <g><rect x="20" y="35" width="110" height="50" rx="8" fill="#121a2b" stroke="#3b4654"/><text x="75" y="56" font-size="11" fill="#e7eef6" text-anchor="middle">1 · Integrity</text><text x="75" y="72" font-size="9" fill="#8a96a3" text-anchor="middle">hashes · receipts</text></g>
+    <g><rect x="152" y="35" width="110" height="50" rx="8" fill="#121a2b" stroke="#3b4654"/><text x="207" y="56" font-size="11" fill="#e7eef6" text-anchor="middle">2 · Benchmark</text><text x="207" y="72" font-size="9" fill="#8a96a3" text-anchor="middle">disjoint holdout</text></g>
+    <g><rect x="284" y="35" width="110" height="50" rx="8" fill="#121a2b" stroke="#3b4654"/><text x="339" y="56" font-size="11" fill="#e7eef6" text-anchor="middle">3 · Repro</text><text x="339" y="72" font-size="9" fill="#8a96a3" text-anchor="middle">independent rerun</text></g>
+    <g><rect x="416" y="35" width="110" height="50" rx="8" fill="#121a2b" stroke="#3b4654"/><text x="471" y="56" font-size="11" fill="#e7eef6" text-anchor="middle">4 · Science</text><text x="471" y="72" font-size="9" fill="#8a96a3" text-anchor="middle">experiment · lab</text></g>
+    <g><rect x="548" y="35" width="110" height="50" rx="8" fill="#121a2b" stroke="#d4a444"/><text x="603" y="56" font-size="11" fill="#f0d9a8" text-anchor="middle">5 · Operational</text><text x="603" y="72" font-size="9" fill="#8a96a3" text-anchor="middle">field deployment</text></g>
+    <g stroke="#d4a444" stroke-width="2" fill="#d4a444">
+      <line x1="130" y1="60" x2="148" y2="60"/><polygon points="148,56 156,60 148,64"/>
+      <line x1="262" y1="60" x2="280" y2="60"/><polygon points="280,56 288,60 280,64"/>
+      <line x1="394" y1="60" x2="412" y2="60"/><polygon points="412,56 420,60 412,64"/>
+      <line x1="526" y1="60" x2="544" y2="60"/><polygon points="544,56 552,60 544,64"/>
+    </g>
+    <text x="350" y="105" font-size="10" fill="#5b6675" text-anchor="middle">a receipt proves level 1 — never quality, never scientific truth, never production readiness</text>
+  </g>
+</svg>
