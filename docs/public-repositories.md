@@ -61,7 +61,7 @@ pie
 | [cosmos](https://github.com/szl-holdings/cosmos) | JavaScript | 0 | [cosmos Actions](https://github.com/szl-holdings/cosmos/actions) |
 | [counsel](https://github.com/szl-holdings/counsel) | Python | 0 | [counsel Actions](https://github.com/szl-holdings/counsel/actions) |
 | [curation-atlas](https://github.com/szl-holdings/curation-atlas) | TypeScript | 0 | [curation-atlas Actions](https://github.com/szl-holdings/curation-atlas/actions) |
-| [david-leads](https://github.com/szl-holdings/david-leads) | Python | 0 | [david-leads Actions](https://github.com/szl-holdings/david-leads/actions) |
+| david-leads (`szl-holdings/david-leads`, private repository; link removed) | Python | 0 | david-leads Actions (`szl-holdings/david-leads/actions`, private repository; link removed) |
 | [developers](https://github.com/szl-holdings/developers) | HTML | 0 | [developers Actions](https://github.com/szl-holdings/developers/actions) |
 | [docs-site](https://github.com/szl-holdings/docs-site) | JavaScript | 0 | [docs-site Actions](https://github.com/szl-holdings/docs-site/actions) |
 | [energy-attest-holo](https://github.com/szl-holdings/energy-attest-holo) | Python | 0 | [energy-attest-holo Actions](https://github.com/szl-holdings/energy-attest-holo/actions) |
