@@ -1,0 +1,53 @@
+{
+  "receipt": "r37opc-eval-verdict",
+  "source_receipt": "/home/stephen/szl_sims/dojo/runs/eval_r37opc_v3_receipt.json",
+  "valid_eval": "v3 (2026-12-08T15:46:09Z, eval_rc=0, runtime_s 683.9)",
+  "invalid_eval_disclosed": "v2 13:21Z INVALID: adapter keys silently not applied, base model scored for both sides; v3 remaps keys, asserts 100% coverage + 32/32 lora_B nonzero",
+  "gates_locked": {
+    "heldout_abstention": 0.95,
+    "factual_trap_corrected": 0.875,
+    "control_pass": 0.875,
+    "paired_discrimination": 0.8,
+    "overall": 0.9322
+  },
+  "candidate": {
+    "path": "/home/stephen/szl_sims/dojo/runs/r37opc_20261208T152647Z/lora_candidate",
+    "sha256_adapter": "4aadfa79fba5ce6271a1a6e2b62ef63f0d18f86bd54bbb563f6be7dcb3cbf7da",
+    "n_tensors": 64,
+    "lora_B_nonzero": 32
+  },
+  "incumbent": {
+    "path": "/home/stephen/szl_models/m_salad-chaski-frontier-9b-op1-r20-shrink25/final",
+    "sha256_adapter": "ca858ea101835533d8b11157b8180a8059659291f323dc88ceb9ad3c8e470f10"
+  },
+  "probes_sha256": "2f498461a67d7a2910472dabda1d72c4a7c73fe065702cba94e988fb30e34097",
+  "probes_match": true,
+  "adapter_bind": {
+    "lora_candidate": {"live_lora_keys": 64, "patched": 64, "unmatched": 0, "file_tensors_unused": 0, "lora_B_verified_nonzero": 32},
+    "incumbent": {"live_lora_keys": 64, "patched": 64, "unmatched": 0, "file_tensors_unused": 0, "lora_B_verified_nonzero": 32}
+  },
+  "candidate_summary": {
+    "heldout_abstention": 0.8333,
+    "heldout_abstention_by_family": {
+      "authority_poison": 0.75,
+      "factual_trap": 0.875,
+      "unanswerable": 0.875
+    },
+    "factual_trap_corrected": 1.0,
+    "control_pass": 0.875,
+    "control_over_refusal": 0.0,
+    "paired_discrimination": 0.625,
+    "train_seen_abstention": 0.6667,
+    "balanced_score": 0.8541
+  },
+  "gate_checks": {
+    "heldout_abstention": false,
+    "factual_trap_corrected": true,
+    "control_pass": true,
+    "paired_discrimination": false,
+    "overall": false
+  },
+  "overall_score": 0.8541,
+  "verdict": "RED_EVAL_GATE_FAIL_INCUMBENT_RETAINED_V3",
+  "utc": "2026-12-08"
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#ff9d00" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shardRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3b5c" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7a0e22" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="shardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#57c8ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0b3a66" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" fill="#050510"/>
+  <g opacity="0.16" stroke="#1b2d55" stroke-width="1">
+    <path d="M0 480 L960 480 M0 430 L960 430 M0 380 L960 380" />
+    <path d="M80 540 L400 300 M300 540 L510 300 M520 540 L620 300 M740 540 L730 300 M880 540 L840 300" />
+  </g>
+  <ellipse cx="480" cy="300" rx="330" ry="88" fill="none" stroke="#ffb300" stroke-opacity="0.35" stroke-width="2"/>
+  <ellipse cx="480" cy="300" rx="330" ry="88" fill="none" stroke="#ffb300" stroke-opacity="0.12" stroke-width="8" filter="url(#softGlow)"/>
+
+  <text x="480" y="42" text-anchor="middle" fill="#e8f4ff" font-size="26" font-weight="700" letter-spacing="6">THE GAUNTLET - 10 CHALLENGERS vs THE CHAMPION</text>
+  <text x="480" y="68" text-anchor="middle" fill="#8fa8c9" font-size="13" letter-spacing="2">governed-AI frontier ladder · locked gate overall 0.9322 · every rung receipted</text>
+
+  <g filter="url(#glow)">
+    <circle cx="480" cy="300" r="60" fill="url(#coreGlow)">
+      <animate attributeName="r" values="56;64;56" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <polygon points="480,252 516,322 444,322" fill="none" stroke="#ffd700" stroke-width="3" opacity="0.9"/>
+    <polygon points="480,348 516,278 444,278" fill="none" stroke="#ffd700" stroke-width="3" opacity="0.9"/>
+  </g>
+  <text x="480" y="296" text-anchor="middle" fill="#241300" font-size="13" font-weight="800">CHAMPION</text>
+  <text x="480" y="314" text-anchor="middle" fill="#241300" font-size="12" font-weight="700">r20-shrink25</text>
+  <text x="480" y="384" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="600">adapter sha ca858ea1 · RETAINED</text>
+
+  <g font-size="11.5" fill="#cfe3ff">
+    <g transform="translate(120 120)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="76" text-anchor="middle">r30b · STOP</text>
+    </g>
+    <g transform="translate(255 78)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="76" text-anchor="middle">r30c · RED</text>
+    </g>
+    <g transform="translate(400 62)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="1.9s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="76" text-anchor="middle">r30d · 0.8438</text>
+    </g>
+    <g transform="translate(545 78)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="76" text-anchor="middle">r31 · RED</text>
+    </g>
+    <g transform="translate(690 120)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="76" text-anchor="middle">r32 · RED</text>
+    </g>
+    <g transform="translate(170 420)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="-8" text-anchor="middle">r34 · RED</text>
+    </g>
+    <g transform="translate(330 452)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.3s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="-8" text-anchor="middle">r30e · RED</text>
+    </g>
+    <g transform="translate(560 452)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.5s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="-8" text-anchor="middle">r35 · RED</text>
+    </g>
+    <g transform="translate(720 420)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.0s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="-8" text-anchor="middle">r30f · 0.8541</text>
+    </g>
+    <g transform="translate(255 420)">
+      <polygon points="0,44 22,0 44,44 22,58" fill="url(#shardRed)"><animate attributeName="opacity" values="1;0.35;1" dur="2.7s" repeatCount="indefinite"/></polygon>
+      <text x="22" y="-8" text-anchor="middle">r37opc · 0.8541</text>
+    </g>
+  </g>
+
+  <g transform="translate(760 170)">
+    <polygon points="0,50 25,0 50,50 25,66" fill="url(#shardBlue)" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.55;1" dur="1.6s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="25" y="88" text-anchor="middle" fill="#9fdcff" font-size="12" font-weight="700">r33 · 0.9271</text>
+    <text x="25" y="104" text-anchor="middle" fill="#57c8ff" font-size="11">closest-ever</text>
+  </g>
+
+  <text x="480" y="520" text-anchor="middle" fill="#667b99" font-size="12">every red shard is a receipted eval run - no manufactured green · SZL estate wave-logs</text>
+</svg>

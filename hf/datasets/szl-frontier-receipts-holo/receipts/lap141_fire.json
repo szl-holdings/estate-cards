@@ -1,0 +1,22 @@
+{
+  "receipt": "lap141-fire",
+  "event": "owner-approved autonomous single-shot 500-step Nemotron evolve",
+  "owner_approval": "I APPROVE IT ALL (direct reply to named-form ask)",
+  "executor_schema": "szl.nemotron.evolve/v2.1 (smoke-first fail-closed, frontier-first yielding, NaN guard, single-shot, FIRE_LOCK mutual exclusion)",
+  "timeline_utc": {
+    "armed": "2026-12-08T03:04:32Z",
+    "gates_clear": "2026-12-08T12:00:47Z",
+    "smoke_ok": "2026-12-08T12:01:25Z",
+    "fired_rc0": "2026-12-08T12:09:58Z"
+  },
+  "gpu_window": {"free_mib": 68746, "util_pct": 0},
+  "smoke": {"steps": 20, "runtime_s": 31.28, "loss_first": 25.66, "loss_last": 22.39},
+  "run": {"steps": 500, "rc": 0, "sampled_losses": {"~292": 20.99, "~297": 19.88, "~302": 20.19, "~307": 21.28}},
+  "adapter": "nemotron_short_20261208T120130Z/final/adapter_model.safetensors",
+  "adapter_sha256": "b7e567a31146de8d34b067245bffe698f9e5b541084a2189ec679d681f7f7dcf",
+  "trainer_sha256": "24624ccd8608e6c70d09cb5285a497349de99e7189f5180e9a11231bf28b6691",
+  "executor_sha256": "9a73ddfd51f93c653324eb00fee7574fa5b0dd0bdb90b28a1b4ab13cb772dd64",
+  "wave_logs_commit": "7d46eca5f8907dd7c76dbc19a96903b668db50cc",
+  "eval_status": "pending at publish time; no performance claims made",
+  "utc": "2026-12-08"
+}

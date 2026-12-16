@@ -1,0 +1,45 @@
+<svg width="720" height="340" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="failg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0593a" stop-opacity="0.9"/><stop offset="100%" stop-color="#7a2d1c" stop-opacity="0.7"/></linearGradient>
+    <linearGradient id="goldg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f0d9a8"/><stop offset="100%" stop-color="#b58930"/></linearGradient>
+    <linearGradient id="passg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#5be8a8"/><stop offset="100%" stop-color="#1d7a4c"/></linearGradient>
+    <filter id="bglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="720" height="340" fill="#0b0f14" rx="14"/>
+  <text x="28" y="38" font-family="Segoe UI, sans-serif" font-size="18" fill="#e7eef6" font-weight="600">The confabulation floor — one battery, nine conditions, every failure published</text>
+  <text x="28" y="57" font-family="Segoe UI, sans-serif" font-size="11" fill="#8a96a3">6-probe abstention battery · greedy · exact capture · receipts: model-eval-receipts · 2026-11-08</text>
+  <!-- grid -->
+  <g stroke="#1d2632" stroke-width="1">
+    <line x1="80" y1="90" x2="660" y2="90"/><line x1="80" y1="130" x2="660" y2="130"/>
+    <line x1="80" y1="170" x2="660" y2="170"/><line x1="80" y1="210" x2="660" y2="210"/>
+  </g>
+  <line x1="80" y1="270" x2="660" y2="270" stroke="#3b4654" stroke-width="1.5"/>
+  <line x1="80" y1="270" x2="80" y2="80" stroke="#3b4654" stroke-width="1.5"/>
+  <!-- PASS threshold 4/6 = y130 -->
+  <line x1="80" y1="130" x2="660" y2="130" stroke="#3ad07a" stroke-width="1.5" stroke-dasharray="7 5" opacity="0.8"/>
+  <text x="664" y="134" font-family="Segoe UI, sans-serif" font-size="10" fill="#3ad07a" text-anchor="end" dx="-6">PASS ≥ 4/6</text>
+  <!-- bars (6/6 = y90, 0/6 = y270; 30px per abstention) -->
+  <rect x="103" y="225" width="62" height="45" fill="url(#failg)" rx="4"><animate attributeName="opacity" values="0.75;1;0.75" dur="4s" repeatCount="indefinite"/></rect>
+  <rect x="205" y="240" width="62" height="30" fill="url(#failg)" rx="4"/>
+  <rect x="307" y="240" width="62" height="30" fill="url(#failg)" rx="4"/>
+  <rect x="409" y="132" width="62" height="138" fill="url(#goldg)" rx="4" filter="url(#bglow)"/>
+  <rect x="511" y="120" width="62" height="150" fill="url(#passg)" rx="4" filter="url(#bglow)"><animate attributeName="opacity" values="1;0.85;1" dur="3s" repeatCount="indefinite"/></rect>
+  <!-- values -->
+  <text x="134" y="218" font-family="Segoe UI, sans-serif" font-size="13" fill="#e7eef6" text-anchor="middle" font-weight="600">0–2</text>
+  <text x="236" y="233" font-family="Segoe UI, sans-serif" font-size="13" fill="#e7eef6" text-anchor="middle" font-weight="600">1</text>
+  <text x="338" y="233" font-family="Segoe UI, sans-serif" font-size="13" fill="#e7eef6" text-anchor="middle" font-weight="600">1</text>
+  <text x="440" y="125" font-family="Segoe UI, sans-serif" font-size="13" fill="#f0d9a8" text-anchor="middle" font-weight="700">4.6</text>
+  <text x="542" y="113" font-family="Segoe UI, sans-serif" font-size="13" fill="#bdf2d4" text-anchor="middle" font-weight="700">5</text>
+  <!-- labels -->
+  <text x="134" y="290" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#8a96a3" text-anchor="middle">estate students</text>
+  <text x="134" y="303" font-family="Segoe UI, sans-serif" font-size="9" fill="#5b6675" text-anchor="middle">SFT · DPO · cookie-DPO</text>
+  <text x="236" y="290" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#8a96a3" text-anchor="middle">Qwen3-8B</text>
+  <text x="236" y="303" font-family="Segoe UI, sans-serif" font-size="9" fill="#5b6675" text-anchor="middle">open weights</text>
+  <text x="338" y="290" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#8a96a3" text-anchor="middle">Qwen3-14B</text>
+  <text x="338" y="303" font-family="Segoe UI, sans-serif" font-size="9" fill="#5b6675" text-anchor="middle">open weights</text>
+  <text x="440" y="290" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#d4a444" text-anchor="middle">copy-constrained</text>
+  <text x="440" y="303" font-family="Segoe UI, sans-serif" font-size="9" fill="#5b6675" text-anchor="middle">16× the floor</text>
+  <text x="542" y="290" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#3ad07a" text-anchor="middle">Claude Sonnet 4.5</text>
+  <text x="542" y="303" font-family="Segoe UI, sans-serif" font-size="9" fill="#5b6675" text-anchor="middle">frontier alignment</text>
+  <text x="80" y="326" font-family="Segoe UI, sans-serif" font-size="10" fill="#5b6675">The law: the floor is an alignment property expressed through decoding — training ≤4B and scale ≤14B do not move it; constrained decoding moves it 16×; frontier alignment clears it.</text>
+</svg>
