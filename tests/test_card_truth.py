@@ -6,6 +6,7 @@ import unittest
 import urllib.error
 import urllib.request
 from unittest.mock import patch
+from xml.etree import ElementTree as ET
 
 from weaver import cards
 
@@ -98,12 +99,85 @@ class CardTruthTest(unittest.TestCase):
                     self.assertNotIn("**Canonical source:**", body)
                     self.assertNotIn('src="assets/szl-card/mesh-receipts.svg"', body)
 
-    def test_space_card_preserves_mapped_source_and_real_chart(self):
-        audit = dict(AUDIT, mesh={"files": ["train-2026.json"]})
+    def test_space_card_preserves_mapped_source_without_unrelated_mesh_chart(self):
+        audit = dict(AUDIT, mesh={
+            "label": "MEASURED",
+            "fetched_at": "2026-11-23T04:46:11Z",
+            "source": "hf khipu-scholar-runs tree mesh/",
+            "files": ["mesh/kimi-frontier-op-20261120.json"],
+        })
         body, assets = cards.space_card("SZLHOLDINGS/llm-router-live", audit)
         self.assertIn("**Canonical source:** https://github.com/szl-holdings/szl-router", body)
-        self.assertIn("mesh-receipts.svg", assets)
+        self.assertNotIn("mesh-receipts.svg", assets)
+        self.assertNotIn("mesh-receipts.svg", body)
+        self.assertIn("org-context.svg", assets)
+
+    def test_mesh_receipt_chart_stays_on_the_measured_dataset_only(self):
+        files = [
+            "mesh/cto-capability-chatgpt-outside-review-20261120.json",
+            "mesh/cto-capability-chatgpt-outside-review-r2-20261120.json",
+            "mesh/cto-capability-chatgpt-outside-review-r3-20261120.json",
+            "mesh/cto-capability-chatgpt-outside-review-r4-20261120.json",
+            "mesh/cto-capability-chatgpt-outside-review-r5-20261120.json",
+            "mesh/eval-khipu-structure-v1-boot.json",
+            "mesh/eval-khipu-structure-v1-crash.json",
+            "mesh/eval-khipu-structure-v1-eval.json",
+            "mesh/eval-khipu-structure-v1-parked.json",
+            "mesh/eval-khipu-structure-v1-preds.jsonl",
+            "mesh/eval-khipu-structure-v1-state.json",
+            "mesh/kimi-frontier-op-20261120.json",
+        ]
+        audit = dict(AUDIT, mesh={
+            "label": "MEASURED",
+            "fetched_at": "2026-11-23T04:46:11Z",
+            "source": "hf khipu-scholar-runs tree mesh/",
+            "files": files,
+        })
+        body, assets = cards.dataset_card("SZLHOLDINGS/khipu-scholar-runs", audit)
+        svg = assets["mesh-receipts.svg"]
+        self.assertIn('alt="Receipt families on khipu-scholar-runs mesh/"', body)
         self.assertIn('src="assets/szl-card/mesh-receipts.svg"', body)
+        self.assertIn("cto-capability-chatgpt-outside-rev", svg)
+        self.assertIn("eval-khipu-structure", svg)
+        self.assertIn("hf khipu-scholar-runs tree mesh/", svg)
+        self.assertIn("captured 2026-11-23T04:46:11Z", svg)
+        self.assertIn("(MEASURED)", svg)
+        root_texts = [node.text for node in ET.fromstring(svg).findall("{*}text")]
+        self.assertIn("cto-capability-chatgpt-outside-rev", root_texts)
+        self.assertEqual(root_texts.count("5"), 1)
+        self.assertIn("6", root_texts)
+
+        unrelated = (
+            ("dataset", "SZLHOLDINGS/frontier-54-runs"),
+            ("dataset", "SZLHOLDINGS/example"),
+            ("space", "SZLHOLDINGS/llm-router-live"),
+            ("space", "SZLHOLDINGS/khipu-scholar-runs"),
+            ("model", "SZLHOLDINGS/szl-khipu"),
+            ("model", "SZLHOLDINGS/salad-khipu-scholar-v1"),
+            ("model", "SZLHOLDINGS/khipu-scholar-runs"),
+        )
+        for kind, repo in unrelated:
+            with self.subTest(kind=kind, repo=repo):
+                built, built_assets, _ = cards.build_card(kind, repo, audit, "")
+                self.assertNotIn("mesh-receipts.svg", built_assets)
+                self.assertNotIn("mesh-receipts.svg", built)
+        unmapped, _ = cards.dataset_card("SZLHOLDINGS/example", audit)
+        self.assertIn("repository mapping unavailable", unmapped)
+        self.assertNotIn("https://github.com/szl-holdings (org)", unmapped)
+        self.assertNotIn("**Canonical source:**", unmapped)
+
+    def test_mesh_chart_is_withheld_without_a_measured_listing(self):
+        files = ["mesh/kimi-frontier-op-20261120.json"]
+        source = "hf khipu-scholar-runs tree mesh/"
+        for mesh in (
+            {"files": files, "source": source},
+            {"label": "REPORTED", "files": files, "source": source, "fetched_at": "2026-11-23T04:46:11Z"},
+            {"label": "MEASURED", "files": files, "source": "hf other-dataset tree mesh/", "fetched_at": "2026-11-23T04:46:11Z"},
+            {"label": "MEASURED", "files": [], "source": source},
+        ):
+            with self.subTest(mesh=mesh):
+                _, assets = cards.dataset_card("SZLHOLDINGS/khipu-scholar-runs", dict(AUDIT, mesh=mesh))
+                self.assertNotIn("mesh-receipts.svg", assets)
 
     def test_refresh_preserves_exact_prefix_and_suffix_for_all_card_kinds(self):
         repo = "SZLHOLDINGS/example"
