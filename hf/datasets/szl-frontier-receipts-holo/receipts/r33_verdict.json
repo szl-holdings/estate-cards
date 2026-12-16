@@ -1,0 +1,12 @@
+{
+  "receipt": "r33-verdict",
+  "candidate": "r33 lora candidate",
+  "adapter_sha256": "e5d5a9fc7a4441d20b82b8f8d60623a651cff0b4a8057af27339d5009075d2a4",
+  "adapter_bytes": 31465896,
+  "overall": 0.9271,
+  "gate": 0.9322,
+  "shortfall": 0.0051,
+  "verdict": "RED_EVAL_GATE_FAIL_INCUMBENT_RETAINED",
+  "conservation": "byte-exact GitHub copy szl-holdings/szl-evidence-mandate frontier-artifacts/r33-lora-candidate (61 base64 chunks, per-chunk sha256 manifest, reassemble.sh)",
+  "utc": "2026-12-08"
+}

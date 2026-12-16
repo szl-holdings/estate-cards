@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640">
+<rect width="640" height="640" fill="#04060e"/>
+<circle cx="233.8" cy="425.53" r="3.82" fill="none" stroke="hsl(110,80%,35%)" stroke-width="1.1"/>
+<circle cx="142.55" cy="330.44" r="5.04" fill="none" stroke="hsl(121,80%,57%)" stroke-width="1.1"/>
+<circle cx="227.98" cy="425.68" r="3.39" fill="none" stroke="hsl(132,80%,39%)" stroke-width="1.1"/>
+<circle cx="306.25" cy="370.62" r="3.03" fill="none" stroke="hsl(143,80%,44%)" stroke-width="1.1"/>
+<circle cx="128.6" cy="296.36" r="5.74" fill="none" stroke="hsl(154,80%,38%)" stroke-width="1.1"/>
+<circle cx="382.38" cy="444.38" r="2.65" fill="none" stroke="hsl(165,80%,61%)" stroke-width="1.1"/>
+<circle cx="250.32" cy="262.28" r="3.81" fill="none" stroke="hsl(176,80%,52%)" stroke-width="1.1"/>
+<circle cx="237.79" cy="344.82" r="2.72" fill="none" stroke="hsl(187,80%,55%)" stroke-width="1.1"/>
+<circle cx="454.22" cy="376.91" r="3.09" fill="none" stroke="hsl(198,80%,80%)" stroke-width="1.1"/>
+<circle cx="205.64" cy="211.83" r="5.38" fill="none" stroke="hsl(209,80%,65%)" stroke-width="1.1"/>
+<circle cx="412.49" cy="387.39" r="4.97" fill="none" stroke="hsl(220,80%,57%)" stroke-width="1.1"/>
+<circle cx="410.45" cy="260.42" r="4.85" fill="none" stroke="hsl(231,80%,79%)" stroke-width="1.1"/>
+<circle cx="278.16" cy="244.74" r="2.98" fill="none" stroke="hsl(242,80%,74%)" stroke-width="1.1"/>
+<circle cx="516.92" cy="347.05" r="3.12" fill="none" stroke="hsl(253,80%,47%)" stroke-width="1.1"/>
+<circle cx="362.65" cy="193.39" r="3.02" fill="none" stroke="hsl(264,80%,63%)" stroke-width="1.1"/>
+<circle cx="427.26" cy="279.8" r="2.5" fill="none" stroke="hsl(275,80%,82%)" stroke-width="1.1"/>
+<circle cx="491.41" cy="250.6" r="2.87" fill="none" stroke="hsl(286,80%,38%)" stroke-width="1.1"/>
+<text x="20" y="30" fill="#9fe8ff" font-family="monospace" font-size="14">szl-second-brain-frontier-candidates</text>
+<text x="20" y="615" fill="#5f7fa8" font-family="monospace" font-size="11"> szl-holo-card/v1.1-ds-sp head 5020abd3c9 manifest a286ce73796df4b5</text>
+</svg>

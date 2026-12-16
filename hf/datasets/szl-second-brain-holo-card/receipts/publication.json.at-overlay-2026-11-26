@@ -1,0 +1,43 @@
+{
+  "candidate_count": 144,
+  "candidate_set_sha256": "7b8766cbb5488be7c5720a7b01ba4b1871d24eb503f385aff8475db02cfe1a74",
+  "content_projection": "HANDLES_ONLY",
+  "execution_authority": "NONE",
+  "promotion_authority": "NONE",
+  "published_files": {
+    "README.md": {
+      "bytes": 5514,
+      "sha256": "ce295335eb199359f6cb05da0f6a95e5f53f914948c393cbf284535f15a2e3cf"
+    },
+    "frontier-handles.public.jsonl": {
+      "bytes": 77371,
+      "sha256": "faa1a4444e79dbd212378e1acec023450f6deacd04ea2ff437872e49a62979dc"
+    },
+    "frontier-state.v1.json": {
+      "bytes": 5157,
+      "sha256": "18b6624cb9c15d0a83848fc3dc3252c5100d0cbf043fb88a247bd89cc5432518"
+    }
+  },
+  "research_metadata_count": 6,
+  "schema": "szl.second-brain.hf-frontier-publication/v1",
+  "source_count": 10,
+  "source_files": {
+    "data/frontier-candidates.public.jsonl": {
+      "bytes": 171841,
+      "sha256": "7b8766cbb5488be7c5720a7b01ba4b1871d24eb503f385aff8475db02cfe1a74"
+    },
+    "data/frontier-state.v1.json": {
+      "bytes": 5157,
+      "sha256": "18b6624cb9c15d0a83848fc3dc3252c5100d0cbf043fb88a247bd89cc5432518"
+    },
+    "data/public-research-metadata.v1.json": {
+      "bytes": 9574,
+      "sha256": "d63cb1e11373807362632cae45b51263eb97ecbc8168a2ea6af85958a3f74c86"
+    }
+  },
+  "source_repository": "szl-holdings/szl-second-brain",
+  "source_revision": "3a7d935f159abc1b13915dddb6de72ac8eb395a2",
+  "state": "DISCOVERED_REVIEW_REQUIRED",
+  "target_dataset": "SZLHOLDINGS/szl-second-brain-frontier-candidates",
+  "training_authority": "NONE"
+}

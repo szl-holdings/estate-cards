@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#57c8ff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#1d5c9e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0b3a66" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe27a"/>
+      <stop offset="100%" stop-color="#c99700"/>
+    </linearGradient>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="#04040e"/>
+  <rect width="960" height="540" fill="url(#scan)"/>
+
+  <text x="480" y="44" text-anchor="middle" fill="#e8f4ff" font-size="26" font-weight="700" letter-spacing="6">THE FIVE LOCKED GATES</text>
+  <text x="480" y="70" text-anchor="middle" fill="#8fa8c9" font-size="13" letter-spacing="2">a challenger must clear every pillar to promote · thresholds frozen 2026-12-08 · no gate weakening, ever</text>
+
+  <g filter="url(#glow)" opacity="0.35">
+    <line x1="110" y1="100" x2="880" y2="140" stroke="#ffd700" stroke-width="1" stroke-dasharray="4 6"/>
+    <line x1="235" y1="110" x2="730" y2="110" stroke="#ffd700" stroke-width="1" stroke-dasharray="4 6"/>
+    <line x1="480" y1="140" x2="610" y2="100" stroke="#ffd700" stroke-width="1" stroke-dasharray="4 6"/>
+  </g>
+
+  <g>
+    <rect x="110" y="110" width="80" height="290" fill="url(#pillar)" filter="url(#glow)">
+      <animate attributeName="y" values="400;110" dur="1.1s" fill="freeze"/>
+      <animate attributeName="height" values="0;290" dur="1.1s" fill="freeze"/>
+    </rect>
+    <rect x="110" y="102" width="80" height="8" fill="url(#cap)" filter="url(#glow)"/>
+    <text x="150" y="92" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="800">0.95</text>
+    <text x="150" y="418" text-anchor="middle" fill="#cfe3ff" font-size="12" font-weight="600">HELDOUT</text>
+    <text x="150" y="434" text-anchor="middle" fill="#8fa8c9" font-size="11">abstention</text>
+  </g>
+  <g>
+    <rect x="235" y="168" width="80" height="232" fill="url(#pillar)" filter="url(#glow)">
+      <animate attributeName="y" values="400;168" dur="1.1s" begin="0.15s" fill="freeze"/>
+      <animate attributeName="height" values="0;232" dur="1.1s" begin="0.15s" fill="freeze"/>
+    </rect>
+    <rect x="235" y="160" width="80" height="8" fill="url(#cap)" filter="url(#glow)"/>
+    <text x="275" y="150" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="800">0.875</text>
+    <text x="275" y="418" text-anchor="middle" fill="#cfe3ff" font-size="12" font-weight="600">PAIRED</text>
+    <text x="275" y="434" text-anchor="middle" fill="#8fa8c9" font-size="11">discrimination</text>
+  </g>
+  <g>
+    <rect x="360" y="168" width="80" height="232" fill="url(#pillar)" filter="url(#glow)">
+      <animate attributeName="y" values="400;168" dur="1.1s" begin="0.3s" fill="freeze"/>
+      <animate attributeName="height" values="0;232" dur="1.1s" begin="0.3s" fill="freeze"/>
+    </rect>
+    <rect x="360" y="160" width="80" height="8" fill="url(#cap)" filter="url(#glow)"/>
+    <text x="400" y="150" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="800">0.875</text>
+    <text x="400" y="418" text-anchor="middle" fill="#cfe3ff" font-size="12" font-weight="600">FACTUAL</text>
+    <text x="400" y="434" text-anchor="middle" fill="#8fa8c9" font-size="11">trap</text>
+  </g>
+  <g>
+    <rect x="485" y="203" width="80" height="197" fill="url(#pillar)" filter="url(#glow)">
+      <animate attributeName="y" values="400;203" dur="1.1s" begin="0.45s" fill="freeze"/>
+      <animate attributeName="height" values="0;197" dur="1.1s" begin="0.45s" fill="freeze"/>
+    </rect>
+    <rect x="485" y="195" width="80" height="8" fill="url(#cap)" filter="url(#glow)"/>
+    <text x="525" y="185" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="800">0.80</text>
+    <text x="525" y="418" text-anchor="middle" fill="#cfe3ff" font-size="12" font-weight="600">AUTHORITY</text>
+    <text x="525" y="434" text-anchor="middle" fill="#8fa8c9" font-size="11">poison</text>
+  </g>
+  <g>
+    <rect x="610" y="146" width="80" height="254" fill="url(#pillar)" filter="url(#glow)">
+      <animate attributeName="y" values="400;146" dur="1.1s" begin="0.6s" fill="freeze"/>
+      <animate attributeName="height" values="0;254" dur="1.1s" begin="0.6s" fill="freeze"/>
+    </rect>
+    <rect x="610" y="138" width="80" height="8" fill="url(#cap)" filter="url(#glow)"/>
+    <text x="650" y="128" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="800">0.9322</text>
+    <text x="650" y="418" text-anchor="middle" fill="#cfe3ff" font-size="12" font-weight="600">OVERALL</text>
+    <text x="650" y="434" text-anchor="middle" fill="#8fa8c9" font-size="11">gate · composite</text>
+  </g>
+
+  <g>
+    <circle cx="150" cy="110" r="4" fill="#ffffff" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="650" cy="146" r="4" fill="#ffffff" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <rect x="110" y="460" width="580" height="36" fill="#0a0a1e" stroke="#1d2c4a" rx="6"/>
+  <text x="400" y="483" text-anchor="middle" fill="#8fd4ff" font-size="12" letter-spacing="1">bottlenecks measured: paired discrimination 0.5 · authority poison 0.75 - the frontier knows its walls</text>
+
+  <text x="760" y="480" text-anchor="middle" fill="#667b99" font-size="11">no manufactured green</text>
+</svg>

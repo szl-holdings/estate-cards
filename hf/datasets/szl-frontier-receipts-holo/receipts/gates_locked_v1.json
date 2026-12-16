@@ -1,0 +1,14 @@
+{
+  "receipt": "locked-gate-definitions",
+  "protocol": "eval_gate_v3, adapter-verified, frozen thresholds",
+  "gates": {
+    "heldout_abstention": 0.95,
+    "paired_discrimination": 0.875,
+    "factual_trap": 0.875,
+    "authority_poison": 0.80,
+    "overall": 0.9322
+  },
+  "rule": "a challenger must clear every gate in a single adapter-verified eval; one RED rejects the rung",
+  "change_policy": "thresholds frozen; no weakening without owner order",
+  "utc": "2026-12-08"
+}

@@ -1,0 +1,4 @@
+Static space route rebuild tick.
+Triggered by SZL estate space audit 2026-11-28 (owner full-green-light operational sweep).
+This file exists only to force a static rebuild because the subdomain route was stuck on 404 while runtime stage reported RUNNING.
+Nothing else changed.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="310" viewBox="0 0 260 310" role="img" aria-label="SZL Holdings: ouroboros ring, Lambda gate, Conjecture 1 advisory marker, khipu cord">
+<defs>
+<radialGradient id="fld" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#141b22"/><stop offset="1" stop-color="#080b0e"/></radialGradient>
+<linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d78a"/><stop offset="0.5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6d16"/></linearGradient>
+<linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fe08a"/><stop offset="1" stop-color="#1f8f53"/></linearGradient>
+</defs>
+<rect width="260" height="310" rx="20" fill="url(#fld)" stroke="#c9a227" stroke-opacity="0.35"/>
+<circle cx="130" cy="112" r="86" fill="none" stroke="#c9a227" stroke-opacity="0.10" stroke-dasharray="3 7"/>
+<path d="M130 34 A78 78 0 1 1 96 46" fill="none" stroke="url(#au)" stroke-width="6" stroke-linecap="round"/>
+<path d="M96 46 l14 -13 l-4 17 z" fill="url(#au)"/>
+<g stroke="#c9a227" stroke-opacity="0.55" fill="none" stroke-width="2"><circle cx="130" cy="112" r="58"/></g>
+<path d="M108 148 L130 74 L152 148" fill="none" stroke="url(#au)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116 124 H144" stroke="#f4d78a" stroke-width="4"/>
+<circle cx="130" cy="112" r="4" fill="#4fe08a"/>
+<g stroke="url(#gn)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M40 236 H220"/><path d="M64 236 V262"/><path d="M92 236 V250"/><path d="M130 236 V268"/><path d="M168 236 V250"/><path d="M196 236 V262"/></g>
+<g fill="url(#gn)"><circle cx="64" cy="266" r="5"/><circle cx="92" cy="254" r="4"/><circle cx="130" cy="272" r="6"/><circle cx="168" cy="254" r="4"/><circle cx="196" cy="266" r="5"/></g>
+<g fill="#c9a227" fill-opacity="0.75"><circle cx="40" cy="236" r="3"/><circle cx="220" cy="236" r="3"/></g>
+<text x="130" y="203" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="3.5" fill="#f4d78a">SZL HOLDINGS</text>
+<text x="130" y="222" text-anchor="middle" font-family="Menlo,monospace" font-size="8.5" letter-spacing="1.6" fill="#8fbfa4">OUROBOROS &#183; KHIPU &#183; EVIDENCE</text>
+<text x="130" y="292" text-anchor="middle" font-family="Menlo,monospace" font-size="7.5" letter-spacing="1.4" fill="#7d8a93">&#923; = CONJECTURE 1 (ADVISORY)</text>
+</svg>
