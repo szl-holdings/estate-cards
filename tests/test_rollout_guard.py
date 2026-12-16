@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Fail-closed source-only tests. No real Hub calls, secrets or deployments."""
+import contextlib
+import io
 import json
 import os
 import pathlib
@@ -87,6 +89,57 @@ class RolloutGuardTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             code, reason = rollout_hf.ndjson_commit("SZLHOLDINGS/m", "model", [], approved=True)
         self.assertEqual((code,reason),(403,"EXPLICIT_OWNER_CARD_ADMISSION_REQUIRED"))
+
+    def test_publisher_dry_run_reads_the_checked_in_data_queue(self):
+        # The checked-in queue lives at data/queue.jsonl. A root queue.jsonl
+        # does not exist, and a publisher that still looks there prints NO_QUEUE.
+        root = pathlib.Path(rollout_hf.ROOT)
+        queue = root / "data" / "queue.jsonl"
+        self.assertEqual(pathlib.Path(rollout_hf.Q), queue)
+        self.assertTrue(queue.is_file())
+        self.assertFalse((root / "queue.jsonl").exists())
+        builder = (root / "weaver" / "build_queue.py").read_text(encoding="utf-8")
+        self.assertIn("os.path.join(ROOT, 'data', 'queue.jsonl')", builder)
+        self.assertNotIn("os.path.join(ROOT, 'queue.jsonl')", builder)
+        items = [json.loads(line) for line in queue.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertGreater(len(items), 0)
+        scratch_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch_dir.cleanup)
+        scratch = pathlib.Path(scratch_dir.name)
+        stdout = io.StringIO()
+        with patch.dict(os.environ, {}, clear=True), \
+             patch.object(rollout_hf, "RCPT", str(scratch / "rollout_receipts.jsonl")), \
+             patch.object(rollout_hf, "STATE", str(scratch / "rollout_state.json")), \
+             patch.object(rollout_hf, "STOP", str(scratch / "STOP")), \
+             patch.object(rollout_hf.cardbox, "fetch_readme", side_effect=AssertionError("fetch")), \
+             patch.object(rollout_hf, "ndjson_commit", side_effect=AssertionError("commit")), \
+             patch.object(rollout_hf, "_publisher_token", side_effect=AssertionError("credential")), \
+             contextlib.redirect_stdout(stdout):
+            self.assertFalse(rollout_hf._target_admitted("SZLHOLDINGS/test-model", "model"))
+            rollout_hf.main([])
+        text = stdout.getvalue()
+        self.assertNotIn("NO_QUEUE", text)
+        self.assertIn("QUEUE %d " % len(items), text)
+        self.assertIn("ROLLOUT_PASS_DONE", text)
+        self.assertFalse((scratch / "rollout_state.json").exists())
+        receipts = [
+            json.loads(line)
+            for line in (scratch / "rollout_receipts.jsonl").read_text(encoding="utf-8").splitlines()
+        ]
+        self.assertEqual(len(receipts), len(items))
+        saw_space = False
+        for row in receipts:
+            if row.get("status") == "skipped_source_managed":
+                self.assertNotIn("ok", row)
+                self.assertNotIn("decision", row)
+                continue
+            self.assertIs(row.get("ok"), False)
+            if row.get("kind") == "space":
+                saw_space = True
+                self.assertEqual(row.get("decision"), "SOURCE_OWNED_SPACE_PUBLISHER_REQUIRED")
+            else:
+                self.assertEqual(row.get("decision"), "DRY_RUN_REVIEW_REQUIRED")
+        self.assertTrue(saw_space)
 
     def test_default_dry_run_no_fetch_or_commit(self):
         root=self.fake_queue([

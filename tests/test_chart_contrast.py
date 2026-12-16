@@ -227,6 +227,26 @@ class ChartContrastTest(unittest.TestCase):
         self.assertIn("captured 2026-11-23T04:46:11Z", graphs["org-mesh.svg"])
         self.assertIn("hf khipu-scholar-runs tree mesh/", graphs["org-mesh.svg"])
 
+    def test_hf_home_does_not_ship_an_unrelated_mesh_chart(self):
+        # The mesh chart is one measured dataset listing. The org card and the
+        # second-brain holo dataset are not that listing, so they must not
+        # carry the old unreadable copy or embed it.
+        root = Path(__file__).resolve().parents[1] / "hf"
+        banned = (
+            root / "README-space" / "assets" / "szl-card" / "mesh-receipts.svg",
+            root / "datasets" / "szl-second-brain-holo-card" / "assets" / "szl-card" / "mesh-receipts.svg",
+        )
+        for path in banned:
+            self.assertFalse(path.is_file(), path)
+        embed = 'src="assets/szl-card/mesh-receipts.svg"'
+        for pattern in ("*.md", "*.html"):
+            for page in root.rglob(pattern):
+                self.assertNotIn(embed, page.read_text(encoding="utf-8"), page)
+        for path in root.rglob("mesh-receipts.svg"):
+            relative = path.relative_to(root).as_posix()
+            self.assertIn("datasets/khipu-scholar-runs/", relative)
+            assert_generated(path.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
