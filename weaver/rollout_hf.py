@@ -2,7 +2,7 @@
 
 - queue file: data/queue.jsonl  lines {kind, repo, purpose?, meta_extra?}
 - 14s+ between commits (stays under the measured ~320/h org quota), 429 backoff
-- receipts: rollout_receipts.jsonl (one line per attempted repo)
+- receipts: data/rollout_receipts.jsonl (one line per attempted repo)
 - STOP file halts; done-set resumes cleanly
 """
 import sys
@@ -23,7 +23,7 @@ from weaver.source_guard import check as source_preflight
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Q = os.path.join(ROOT, 'data', 'queue.jsonl')
-RCPT = os.path.join(ROOT, 'rollout_receipts.jsonl')
+RCPT = os.path.join(ROOT, 'data', 'rollout_receipts.jsonl')
 STATE = os.path.join(ROOT, 'rollout_state.json')
 STOP = os.path.join(ROOT, 'STOP')
 

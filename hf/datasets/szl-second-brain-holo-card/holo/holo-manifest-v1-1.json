@@ -1,20 +1,28 @@
 {
  "artifacts": [
   ".gitattributes",
+  "LICENSE",
+  "NOTICE",
   "README.md",
+  "REHOME.md",
   "assets",
+  "assets/holo_stats_3d.svg",
   "assets/szl-card",
-  "assets/szl-card/mesh-receipts.svg",
   "assets/szl-card/org-context.svg",
-  "frontier-handles.public.jsonl",
-  "frontier-state.v1.json",
-  "publication.json"
+  "croissant.json",
+  "holo",
+  "holo/banner.svg",
+  "holo/chain.svg",
+  "holo/metrics.svg",
+  "holo/receipt-chain-3d-v1-1.svg",
+  "receipts",
+  "receipts/publication.json.at-overlay-2026-11-26"
  ],
- "generated_utc": "2026-11-26T23:15:13Z",
- "head": "5020abd3c9f5a6923ac199863b1f0d136ba377c0",
+ "generated_utc": "2026-12-18T13:15:28Z",
+ "head": "7061fd5352f189bce021ec9580d34e6dc5c91436",
  "kind": "dataset",
  "renderer": "device stdlib fibonacci-axon v11",
- "repo": "SZLHOLDINGS/szl-second-brain-frontier-candidates",
+ "repo": "SZLHOLDINGS/szl-second-brain-holo-card",
  "schema": "szl-holo-card/v1.1-ds-sp",
  "sig_namespace": "file"
 }

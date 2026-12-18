@@ -13,11 +13,10 @@ schema and signature verification, and the frontier publisher stays strict.
 
 Provenance backup: C:/SZL/merge_work/hf-frontier-overlay-backup/20261130 (sha256 manifest backup_manifest.txt).
 
-NOTE FOR THE HOLO LANE: all files are byte-exact from the overlay; signatures preserved
-unchanged. The signed manifest holo/holo-manifest-v1-1.json still references the old
-dataset repo and its four frontier files and carries the old head 5020abd3; the lane
-owner must re-issue the manifest for this home and update renderer references. The .sig
-covers the manifest bytes only and remains valid for those bytes.
+NOTE FOR THE HOLO LANE: the overlay files were restored byte-exact on 2026-11-30.
+The signed manifest holo/holo-manifest-v1-1.json has been re-issued for this home and no
+longer references the old frontier dataset or the unrelated mesh-receipts.svg artifact.
+The .sig covers the manifest bytes only.
 
 ## Files restored byte-exact (sha256):
 
