@@ -26,7 +26,7 @@ The repository builds cards from dated observations and retains audit snapshots 
 | `tools/croissant11.py` | Croissant 1.1 JSON-LD builder for flagship datasets: fail-closed, facts measured from file bytes, RAI never invented (missing listed), deterministic output staged under `data/croissant-11/`. Compatibility mapping, no certification claim; vocabulary version recorded. |
 | `data/` | Audit snapshots (historical views, keep every one). |
 | `data/queue.jsonl` | The rollout queue (kind, repo, purpose). |
-| `rollout_receipts.jsonl` | Per-repo commit receipts. |
+| `data/rollout_receipts.jsonl` | Per-repo commit receipts. |
 
 ## Usage
 

@@ -141,6 +141,13 @@ class RolloutGuardTests(unittest.TestCase):
                 self.assertEqual(row.get("decision"), "DRY_RUN_REVIEW_REQUIRED")
         self.assertTrue(saw_space)
 
+    def test_publisher_receipts_use_the_checked_in_data_ledger(self):
+        root = pathlib.Path(rollout_hf.ROOT)
+        ledger = root / "data" / "rollout_receipts.jsonl"
+        self.assertEqual(pathlib.Path(rollout_hf.RCPT), ledger)
+        self.assertTrue(ledger.is_file())
+        self.assertFalse((root / "rollout_receipts.jsonl").exists())
+
     def test_default_dry_run_no_fetch_or_commit(self):
         root=self.fake_queue([
             {"kind":"space","repo":"SZLHOLDINGS/khipu-proof-loom"},

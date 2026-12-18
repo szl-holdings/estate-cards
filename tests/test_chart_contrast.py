@@ -4,6 +4,7 @@ A dark GitHub or Hugging Face page shows through a chart with no background.
 Near-black labels then disappear. These checks fail closed on that pattern and
 on any text that would still be unreadable against the surface it is painted on.
 """
+import json
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -246,6 +247,47 @@ class ChartContrastTest(unittest.TestCase):
             relative = path.relative_to(root).as_posix()
             self.assertIn("datasets/khipu-scholar-runs/", relative)
             assert_generated(path.read_text(encoding="utf-8"))
+
+    def test_checked_in_org_context_matches_current_audit(self):
+        root = Path(__file__).resolve().parents[1]
+        audit = json.loads((root / "data" / "audit-latest.json").read_text(encoding="utf-8"))
+        for rel, repo, kind in (
+            ("hf/README-space/assets/szl-card/org-context.svg", "SZLHOLDINGS/README", "space"),
+            (
+                "hf/datasets/szl-second-brain-holo-card/assets/szl-card/org-context.svg",
+                "SZLHOLDINGS/szl-second-brain-holo-card",
+                "dataset",
+            ),
+        ):
+            with self.subTest(asset=rel):
+                expected = cards.evidence_charts(audit, repo, kind)["org-context.svg"]
+                actual = (root / rel).read_text(encoding="utf-8")
+                self.assertEqual(actual, expected)
+                assert_generated(actual)
+
+    def test_signed_manifests_do_not_reference_removed_mesh_chart(self):
+        root = Path(__file__).resolve().parents[1]
+        for rel in (
+            "hf/README-space/holo/holo-manifest-v1-1.json",
+            "hf/datasets/szl-second-brain-holo-card/holo/holo-manifest-v1-1.json",
+        ):
+            with self.subTest(manifest=rel):
+                manifest = json.loads((root / rel).read_text(encoding="utf-8"))
+                self.assertNotIn("assets/szl-card/mesh-receipts.svg", manifest["artifacts"])
+        dataset = json.loads(
+            (root / "hf/datasets/szl-second-brain-holo-card/holo/holo-manifest-v1-1.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(dataset["repo"], "SZLHOLDINGS/szl-second-brain-holo-card")
+        self.assertIn("holo/receipt-chain-3d-v1-1.svg", dataset["artifacts"])
+        self.assertIn("assets/szl-card/org-context.svg", dataset["artifacts"])
+        for old_frontier_file in (
+            "frontier-handles.public.jsonl",
+            "frontier-state.v1.json",
+            "publication.json",
+        ):
+            self.assertNotIn(old_frontier_file, dataset["artifacts"])
 
 
 if __name__ == "__main__":
