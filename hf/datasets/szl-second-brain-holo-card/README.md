@@ -105,7 +105,7 @@ A receipt-bearing dataset of the [SZL Holdings](https://huggingface.co/SZLHOLDIN
 - **Dataset:** [SZLHOLDINGS/szl-second-brain-holo-card](https://huggingface.co/datasets/SZLHOLDINGS/szl-second-brain-holo-card)
 - **Frontier dataset this card describes:** [SZLHOLDINGS/szl-second-brain-frontier-candidates](https://huggingface.co/datasets/SZLHOLDINGS/szl-second-brain-frontier-candidates)
 - **Source (GitHub):** [szl-holdings/szl-second-brain](https://github.com/szl-holdings/szl-second-brain)
-- **Signed manifest:** holo/holo-manifest-v1-1.json still names the old frontier dataset and head 5020abd3 (see REHOME.md). Re-issue pending; until then the signature covers those old bytes only.
+- **Signed manifest:** holo/holo-manifest-v1-1.json is re-issued for SZLHOLDINGS/szl-second-brain-holo-card (see REHOME.md).
 - **Canonical source:** https://github.com/szl-holdings (org)
 
 <!-- szl:showcase-card v1 generated 2026-11-20T05:40:05Z by szl-holdings/estate-cards weaver v0.1.0 -->
@@ -118,7 +118,6 @@ A receipt-bearing dataset of the [SZL Holdings](https://huggingface.co/SZLHOLDIN
 Estate dataset showcase stamp 2026-11-25 (measured; no fabrication).
 - Dataset revision at stamp: f90859e1a8e3
 - Receipt artifacts in this dataset:
-  - [assets/szl-card/mesh-receipts.svg](https://huggingface.co/datasets/SZLHOLDINGS/szl-second-brain-frontier-candidates/blob/f90859e1a8e35c9fde09cecd1f629aef12698c0a/assets/szl-card/mesh-receipts.svg)
 - Estate receipts ledger: [wave-logs](https://huggingface.co/datasets/SZLHOLDINGS/wave-logs)
 - Source: [szl-holdings](https://github.com/szl-holdings)
 <!-- SZL-DATASET-RECEIPTS-SHOWCASE-20261125 -->

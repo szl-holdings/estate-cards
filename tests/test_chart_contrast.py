@@ -243,6 +243,11 @@ class ChartContrastTest(unittest.TestCase):
         for pattern in ("*.md", "*.html"):
             for page in root.rglob(pattern):
                 self.assertNotIn(embed, page.read_text(encoding="utf-8"), page)
+        for page in root.rglob("README.md"):
+            relative = page.relative_to(root).as_posix()
+            if relative.startswith("datasets/khipu-scholar-runs/"):
+                continue
+            self.assertNotIn("mesh-receipts.svg", page.read_text(encoding="utf-8"), page)
         for path in root.rglob("mesh-receipts.svg"):
             relative = path.relative_to(root).as_posix()
             self.assertIn("datasets/khipu-scholar-runs/", relative)
