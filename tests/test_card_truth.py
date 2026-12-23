@@ -326,3 +326,15 @@ class CardCanonicalRoutesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourceMappingFallbackTest(unittest.TestCase):
+    """An unknown Space/repo pair must never emit an org-root source declaration."""
+
+    def test_source_for_unknown_pair_is_none_not_org_root(self):
+        from weaver.policy import GH, source_for
+
+        assert source_for("SZLHOLDINGS/a11oy") == GH + "/a11oy"
+        assert source_for("SZLHOLDINGS/not-a-mapped-space") is None
+        # An org-root URL without a repository path is not a source.
+        assert "(org)" not in str(source_for("SZLHOLDINGS/not-a-mapped-space"))
