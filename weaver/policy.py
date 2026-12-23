@@ -29,7 +29,13 @@ MAP = {
 }
 
 def source_for(repo_id):
-    return MAP.get(repo_id, GH + " (org)")
+    # Unknown pairs return None: the card writers render an honest
+    # "GitHub organization (repository mapping unavailable)" reference for
+    # None, and an org-root URL must never be emitted as a canonical source
+    # declaration (a URL without a repository path is not a source; the
+    # a11oy source mapper classifies one as an invalid declaration, which
+    # blocks the Space's mapping state as DIVERGENT).
+    return MAP.get(repo_id)
 
 
 # The Space READMEs declare the GitHub organization as canonical source and the
