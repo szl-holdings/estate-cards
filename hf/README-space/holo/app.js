@@ -1,11 +1,11 @@
 // SZL Estate Holo-Live. Reads data.json only (public numbers written by collect.py). No tokens in the browser.
+import { LIVE_MAX_MIN, timestampMs, ageMinutes, isSourceLive, createSnapshotPoller } from './snapshot.mjs';
 const TZ = 'America/New_York';
 const ETF = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-const fmtT = (iso) => iso ? ETF.format(new Date(iso)) + ' ET' : 'UNKNOWN';
+const fmtT = (iso) => Number.isFinite(timestampMs(iso)) ? ETF.format(new Date(iso)) + ' ET' : 'UNKNOWN';
 const nf = (n) => n == null ? 'UNKNOWN' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'k' : Number(n).toLocaleString('en-US');
 const pct = (x) => x == null ? 'UNKNOWN' : (x * 100).toFixed(1) + '%';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LIVE_MAX_MIN = 15;
 const REFRESH_MS = 60000;
 const $ = (s) => document.querySelector(s);
 
@@ -20,17 +20,19 @@ const GROUPS = [
 const GH_DOMAINS = [['python', 'Python'], ['rust', 'Rust'], ['coffee', 'COFFEE (materials language)'], ['material_science', 'Material science'], ['lean', 'Lean 4 projects'], ['mathlib', 'Lean + mathlib'], ['audit', 'Audit and verification'], ['pypi_mirror', 'PyPI mirror stubs (README-only)']];
 const srcOf = (d, key) => key === 'pypi' ? d.pypi : key === 'github' ? (d.github || { status: 'unavailable', items: [] }) : d.hf.groups[key];
 
-let DATA = null, NODES = [], view = null, selected = null;
+let DATA = null, NODES = [], view = null, selected = null, refreshError = null;
 const visible = Object.fromEntries(GROUPS.map((g) => [g.key, true]));
 
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
-function ageMin(iso) { return iso ? (Date.now() - new Date(iso).getTime()) / 60000 : Infinity; }
-function ageStr(m) { if (!isFinite(m)) return 'age UNKNOWN'; if (m < 1) return 'just now'; if (m < 90) return Math.round(m) + ' min ago'; if (m < 2880) return Math.round(m / 60) + ' h ago'; return Math.round(m / 1440) + ' d ago'; }
+function ageMin(iso) { return ageMinutes(iso); }
+function ageStr(m) { if (!isFinite(m)) return 'age UNKNOWN'; if (m < 0) return 'future timestamp'; if (m < 1) return 'just now'; if (m < 90) return Math.round(m) + ' min ago'; if (m < 2880) return Math.round(m / 60) + ' h ago'; return Math.round(m / 1440) + ' d ago'; }
 function srcBadge(status, fetched) {
   const m = ageMin(fetched);
+  if (!Number.isFinite(m) || m < 0) return '<span class="pill err">TIME UNKNOWN</span>';
+  if (refreshError) return '<span class="pill snap">CACHED · ' + ageStr(m) + '</span>';
   if (status === 'snapshot') return '<span class="pill snap" title="One-off read, not refreshed by the collector">SNAPSHOT · ' + ageStr(m) + '</span>';
   if (status !== 'ok' && status !== 'partial') return '<span class="pill err">UNAVAILABLE</span>';
-  if (m <= LIVE_MAX_MIN && status === 'ok') return '<span class="pill live" title="Fetched within ' + LIVE_MAX_MIN + ' minutes">LIVE · ' + ageStr(m) + '</span>';
+  if (isSourceLive(status, fetched)) return '<span class="pill live" title="Fetched within ' + LIVE_MAX_MIN + ' minutes">LIVE · ' + ageStr(m) + '</span>';
   return '<span class="pill snap">' + (status === 'partial' ? 'PARTIAL · ' : 'STALE · ') + ageStr(m) + '</span>';
 }
 
@@ -48,7 +50,8 @@ function buildNodes(d) {
       const rr = g.r + (h - 0.5) * 1.3;
       const m = g.metric(it);
       const lm = it.last_modified || it.last_release;
-      const ageD = lm ? (Date.now() - new Date(lm).getTime()) / 864e5 : 365;
+      const observedAge = ageMinutes(lm) / 1440;
+      const ageD = Number.isFinite(observedAge) && observedAge >= 0 ? observedAge : 365;
       out.push({ id, g, item: it, metric: m, size: 0.11 + 0.085 * Math.log10((m || 0) + 1), fresh: Math.exp(-ageD / 21), ageD, lastMod: lm,
         ang, rr, y: Math.sin(ang * 3 + h * 6.28) * 0.35, rank: k + 1, of: n, source: src.source || src.name_source, fetched: src.fetched_at || d.pypi.fetched_at });
     });
@@ -130,7 +133,7 @@ function renderHUD(d) {
   const inTag = (t) => gi.filter((i) => (i.tags || []).includes(t)).map((i) => i.id);
   const qa = gh.quartet_audit || {};
   const ghCard = '<section class="card"><h2>GITHUB · SZL-HOLDINGS · SOURCE OF TRUTH ' + srcBadge(gh.status, gh.fetched_at) + '</h2>' +
-    '<div class="meta">Source: <a href="https://github.com/szl-holdings" target="_blank" rel="noopener">GitHub REST API</a> · fetched ' + fmtT(gh.fetched_at) + ' · ' + esc(gh.scope || 'public repos only') + ' · domains come from file signatures (Cargo.toml, lakefile, .coffee), not self-reported claims</div><div class="kpis">' +
+    '<div class="meta">Source: <a href="https://github.com/szl-holdings" target="_blank" rel="noopener">GitHub REST API</a> · fetched ' + fmtT(gh.fetched_at) + ' · ' + esc(gh.scope || 'public repos only') + ' · ' + esc(gh.classification_rule || 'Classification unavailable') + ' · classification observed ' + fmtT(gh.classification_fetched_at) + '</div><div class="kpis">' +
     kpi(nf(gh.public_active), 'public repos, active') + kpi(nf(gh.public_archived), 'public repos, archived') +
     GH_DOMAINS.map(([k, l]) => kpi(nf((gh.domains || {})[k]), l)).join('') + kpi(nf((gh.domains || {}).uncovered), 'unclassified') + '</div>' +
     '<details open><summary>The quartet: Python + Rust + COFFEE + Lean 4/mathlib</summary><div class="meta">Python orchestrates and writes receipts; Rust runs the numerical kernels; Lean 4 + mathlib states the contracts; COFFEE specifies material systems. Numerical certificates are not physical validation (PROPOSE-ONLY).</div>' +
@@ -145,10 +148,11 @@ function renderHUD(d) {
   $('#hud').querySelectorAll('[data-node]').forEach((b) => b.addEventListener('click', () => select(NODES.find((n) => n.g.key + ':' + n.id === b.dataset.node))));
 
   const st = [['GITHUB', gh.status, gh.fetched_at], ['HF', hf.status, hf.fetched_at], ['EDGE', cf.status, cf.fetched_at], ['PYPI', py.status, py.fetched_at], ['FLAGS', rd.status, rd.fetched_at]];
-  const allLive = st.every(([, s, t]) => s === 'ok' && ageMin(t) <= LIVE_MAX_MIN);
-  $('#status').innerHTML = (allLive ? '<span class="pill live">ALL SOURCES LIVE</span>' : '<span class="pill snap">' + st.filter(([, s, t]) => s === 'ok' && ageMin(t) <= LIVE_MAX_MIN).length + '/' + st.length + ' SOURCES LIVE</span>') +
-    st.map(([n, s, t]) => '<span class="pill ' + (s === 'ok' && ageMin(t) <= LIVE_MAX_MIN ? 'live' : s === 'ok' || s === 'snapshot' || s === 'partial' ? 'snap' : 'err') + '" title="' + esc(n + ' fetched ' + fmtT(t)) + '">' + n + '</span>').join('');
-  $('#prov').innerHTML = 'data.json generated ' + fmtT(d.generated_at) + ' by collect.py (' + d.collector_seconds + ' s)' + (d.github ? ' + collect_github.py (' + d.github.collector_seconds + ' s, fetched ' + fmtT(d.github.fetched_at) + ')' : '') + ' · schema ' + esc(d.schema) + ' · missing values show UNKNOWN; nothing is sampled or filled in · GitHub, Hub and PyPI counts are reported metrics, not signed receipts · Lambda = Conjecture 1 (advisory) · <a href="data.json">raw data.json</a>';
+  const sourceLive = (s, t) => !refreshError && isSourceLive(s, t);
+  const allLive = st.every(([, s, t]) => sourceLive(s, t));
+  $('#status').innerHTML = (refreshError ? '<span class="pill err">REFRESH UNAVAILABLE · LAST GOOD SNAPSHOT</span>' : '') + (allLive ? '<span class="pill live">ALL SOURCES LIVE</span>' : '<span class="pill snap">' + st.filter(([, s, t]) => sourceLive(s, t)).length + '/' + st.length + ' SOURCES LIVE</span>') +
+    st.map(([n, s, t]) => '<span class="pill ' + (sourceLive(s, t) ? 'live' : s === 'ok' || s === 'snapshot' || s === 'partial' ? 'snap' : 'err') + '" title="' + esc(n + ' fetched ' + fmtT(t)) + '">' + n + '</span>').join('');
+  $('#prov').innerHTML = 'data.json generated ' + fmtT(d.generated_at) + ' by ' + esc(d.collector || 'collector unreported') + ' (' + nf(d.collector_seconds) + ' s)' + (d.github ? ' · GitHub collector ' + esc(d.github.collector || 'unreported') + ' (' + nf(d.github.collector_seconds) + ' s, fetched ' + fmtT(d.github.fetched_at) + ')' : '') + ' · schema ' + esc(d.schema) + ' · missing values show UNKNOWN; nothing is sampled or filled in · GitHub, Hub and PyPI counts are reported metrics, not signed receipts · Lambda = Conjecture 1 (advisory) · <a href="data.json">raw data.json</a>';
 }
 function topList(keys, n) {
   const rows = NODES.filter((x) => keys.includes(x.g.key)).sort((a, b) => (b.metric || 0) - (a.metric || 0)).slice(0, n);
@@ -314,14 +318,50 @@ function buildLayers() {
 $('#modeBtn').addEventListener('click', () => setMode(view && view.kind === '3d' ? '2d' : '3d'));
 $('#q').addEventListener('change', (e) => { const q = e.target.value.trim().toLowerCase(); if (!q) return; const nd = NODES.find((n) => n.id.toLowerCase().includes(q)); if (nd) select(nd); });
 
-async function load(first) {
-  let d;
-  try { const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' }); d = await r.json(); } catch (e) { if (first) $('#status').innerHTML = '<span class="pill err">data.json UNAVAILABLE</span>'; return; }
-  if (DATA && d.generated_at === DATA.generated_at) { renderHUD(DATA); return; }
-  DATA = d; NODES = buildNodes(d); renderHUD(d);
-  if (first) { const params = new URLSearchParams(location.search); const want = params.get('mode') || (matchMedia('(max-width: 900px)').matches ? '2d' : '3d'); await setMode(want === '3d' && webglOK() ? '3d' : '2d'); }
-  else if (view) view.rebuild();
-}
+const poller = createSnapshotPoller({
+  async onData(d) {
+    const previous = { data: DATA, nodes: NODES, selected };
+    const nextNodes = buildNodes(d);
+    DATA = d;
+    NODES = nextNodes;
+    try {
+      if (!view) {
+        const params = new URLSearchParams(location.search);
+        const want = params.get('mode') || (matchMedia('(max-width: 900px)').matches ? '2d' : '3d');
+        await setMode(want === '3d' && webglOK() ? '3d' : '2d');
+      } else {
+        view.rebuild();
+      }
+      if (selected) select(NODES.find((n) => n.g.key === selected.g.key && n.id === selected.id) || null);
+    } catch (error) {
+      // A renderer failure must not expose an uncommitted candidate through
+      // search, node selection, geometry or a later mode change.
+      DATA = previous.data;
+      NODES = previous.nodes;
+      selected = previous.selected;
+      try { if (view) view.dispose(); } catch { /* hide the failed surface below */ }
+      view = null;
+      $('#gl').style.display = 'none';
+      $('#flat').replaceChildren();
+      $('#flat').hidden = true;
+      $('#labels').replaceChildren();
+      $('#tip').hidden = true;
+      $('#drawer').hidden = true;
+      if (DATA) {
+        await setMode('2d');
+        if (selected) select(selected);
+      }
+      throw error;
+    }
+  },
+  onState({ snapshot, error }) {
+    refreshError = error;
+    if (snapshot) renderHUD(snapshot);
+    else $('#status').innerHTML = '<span class="pill err">data.json UNAVAILABLE · retrying</span>';
+  },
+});
 buildLayers();
-load(true);
-setInterval(() => load(false), REFRESH_MS);
+poller.refresh();
+setInterval(() => poller.refresh(), REFRESH_MS);
+// Observation age advances even while transport is unavailable.
+setInterval(() => poller.tick(), 15000);
