@@ -319,6 +319,8 @@ def space_card(repo_id, audit, purpose=None):
 
 def build_card(kind, repo_id, audit, current_readme, purpose=None, meta_extra=None):
     """Return (readme_content, assets_dict, mode). mode: compose|append|skip-fresh."""
+    if type(kind) is not str or kind not in ('model', 'dataset', 'space'):
+        raise CardReadHold("CARD_REPOSITORY_KIND_INVALID")
     ts = now()
     if kind == 'model':
         fresh, assets = model_card(repo_id, audit, meta_extra)
