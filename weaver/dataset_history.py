@@ -63,31 +63,15 @@ def inspect(row, fetch=read):
         tagged = history[index]["id"]
         before = snapshot(parent)
         after = current if tagged == head else snapshot(tagged)
-        marker = PREFIX.match(after)
-        if not marker:
-            record["reason"] = "TAG_HEADER_DIFFERENT"
-            return record
-        tail = after[marker.end():]
-        if tail != before:
-            record["reason"] = "HISTORY_DIFF"
-            if tail == before.lstrip(b"\r\n"):
-                record["reason"] = "PREPEND_STRIPPED_BLANK_LINES"
-            elif tail.rstrip(b"\r\n") == before.rstrip(b"\r\n"):
-                record["reason"] = "PREPEND_CHANGED_FINAL_NEWLINE"
-            elif tail == before.replace(b"\r\n", b"\n"):
-                record["reason"] = "PREPEND_NORMALIZED_CRLF"
-            elif tail.lstrip(b"\r\n") == before:
-                record["reason"] = "PREPEND_ADDED_BLANK_LINES"
-            elif tail == before.strip() + b"\n":
-                record["reason"] = "PREPEND_STRIPPED_WHITESPACE"
-            return record
-        if not before.startswith(b"---\n"):
-            record["reason"] = "ORIGINAL_HEADER_NOT_FIRST"
+        if not before.startswith((b"---\n", b"---\r\n")):
+            record["reason"] = ("ORIGINAL_LEADING_WHITESPACE" if
+                                before.lstrip().startswith(b"---") else "ORIGINAL_HEADER_NOT_FIRST")
             return record
         try:
             _, evidence = candidate(repo, before, after, current)
         except ValueError as exc:
-            codes = {"ambiguous or duplicate field": "AMBIGUOUS_FIELD",
+            codes = {"historical change was not an exact prepend": "HISTORY_DIFF",
+                     "ambiguous or duplicate field": "AMBIGUOUS_FIELD",
                      "authored metadata changed": "METADATA_CHANGED",
                      "ambiguous header boundary": "BOUNDARY_REVIEW",
                      "original license requires review": "LICENSE_REVIEW",
