@@ -21,13 +21,16 @@ KEY = re.compile(rb"([a-zA-Z_][a-zA-Z0-9_-]*):(?:[ \t].*)?\Z")
 
 
 def _header(source):
-    if not source.startswith(b"---\n"):
+    eol = b"\r\n" if source.startswith(b"---\r\n") else b"\n"
+    if not source.startswith(b"---" + eol):
         raise ValueError("original header missing")
-    header, sep, body = source[4:].partition(b"\n---\n")
-    if (not sep or body.lstrip().startswith(b"---\n") or len(header) > 65536
-            or b"\r" in header or b"\t" in header):
+    raw, sep, body = source[3 + len(eol):].partition(eol + b"---" + eol)
+    header = raw.replace(eol, b"\n")
+    if (not sep or body.lstrip().startswith((b"---\n", b"---\r\n"))
+            or len(header) > 65536 or b"\r" in header or b"\t" in header
+            or header.replace(b"\n", eol) != raw):
         raise ValueError("ambiguous header boundary")
-    return header, body
+    return header, body, eol
 
 
 def _scan(header):
@@ -79,11 +82,12 @@ def candidate(repo: str, before: bytes, tagged: bytes, current: bytes):
         raise ValueError("historical change was not an exact prepend")
     if not current.startswith(prefix[0]):
         raise ValueError("classification changed")
-    old, _ = _header(before)
-    header, body = _header(current[prefix.end():])
-    if old != header:
+    old, _, old_eol = _header(before)
+    header, body, eol = _header(current[prefix.end():])
+    if (old, old_eol) != (header, eol):
         raise ValueError("authored metadata changed")
-    result = b"---\n" + _insert(header, prefix[1]) + b"\n---\n" + body
+    merged = _insert(header, prefix[1]).replace(b"\n", eol)
+    result = b"---" + eol + merged + eol + b"---" + eol + body
     report = {"repo": repo, "kind": "dataset", "status": "REVIEW_ONLY",
               "publication_authorized": False, "sha256": {}}
     for key, data in (("before", before), ("tagged", tagged), ("current", current),
