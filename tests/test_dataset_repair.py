@@ -29,6 +29,15 @@ class DatasetRepairTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.review(now=new)
 
+    def test_crlf_header_keeps_current_body_bytes(self):
+        old = ORIGINAL.replace(b"\n", b"\r\n")
+        result, _ = self.review(old=old, now=PREFIX + old + b"Later\n")
+        self.assertEqual(result, old.replace(b"- example", b"- szl-kind:corpus\r\n- example") + b"Later\n")
+        with self.assertRaises(ValueError):
+            self.review(old=old, now=PREFIX + ORIGINAL)
+        with self.assertRaises(ValueError):
+            self.review(old=old.replace(b"mit\r\n", b"mit\n"))
+
     def test_tag_layouts(self):
         for source, expected in (
             (b"", b"tags:\n- szl-kind:corpus\nlicense: mit"),
