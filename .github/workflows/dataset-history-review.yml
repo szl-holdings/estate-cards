@@ -1,0 +1,40 @@
+name: Public dataset history review
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "weaver/dataset_history.py"
+      - "weaver/dataset_repair.py"
+      - ".github/workflows/dataset-history-review.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dataset-history-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Test the history reader before public reads
+        run: python -B -m unittest discover -s tests -p 'test_dataset_*.py'
+      - name: Compare public datasets with their own immutable revisions
+        run: python -B -m weaver.dataset_history
+      - name: Retain review records without card bodies
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: public-dataset-review
+          path: dataset-review.json
+          if-no-files-found: error
+          retention-days: 14
