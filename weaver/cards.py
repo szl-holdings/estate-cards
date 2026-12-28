@@ -21,6 +21,7 @@ from weaver import source_guard
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD_MARK = '<!-- szl:showcase-card v1'
+CARD_SECTION_HEADING = '\n\n---\n\n## SZL estate showcase card\n\n'
 CARD_TIMESTAMP = re.compile(
     re.escape(CARD_MARK) + r' generated ([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z) '
 )
@@ -317,10 +318,37 @@ def space_card(repo_id, audit, purpose=None):
     return _data_or_space_card('space', repo_id, audit, purpose)
 
 
+def _check_front_matter(current_readme):
+    # Preserve the original bytes. Only inspect delimiters here; this renderer
+    # has no authority to choose metadata from competing historical headers.
+    # A separately reviewed repair must reconcile ambiguous front matter.
+    view = current_readme.removeprefix("\ufeff")
+    delimiter = re.compile(r"^---[ \t]*(?:\r?\n|\Z)", re.MULTILINE)
+    opening = delimiter.match(view)
+    if opening is None:
+        return
+    closing = delimiter.search(view, opening.end())
+    if closing is None:
+        raise CardReadHold("CARD_FRONT_MATTER_AMBIGUOUS")
+    remainder = view[closing.end():].lstrip()
+    # The normal managed separator may follow a header-only authored card.
+    # A second apparent header is otherwise ambiguous, so hold without editing.
+    if delimiter.match(remainder) and not (
+        remainder.startswith(CARD_SECTION_HEADING.lstrip())
+        and CARD_MARK in remainder
+    ):
+        raise CardReadHold("CARD_FRONT_MATTER_AMBIGUOUS")
+
+
 def build_card(kind, repo_id, audit, current_readme, purpose=None, meta_extra=None):
     """Return (readme_content, assets_dict, mode). mode: compose|append|skip-fresh."""
     if type(kind) is not str or kind not in ('model', 'dataset', 'space'):
         raise CardReadHold("CARD_REPOSITORY_KIND_INVALID")
+    if type(current_readme) is not str:
+        raise CardReadHold("CARD_SOURCE_TEXT_INVALID")
+    _check_front_matter(current_readme)
+    if CARD_SECTION_HEADING in current_readme and CARD_MARK not in current_readme:
+        raise ValueError("SOURCE_CARD_SECTION_UNBOUND")
     ts = now()
     if kind == 'model':
         fresh, assets = model_card(repo_id, audit, meta_extra)
@@ -329,14 +357,10 @@ def build_card(kind, repo_id, audit, current_readme, purpose=None, meta_extra=No
     else:
         fresh, assets = space_card(repo_id, audit, purpose)
     footer = _footer(kind, repo_id, ts)
-    if current_readme and len(current_readme.strip()) > 500 and CARD_MARK not in current_readme:
-        # curated README exists: append a clearly-marked showcase section, never delete
-        section = '\n\n---\n\n## SZL estate showcase card\n\n' + fresh + '\n' + footer
-        return current_readme + section, assets, 'append'
     if current_readme and CARD_MARK in current_readme:
         # Replace exactly one managed section. Never accumulate duplicates or
         # erase unmarked authored material under an unexpected marker shape.
-        heading = '\n\n---\n\n## SZL estate showcase card\n\n'
+        heading = CARD_SECTION_HEADING
         if current_readme.count(heading) != 1 or current_readme.count(CARD_MARK) != 1:
             raise ValueError('SOURCE_CARD_SECTION_UNBOUND')
         body_start = current_readme.index(heading) + len(heading)
@@ -352,10 +376,9 @@ def build_card(kind, repo_id, audit, current_readme, purpose=None, meta_extra=No
         suffix_start = marker_start + len(previous_footer)
         content = current_readme[:body_start] + fresh + '\n' + footer + current_readme[suffix_start:]
         return content, assets, 'replace-marked'
-    # no real README: compose fresh (preserve YAML front-matter if any)
-    fm = ''
-    if current_readme and current_readme.lstrip().startswith('---'):
-        parts = current_readme.split('---')
-        if len(parts) >= 3:
-            fm = '---' + parts[1] + '---\n\n'
-    return fm + fresh + '\n' + footer, assets, 'compose'
+    # All non-empty source text is authored evidence, regardless of length.
+    # Empty cards still get a managed section so the next refresh is deterministic.
+    if current_readme.strip():
+        return current_readme + CARD_SECTION_HEADING + fresh + '\n' + footer, assets, 'append'
+    prefix = current_readme + '<!-- SZL estate showcase root -->'
+    return prefix + CARD_SECTION_HEADING + fresh + '\n' + footer, assets, 'compose'
