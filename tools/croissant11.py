@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -159,6 +160,84 @@ def _latest_timestamp(doc: Dict[str, Any]) -> Optional[str]:
     return max(stamps) if stamps else None
 
 
+PROV_NAMESPACE = "http://www.w3.org/ns/prov#"
+SPLIT_URLS = {
+    "train": "cr:TrainingSplit",
+    "validation": "cr:ValidationSplit",
+    "test": "cr:TestSplit",
+    "heldout": "cr:TestSplit",
+    "sealed": "cr:TestSplit",
+}
+_REVISION_ID = re.compile(r"dataset:[A-Za-z0-9][A-Za-z0-9._/-]{0,119}@[0-9a-f]{40}\Z")
+
+
+def _apply_qualification(dataset: Dict[str, Any], row: Dict[str, Any]) -> List[str]:
+    """Add facts from one dataset-manifest row (weaver/dataset_manifest.py). Opt-in.
+
+    Writes only what the row records as MEASURED, VERIFIED or ATTESTED. Anything
+    else is returned as a note and left out of the metadata. The described file
+    must be one of the row's measured files, by SHA-256, or the build fails.
+    """
+    try:
+        identifier = row["id"] + "@" + row["revision"]
+        measured = row["measured"]
+        rights = row["rights"]
+        splits = row["splits"]
+        lineage = row["lineage"]
+        hashes = {item["sha256"] for item in measured["files"]}
+    except (KeyError, TypeError):
+        raise ValueError("qualification row is not a dataset-manifest row") from None
+    if not _REVISION_ID.fullmatch(identifier):
+        raise ValueError("qualification row has no immutable typed revision id")
+    if measured["status"] != "MEASURED" or dataset["distribution"]["sha256"] not in hashes:
+        raise ValueError("file bytes are not a measured file of the recorded revision")
+
+    notes: List[str] = []
+    dataset["@context"] = dict(CONTEXT, prov=PROV_NAMESPACE)
+    dataset["identifier"] = identifier
+
+    if rights["status"] == "ATTESTED":
+        if rights["license"] != dataset["license"]:
+            raise ValueError("licence differs from the attested rights record")
+        dataset["usageInfo"] = (
+            "Permitted uses (human-attested " + rights["attested_at"] + ", evidence sha256 "
+            + rights["evidence_sha256"] + "): " + ", ".join(sorted(rights["permitted_uses"]))
+        )
+    else:
+        notes.append("rights (" + rights["status"] + ", permitted uses not written)")
+
+    if splits["status"] == "VERIFIED":
+        if any(item.get("name") == "splits" for item in dataset.get("recordSet", [])):
+            raise ValueError("data file already has a record set named 'splits'")
+        dataset.setdefault("recordSet", []).append({
+            "@type": "cr:RecordSet",
+            "@id": "splits",
+            "name": "splits",
+            "dataType": "cr:Split",
+            "key": {"@id": "splits/name"},
+            "description": "split row counts and commitments (measured)",
+            "field": [
+                {"@type": "cr:Field", "@id": "splits/name", "name": "name", "dataType": "sc:Text"},
+                {"@type": "cr:Field", "@id": "splits/url", "name": "url", "dataType": "sc:URL"},
+                {"@type": "cr:Field", "@id": "splits/rows", "name": "rows", "dataType": "sc:Integer"},
+                {"@type": "cr:Field", "@id": "splits/commitment", "name": "commitment",
+                 "dataType": "sc:Text"},
+            ],
+            "data": [
+                {"splits/name": item["name"], "splits/url": SPLIT_URLS[item["role"]],
+                 "splits/rows": item["row_count"], "splits/commitment": item["commitment_sha256"]}
+                for item in sorted(splits["definitions"], key=lambda item: item["name"])
+            ],
+        })
+    else:
+        notes.append("splits (" + splits["status"] + ", not written)")
+
+    sources = sorted({source for step in lineage for source in step["inputs"]})
+    if sources:
+        dataset["prov:wasDerivedFrom"] = [{"@id": source} for source in sources]
+    return notes
+
+
 def build_croissant11(
     data_path: Path,
     name: str,
@@ -169,11 +248,17 @@ def build_croissant11(
     description_key: Optional[str] = None,
     description: Optional[str] = None,
     rai: Optional[Dict[str, Any]] = None,
+    qualification: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], List[str]]:
     """Build a Croissant 1.1 JSON-LD dict. Returns (metadata, missing_rai).
 
     Every measured fact comes from the file bytes; narrative strings come only
     from the caller-supplied arguments or keys of the file itself.
+
+    ``qualification`` is optional: one dataset-manifest row. Without it the
+    output is byte-identical to earlier versions. With it, the revision id,
+    verified splits, lineage sources and attested permitted uses are added, and
+    anything not verified is appended to the returned notes instead.
     """
     raw = data_path.read_bytes()
     try:
@@ -229,6 +314,8 @@ def build_croissant11(
             dataset["rai"] = allowed
     else:
         missing_rai = list(RAI_KEYS)
+    if qualification is not None:
+        missing_rai = missing_rai + _apply_qualification(dataset, qualification)
     return dataset, missing_rai
 
 
@@ -247,6 +334,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--source-url", default=None)
     parser.add_argument("--description-key", default=None)
     parser.add_argument("--rai-json", type=Path, default=None)
+    parser.add_argument("--qualification-json", type=Path, default=None,
+                        help="one dataset-manifest row (weaver/dataset_manifest.py)")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
 
@@ -255,6 +344,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         rai = json.loads(args.rai_json.read_text(encoding="utf-8"))
         if not isinstance(rai, dict):
             print("rai-json must be an object", file=sys.stderr)
+            return 2
+    qualification = None
+    if args.qualification_json is not None:
+        qualification = json.loads(args.qualification_json.read_text(encoding="utf-8"))
+        if not isinstance(qualification, dict):
+            print("qualification-json must be an object", file=sys.stderr)
             return 2
     try:
         dataset, missing_rai = build_croissant11(
@@ -266,6 +361,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             source_url=args.source_url,
             description_key=args.description_key,
             rai=rai,
+            qualification=qualification,
         )
     except ValueError as exc:
         print(f"FAIL-CLOSED: {exc}", file=sys.stderr)
@@ -279,7 +375,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         sys.stdout.buffer.write(payload)
     if missing_rai:
         print(
-            "missing_rai (NOT filled, never invented): " + ", ".join(missing_rai),
+            "missing (NOT filled, never invented): " + ", ".join(missing_rai),
             file=sys.stderr,
         )
     return 0
