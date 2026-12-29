@@ -30,7 +30,7 @@
   <ellipse cx="480" cy="300" rx="330" ry="88" fill="none" stroke="#ffb300" stroke-opacity="0.35" stroke-width="2"/>
   <ellipse cx="480" cy="300" rx="330" ry="88" fill="none" stroke="#ffb300" stroke-opacity="0.12" stroke-width="8" filter="url(#softGlow)"/>
 
-  <text x="480" y="42" text-anchor="middle" fill="#e8f4ff" font-size="26" font-weight="700" letter-spacing="6">THE GAUNTLET - 10 CHALLENGERS vs THE CHAMPION</text>
+  <text x="480" y="42" text-anchor="middle" fill="#e8f4ff" font-size="26" font-weight="700" letter-spacing="6">THE GAUNTLET - 11 CHALLENGERS vs THE CHAMPION</text>
   <text x="480" y="68" text-anchor="middle" fill="#8fa8c9" font-size="13" letter-spacing="2">governed-AI frontier ladder · locked gate overall 0.9322 · every rung receipted</text>
 
   <g filter="url(#glow)">
