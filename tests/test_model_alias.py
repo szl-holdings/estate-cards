@@ -31,5 +31,18 @@ class AliasTests(unittest.TestCase):
     def test_verifier_failure(self):
         def fail(*_): raise RuntimeError()
         self.assertEqual(candidate(fixture(),verify_public=fail,verify_alias=yes)["status"],"HOLD")
+    def test_canonical_latin_name(self):
+        x=fixture();x["display_alias"]="Sut\u2019i";r=candidate(x,verify_public=yes,verify_alias=yes)
+        self.assertEqual(r["card"]["display_alias"],"Sut\u2019i")
+    def test_accented_name(self):
+        x=fixture();x["display_alias"]="Caf\u00e9";self.assertEqual(candidate(x,verify_public=yes,verify_alias=yes)["status"],"PUBLIC_CARD_CANDIDATE")
+    def test_decomposed_rejected(self):
+        x=fixture();x["display_alias"]="Cafe\u0301";self.assertEqual(candidate(x,verify_public=yes,verify_alias=yes)["status"],"HOLD")
+    def test_bidi_control_rejected(self):
+        x=fixture();x["display_alias"]="Example\u202e1B";self.assertEqual(candidate(x,verify_public=yes,verify_alias=yes)["status"],"HOLD")
+    def test_non_latin_confusable_rejected(self):
+        x=fixture();x["display_alias"]="Ex\u0430mple";self.assertEqual(candidate(x,verify_public=yes,verify_alias=yes)["status"],"HOLD")
+    def test_long_slug_rejected(self):
+        x=fixture();x["alias_slug"]="a"*97;self.assertEqual(candidate(x,verify_public=yes,verify_alias=yes)["status"],"HOLD")
 if __name__ == "__main__":
     unittest.main()
