@@ -6,6 +6,8 @@ Browse the [public GitHub repository directory](docs/public-repositories.md) for
 
 [Public frontier showcase](docs/PUBLIC_SHOWCASE.md): dated public-only inventory, isometric evidence graphic, exact reproduction commands, and an organization-card candidate.
 
+[December 28 rollout checkpoint](docs/ROLLOUT_VERDICTS_20261228.md): merged source repairs, the measured historical Clipstral pilot, renderer follow-through, and the remaining evaluation gates.
+
 ![Counts of receipt files by family in the November 23, 2026 mesh listing](assets/org-mesh.svg)
 
 The bars count files in a historical directory listing. A receipt can record an attempt, a failure or a successful run. For an engineering review, compare the [capture](data/audit-20261123T044522Z.json) with the [graph generator](weaver/org_graphs.py). Run `python -m weaver.org_graphs` from the repository root to rebuild the profile assets offline from the checked-in audit.
