@@ -1,0 +1,599 @@
+{
+  "schema": "szl.estate-rollout-checkpoint/v1",
+  "checkpoint_date": "2026-12-28",
+  "timezone": "America/New_York",
+  "recorded_at": "2026-12-29T04:40:36Z",
+  "estate_cards_base": "e8f2dbbf45af3f2ca3f694e078dc72769bd8729a",
+  "scope": "Public source and bounded execution follow-through; no organization-wide completeness claim.",
+  "historical_evidence_recovered_byte_exact": true,
+  "historical_inference_rerun_on_followthrough": false,
+  "model_promotion_authorized": false,
+  "rollout": {
+    "holo": {
+      "state": "VERIFIED_PUBLICATION_AND_LIVE_BROWSER",
+      "canonical_repository": "szl-holdings/.github",
+      "pull_request": "https://github.com/szl-holdings/.github/pull/1195",
+      "historical_reviewed_head": "e35cbafcdae4dbb6af55382027a2d112f8abd58d",
+      "historical_readiness_withdrawn": true,
+      "current_source_publication": "MERGED_PROTECTED_MAIN",
+      "current_merge_commit": "7914a3c52c5dce57a48d1aa3c6ef9dca200c5ec3",
+      "current_hf_live_revision": "65d4d827c8ab6323a026fce9ff0adb8d86430c35",
+      "frontend_followthrough": "Protected source and correction merged, all 41 immutable and 40 runtime files passed publication readback, and the final actual-site Chromium acceptance passed 17/17. Earlier publication and browser failures remain preserved.",
+      "production_live_claim": true,
+      "renderer_source_sha256": {
+        "app.js": "b3b75266a48f58f8a5caf46020c911cfa5b35471c4c6b3b2a6771647a20438fc",
+        "style.css": "053fb36c3d5c1b3f796dee728ed8acd101c1dcbc12682137a3625127c476331a",
+        "snapshot.mjs": "0c620d0d52ba52cefde942dbc14714ba556b00f7d8809b093609019c9276ab74"
+      },
+      "browser_acceptance": {
+        "state": "PASS",
+        "checks": 34,
+        "observed_utc": "2026-12-29T03:26:28.259Z",
+        "backend": "Chromium WebGL2 using SwiftShader",
+        "synthetic_fixture": true,
+        "receipt_file_sha256": "8bcdb40031390aae12db77718fbc3b039417aca6792ccfb2d74c3a6af5cfee44",
+        "production_site_tested": false,
+        "application_resources_after_disposal": {
+          "buffers": 0,
+          "programs": 0,
+          "framebuffers": 0,
+          "renderbuffers": 0
+        },
+        "internal_placeholder_texture_note": "Final diagnostic removed strong tracking of textures and observers. After forced collection, live fallback texture wrappers stayed at 3/3/3 across three retired cycles and collected wrapper counts were 1/5/9. This measures JavaScript reachability only; native GPU-driver memory deallocation remains unmeasured.",
+        "placeholder_texture_gc": {
+          "observed_utc": "2026-12-29T03:27:15.727Z",
+          "retired_cycles": 3,
+          "live_weakrefs_after_forced_gc": [
+            3,
+            3,
+            3
+          ],
+          "collected_weakrefs": [
+            1,
+            5,
+            9
+          ],
+          "strong_tracking_removed": true,
+          "native_gpu_driver_memory_deallocation_measured": false,
+          "receipt_file_sha256": "76c6bff5b44c0286612b37ec79a66fc26810ea893f817b8ccde466d0e2294938"
+        }
+      },
+      "upstream_backport_validation": {
+        "base_commit": "e8f2dbbf45af3f2ca3f694e078dc72769bd8729a",
+        "base_tree": "b9c5c7a5c44f02f4273b2b5ac026bceb894e5467",
+        "javascript_tests": 28,
+        "python_tests": 41,
+        "diff_check": "PASS",
+        "test_sha256": "0ab8d1eeeedaac022c3b178c771712efbcf509614c14057b8d1513782071a05b",
+        "patch_sha256": "f16294dddc8d2690ec2e2e84d2bf051b3fd7de007ea8b18ef817858ccca8b53e",
+        "full_offline_admission": {
+          "python_version": "3.12.10",
+          "tests_passed": 173,
+          "exit_code": 0
+        },
+        "source_draft_pr_created": true,
+        "source_pr_url": "https://github.com/szl-holdings/estate-cards/pull/53",
+        "source_pr_head": "713f8a2b4467e612448819710c58099d757b0819",
+        "source_pr_tree": "1e6fbe4ae814e22fe0894babd48e10713563b4a2",
+        "source_pr_draft": true,
+        "source_pr_checks_passed": 8,
+        "source_pr_checks_total": 8,
+        "source_pr_merged": false,
+        "hf_publication_performed_by_source_pr": false,
+        "rollout_documentation_added_to_pr": true,
+        "source_pr_checks_scope": "Eight passing checks belong to the source-only 713f8a2b4467e612448819710c58099d757b0819 head. The documentation extension receives ordinary hosted checks on its own new head.",
+        "rollout_documentation_paths": [
+          "README.md",
+          "docs/ROLLOUT_VERDICTS_20261228.md",
+          "data/rollout-checkpoint-20261228.json"
+        ]
+      },
+      "current_merge_tree": "b402a38516e50f664b46f59fef04475f8f372405",
+      "merged_source_head": "e48db096c31d907462e66db2d9b7a92536582707",
+      "merged_at_utc": "2026-12-29T04:31:04Z",
+      "deployment_verified": true,
+      "merge_group_validation": {
+        "workflows_total": 21,
+        "workflows_successful": 21,
+        "observation": "Parent orchestrator verified all 21 corrective merge-queue workflows; exact signed merge commit and tree independently checked through GitHub API.",
+        "source_pull_request": 1201
+      },
+      "live_publication_validation": {
+        "state": "VERIFIED",
+        "checks_passed": 17,
+        "checks_total": 17,
+        "initial_publisher_run_id": 52445133847,
+        "initial_publisher_run_url": "https://github.com/szl-holdings/.github/actions/runs/52445133847",
+        "correction_status": "Corrective source 7914a3c52c5dce57a48d1aa3c6ef9dca200c5ec3 published and verified as HF65d4d827c8ab6323a026fce9ff0adb8d86430c35; final actual-browser acceptance passed 17/17.",
+        "final_runtime_bytes_verified": true,
+        "final_publication_outcome": "VERIFIED",
+        "observation": "Canonical publisher report and final real-browser receipt verified locally by SHA-256; protected merge and completed publisher run independently checked through GitHub API.",
+        "first_browser_observed_at_utc": "2026-12-29T04:02:21.598Z",
+        "first_browser_receipt_sha256": "7e30206f2a15203d74b2bde1c2f1b5af13343e29d1c62984d07b84b70a129260",
+        "initial_publication_attempt": {
+          "source_revision": "4ce8cad14a5dc467c4157b3813f008efa47a87f4",
+          "hf_commit": "1da95a511239f3b7aac3e58a5a4330b68f40709f",
+          "hf_commit_url": "https://huggingface.co/spaces/SZLHOLDINGS/README/commit/1da95a511239f3b7aac3e58a5a4330b68f40709f",
+          "state": "COMMIT_CREATED_UNVERIFIED",
+          "publisher_conclusion": "failure",
+          "run_id": 52445133847,
+          "job_id": 162237464441,
+          "job_completed_at_utc": "2026-12-29T04:09:34Z",
+          "immutable_files_match": false,
+          "runtime_file_checks_reached": false,
+          "immutable_attributes_mismatch": {
+            "path": ".gitattributes",
+            "expected_bytes": 141,
+            "observed_bytes": 194,
+            "expected_sha256": "a218a5dd199fd39190df65c10c3f5d520c71b2a9912bef80d66d6fd7b84c37b9",
+            "observed_sha256": "f27aac1203675e8c039a89e2d5117bf8a08157efefe2aa0383b29ed5b48c4d82",
+            "sole_added_line": "holo/preview.png filter=lfs diff=lfs merge=lfs -text\n",
+            "difference_bytes": 53,
+            "observation_utc": "2026-12-29T04:10:33.171415+00:00"
+          },
+          "final_deployment_verified": false
+        },
+        "initial_browser_failure": {
+          "checks_passed": 15,
+          "checks_total": 16,
+          "observed_at_utc": "2026-12-29T04:02:21.598Z",
+          "failed_check": "published frontend assets match the reviewed bytes",
+          "mismatch": "Served Holo HTML contains an exact social-metadata block not declared by the initial runtime manifest.",
+          "receipt_sha256": "7e30206f2a15203d74b2bde1c2f1b5af13343e29d1c62984d07b84b70a129260",
+          "publisher_failure_cause": false,
+          "synthetic_fixture": false
+        },
+        "corrective_source_change": {
+          "pull_request": "https://github.com/szl-holdings/.github/pull/1201",
+          "reviewed_head": "e48db096c31d907462e66db2d9b7a92536582707",
+          "tree": "b402a38516e50f664b46f59fef04475f8f372405",
+          "base": "4ce8cad14a5dc467c4157b3813f008efa47a87f4",
+          "initial_head": "5c577631abaec4a1f4b623299aaf00dc1295a5ce",
+          "initial_head_hosted_test_failure": "Expected runtime-policy literal still described bootstrap only; retained as a failed earlier correction attempt.",
+          "final_head_fix": "Updated the full expected runtime-policy literal and validators.",
+          "explicit_preview_lfs_rule_bytes": 53,
+          "html_bootstrap_transform_bytes": 101,
+          "html_social_transform_bytes": 482,
+          "immutable_exact_byte_verification_weakened": false,
+          "local_tests_passed": 370,
+          "hosted_publisher_tests": "PASS",
+          "hosted_repository_tests": "PASS",
+          "effect_receipt": {
+            "sha256": "6881e3ece6b38708dd6dd1bf4ca54964a639ee181b3e176043ef83e80b1979df",
+            "bytes": 961036,
+            "decision_digest": "sha256:0cff88bde4a0f8f36fe9d0bb3384742a16d0a66b156ad170e9f1c42cd20ccda5",
+            "verdict": "REVIEW_REQUIRED",
+            "workflow_allow": 70,
+            "workflow_deny": 0,
+            "unbound": 0,
+            "conflicts": 5,
+            "conflicts_unchanged_from_protected_base": true,
+            "deployment_verification_result": false
+          },
+          "protected_merge_confirmed": true,
+          "corrected_publisher_confirmed": true,
+          "corrected_live_browser_confirmed": true,
+          "merge_commit": "7914a3c52c5dce57a48d1aa3c6ef9dca200c5ec3",
+          "merged_at_utc": "2026-12-29T04:31:04Z",
+          "merge_signature_verified": true,
+          "merge_group_workflows_total": 21,
+          "merge_group_workflows_successful": 21
+        },
+        "corrected_publisher_queue_observation": {
+          "run_id": 52449294040,
+          "url": "https://github.com/szl-holdings/.github/actions/runs/52449294040",
+          "source_revision": "7914a3c52c5dce57a48d1aa3c6ef9dca200c5ec3",
+          "event": "push",
+          "created_at_utc": "2026-12-29T04:31:06Z",
+          "status_at_observation": "pending",
+          "conclusion_at_observation": null,
+          "older_scheduled_run": {
+            "run_id": 52448711815,
+            "url": "https://github.com/szl-holdings/.github/actions/runs/52448711815",
+            "source_revision": "4ce8cad14a5dc467c4157b3813f008efa47a87f4",
+            "event": "schedule",
+            "started_at_utc": "2026-12-29T04:26:35Z",
+            "status_at_observation": "in_progress",
+            "conclusion_at_observation": null
+          },
+          "observation": "GitHub Actions API readback; a queue-state observation, not a completed publication result."
+        },
+        "resolved_initial_mismatches": "First publisher stopped at the immutable .gitattributes mismatch caused by the automatic 53-byte preview LFS rule; the separate 15/16 browser check found an undeclared exact HTML social-metadata block.",
+        "older_scheduled_attempt": {
+          "run_id": 52448711815,
+          "url": "https://github.com/szl-holdings/.github/actions/runs/52448711815",
+          "job_id": 162249233725,
+          "source_revision": "4ce8cad14a5dc467c4157b3813f008efa47a87f4",
+          "started_at_utc": "2026-12-29T04:26:35Z",
+          "run_updated_at_utc": "2026-12-29T04:37:24Z",
+          "state": "COMMIT_CREATED_UNVERIFIED",
+          "conclusion": "failure",
+          "hf_commit": "320c0a925d1d66e989bc419ed14f813dd6229c51",
+          "immutable_files_passed": 41,
+          "immutable_files_total": 41,
+          "runtime_files_passed": 39,
+          "runtime_files_total": 40,
+          "runtime_failed_paths": [
+            "holo/index.html"
+          ],
+          "manifest_bookend_match": true,
+          "remote_file_set_match": true,
+          "report_sha256": "427474c1658c046c032a1053886bcd28706be59f978e8fedec8b195fa26e169c",
+          "distinct_from_initial_lfs_attributes_failure": true
+        },
+        "final_publisher": {
+          "state": "VERIFIED",
+          "run_id": 52449294040,
+          "run_url": "https://github.com/szl-holdings/.github/actions/runs/52449294040",
+          "job_id": 162253830673,
+          "run_attempt": 1,
+          "conclusion": "success",
+          "completed_at_utc": "2026-12-29T04:38:07Z",
+          "source_revision": "7914a3c52c5dce57a48d1aa3c6ef9dca200c5ec3",
+          "hf_commit": "65d4d827c8ab6323a026fce9ff0adb8d86430c35",
+          "hub_head": "65d4d827c8ab6323a026fce9ff0adb8d86430c35",
+          "immutable_files_passed": 41,
+          "immutable_files_total": 41,
+          "runtime_files_passed": 40,
+          "runtime_files_total": 40,
+          "immutable_files_match": true,
+          "runtime_files_match": true,
+          "manifest_bookend_match": true,
+          "remote_file_set_match": true,
+          "report_sha256": "2b020ca4bb684e823b5561e5172b9d786fc276154d3769679dd00e4e49cd767c",
+          "summary_sha256": "072e07e5739b8ea2618f5bb74ece6fe0125a14dca6eb4b05bb64e38e5557f1ff"
+        },
+        "final_live_browser": {
+          "state": "PASS",
+          "checks_passed": 17,
+          "checks_total": 17,
+          "observed_at_utc": "2026-12-29T04:39:15.793Z",
+          "live_url": "https://szlholdings-readme.static.hf.space/holo/index.html",
+          "source_revision": "7914a3c52c5dce57a48d1aa3c6ef9dca200c5ec3",
+          "hf_commit": "65d4d827c8ab6323a026fce9ff0adb8d86430c35",
+          "manifest_sha256": "15c06004a8f9090821104c5630eb7888f55b2558a9fd00e1d0c6cbe8ccbb5f41",
+          "receipt_sha256": "ed73b0399c8f0fcf7867554b57f58f1aabdec259a91e1b2962b9e3a5e84939ec",
+          "summary_sha256": "6f001c2e7ee567d91975d20d3c502b575eb1f05deaff2e9ef3be50d63cb0ac4d",
+          "data_sha256": "3e0ce287b8b91207cd3f91642b51c05ce6cae737b2e395fc39400ed275dc4f14",
+          "data_bytes": 337076,
+          "data_response_observed_at_utc": "2026-12-29T04:39:13.137Z",
+          "backend": "Chromium WebGL2 through SwiftShader",
+          "hardware_gpu_qualified": false,
+          "synthetic_fixture": false,
+          "clock_modified": false,
+          "data_replaced": false,
+          "site_writes": false,
+          "page_errors": 0,
+          "console_warnings": 0,
+          "request_blocks": 0,
+          "checks_scope": [
+            "Actual declared HTML normalization",
+            "Exact app, CSS, and snapshot bytes",
+            "Bound source and data",
+            "2D/3D visibility and hit testing",
+            "Pinned Three.js 0.170 modules",
+            "Native tab hide/show",
+            "One active animation chain",
+            "Zero renderer lifecycle counts on return to 2D"
+          ],
+          "long_duration_reliability_qualified": false
+        }
+      },
+      "public_inventory_observations": [
+        {
+          "scope": "HISTORICAL_SCREENING_BASELINE",
+          "hf_fetched_at_utc": "2026-12-26T23:42:08Z",
+          "data_generated_at_utc": "2026-12-26T23:42:08Z",
+          "counts": {
+            "models": 123,
+            "datasets": 161,
+            "spaces": 91,
+            "kernels": 14
+          },
+          "all_hf_groups_complete": true,
+          "data_sha256": "9415725b0fe101a387853f19547b8936af9f95f86439243e6802738055e8b0b5",
+          "source_url": "https://github.com/szl-holdings/.github/blob/e35cbafcdae4dbb6af55382027a2d112f8abd58d/huggingface/org-card/holo/data.json",
+          "used_for_historical_161_dataset_screening": true
+        },
+        {
+          "scope": "FIRST_LIVE_PUBLICATION_CONTRACT_FIX_PENDING",
+          "hf_fetched_at_utc": "2026-12-29T03:59:25Z",
+          "data_generated_at_utc": "2026-12-29T03:59:25Z",
+          "browser_observed_at_utc": "2026-12-29T04:02:21.598Z",
+          "data_response_observed_at_utc": "2026-12-29T04:02:19.269Z",
+          "counts": {
+            "models": 123,
+            "datasets": 155,
+            "spaces": 90,
+            "kernels": 14
+          },
+          "all_hf_groups_complete": true,
+          "data_sha256": "fa7f9ad98229bac76a58cf5b6efa07662447c7ef9b77cd50629507a86b6858da",
+          "rendered_nodes": 617,
+          "live_sources": 4,
+          "sources_total": 5,
+          "cloudflare_status": "snapshot",
+          "cloudflare_fetched_at_utc": "2026-12-15T03:49:46Z",
+          "source_url": "https://szlholdings-readme.static.hf.space/holo/index.html",
+          "live_receipt_sha256": "7e30206f2a15203d74b2bde1c2f1b5af13343e29d1c62984d07b84b70a129260",
+          "final_deployment_verified": false
+        },
+        {
+          "scope": "CORRECTED_VERIFIED_PUBLICATION",
+          "hf_fetched_at_utc": "2026-12-29T04:37:51Z",
+          "data_generated_at_utc": "2026-12-29T04:37:51Z",
+          "data_generation_finished_at_utc": "2026-12-29T04:37:56Z",
+          "browser_observed_at_utc": "2026-12-29T04:39:15.793Z",
+          "data_response_observed_at_utc": "2026-12-29T04:39:13.137Z",
+          "counts": {
+            "models": 123,
+            "datasets": 155,
+            "spaces": 90,
+            "kernels": 14
+          },
+          "all_hf_groups_complete": true,
+          "github_public_inventory": {
+            "public_count": 352,
+            "public_active": 204,
+            "public_archived": 148,
+            "inventory_complete": true,
+            "fetched_at_utc": "2026-12-29T04:37:56Z"
+          },
+          "data_sha256": "3e0ce287b8b91207cd3f91642b51c05ce6cae737b2e395fc39400ed275dc4f14",
+          "data_bytes": 337076,
+          "rendered_2d_nodes": 617,
+          "live_sources": 4,
+          "sources_total": 5,
+          "cloudflare_status": "snapshot",
+          "cloudflare_fetched_at_utc": "2026-12-15T03:49:46Z",
+          "platform_feature_flags_status": "unavailable",
+          "source_url": "https://huggingface.co/spaces/SZLHOLDINGS/README/resolve/65d4d827c8ab6323a026fce9ff0adb8d86430c35/holo/data.json",
+          "hf_commit": "65d4d827c8ab6323a026fce9ff0adb8d86430c35",
+          "live_receipt_sha256": "ed73b0399c8f0fcf7867554b57f58f1aabdec259a91e1b2962b9e3a5e84939ec",
+          "final_deployment_verified": true
+        }
+      ],
+      "initial_source_merge": {
+        "pull_request": "https://github.com/szl-holdings/.github/pull/1195",
+        "merge_commit": "4ce8cad14a5dc467c4157b3813f008efa47a87f4",
+        "tree": "4c5fd2e1b794a6b5f0184165000dd0956b10618a",
+        "reviewed_head": "ad5be7405100adeb6f6e437d61db857a1387bfbc",
+        "merged_at_utc": "2026-12-29T03:58:54Z",
+        "merge_group_workflows_total": 21,
+        "merge_group_workflows_successful": 21
+      },
+      "current_source_pull_request": "https://github.com/szl-holdings/.github/pull/1201",
+      "current_merge_signature_verified": true,
+      "production_live_claim_scope": "Exact source-bound Holo publication and bounded actual-site browser acceptance at the recorded times; not model promotion or organization-wide readiness."
+    },
+    "clipstral_backend": {
+      "state": "MERGED_SOURCE_WITH_HISTORICAL_CPU_EVIDENCE",
+      "repository": "szl-holdings/szl-retrieval-bench",
+      "pull_request": "https://github.com/szl-holdings/szl-retrieval-bench/pull/58",
+      "tested_head": "f7165e76828de6be9a9a07c709b111ae2c94dd9b",
+      "merge_commit": "995a36e6f5b64b74f1bb7ebd889716f274c63b14",
+      "model": {
+        "dimensions": 1024,
+        "repo_id": "mistralai/Mistral-Multimodal-Embed-1B",
+        "revision": "bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff"
+      },
+      "admission": "Exact pinned local checkpoint bytes and reviewed local implementation; trust_remote_code false.",
+      "historical_source_validation": {
+        "new_tests": 64,
+        "suite_tests": 431,
+        "subtests": 94,
+        "tiny_random_weight_cpu_forward": "PASS"
+      },
+      "full_checkpoint_functional_smoke": {
+        "state": "PASS",
+        "started_utc": "2026-12-26T23:55:00.841135+00:00",
+        "finished_utc": "2026-12-26T23:55:55.054821+00:00",
+        "receipt_file_sha256": "a49324cf5fe1949c4ced17b78208f1121d6994bcad41563768e32fb598c5489c",
+        "elapsed_seconds": 54.2137,
+        "text_rows": 2,
+        "synthetic_image_rows": 1,
+        "dimensions": 1024,
+        "retrieval_quality_measured": false,
+        "independent_inference_attestation": false
+      }
+    },
+    "clipstral_historical_cohort_pilot": {
+      "state": "MEASURED_SINGLE_MODEL_LOCAL_PILOT",
+      "scope": "one_model_evaluation_only_historical_public_cohort",
+      "source_repository": "szl-holdings/a11oy",
+      "source_revision": "840e33c8180c322381197fa35b98b0e86a28a27e",
+      "source_url": "https://github.com/szl-holdings/a11oy/tree/840e33c8180c322381197fa35b98b0e86a28a27e/research/brain-evidence-admission",
+      "model": {
+        "dimensions": 1024,
+        "repo_id": "mistralai/Mistral-Multimodal-Embed-1B",
+        "revision": "bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff"
+      },
+      "documents": 5,
+      "queries": 15,
+      "positive_queries": 10,
+      "abstention_queries": 5,
+      "adjudicators": 1,
+      "k": 3,
+      "preregistered_utc": "2026-12-27T00:23:39.701446+00:00",
+      "started_utc": "2026-12-27T00:23:57.448762+00:00",
+      "inference_started_utc": "2026-12-27T00:24:10.435327+00:00",
+      "finished_utc": "2026-12-27T00:24:14.568543+00:00",
+      "original_texts_and_labels_preserved": true,
+      "source_files_verified": 21,
+      "declared_license": "Apache-2.0",
+      "training_eligible": false,
+      "model_inference_executed_historically": true,
+      "embedding_count": 20,
+      "native_dimensions": 1024,
+      "metrics_on_positive_queries_only": {
+        "P@3": 0.3333,
+        "R_precision": 0.9,
+        "map": 0.95,
+        "mrr": 0.95,
+        "ndcg@3": 0.9631,
+        "recall@3": 1.0
+      },
+      "positive_query_not_rank1": {
+        "query_id": "Q03",
+        "gold_document": "formula:F10",
+        "rank": 2,
+        "top1_document": "repo:szl-lake"
+      },
+      "all_abstention_diagnostics_preserved": true,
+      "refusal_threshold": null,
+      "refusal_accuracy": null,
+      "refusal_pass_claimed": false,
+      "elapsed_seconds": 17.119929,
+      "inference_seconds": 4.096059,
+      "cpu_threads": 4,
+      "gpu_used": false,
+      "provider_job_created": false,
+      "new_download_during_pilot": false,
+      "independent_vector_metrics_replay": "PASS",
+      "authentication": "UNSIGNED_HONEST",
+      "inference_authenticity_independently_attested": false,
+      "external_validity": "NOT_ESTABLISHED",
+      "two_model_comparison": false,
+      "model_promotion_authorized": false,
+      "receipt_file_sha256": "1d0adcb63f1f86d1c2da3e44f8dce10a1b05a05253df8c95b0a545d59518abce",
+      "receipt_content_sha256": "2714ef275de7b9f3900da41188498d463ca29e77aceced430a14d8897661c243",
+      "protocol_file_sha256": "bf848d2a22eab245528ae4133b6406250fe2c50f0c69078a416a27aec90decc6",
+      "protocol_content_sha256": "b55f8b667662a8c3c2ad74b13bbb81cd3aee09d2f68f21f9a2ce3ffcc0809553",
+      "corpus_source_sha256": "1ecbdfe79f16963e3edbce990160e19938785ca40b3dfe0a82968d003781b1ff",
+      "original_qrels_sha256": "e6fb9b6b7fba08b8107e92289eb11b647e88013bb56b2311e7fefdd09b4962eb",
+      "embedding_files_sha256": {
+        "corpus-embeddings.json": "81ebd01dd6e08abdcd306804ad687c99a1450d095d2b02159369d4d41823140b",
+        "query-embeddings.json": "dfddd852f458dccfa3f6db7da27f7aa926af72280ee1494dba2414083f033808"
+      }
+    },
+    "clipstral_ovis_comparison": {
+      "state": "BLOCKED_NO_TWO_MODEL_RESULT",
+      "ovis_model": {
+        "repo_id": "ATH-MaaS/Ovis-Omni-Embedding-3B",
+        "revision": "08547b8479edc10edc9878597438ebd076f74dff",
+        "dimensions": 2048
+      },
+      "ovis_policy_state": "EVALUATION_HOLD",
+      "ovis_executed": false,
+      "two_model_metrics": null,
+      "cohort_exists": true,
+      "historical_a11oy_cohort_bound_for_clipstral_pilot": true,
+      "comparison_cohort_protocol_bound": false,
+      "admitted_ovis_worker_route_established": false,
+      "route_observations_scope": "Inspected host and referenced source as of original assessment; no global endpoint absence claim.",
+      "blocking_contracts": [
+        "The supplied two-model runner requires positive qrels for every query and caps the corpus at 512; original abstention cases cannot be silently dropped or relabeled.",
+        "No compatible Ovis embeddings or current admitted worker image/route and current execution admission were established.",
+        "The inspected Ovis runtime did not meet the pinned dependency and processor inventory contract; no extra Ovis weights were downloaded."
+      ],
+      "source_url": "https://github.com/szl-holdings/platform/blob/ca298c3d6bd8c56b047d65c265f670ee0ba5475c/docs/aef/ovis-omni-evaluation.md",
+      "offline_handoff_runner_sha256": "479d87bceeb5fef2ccc08ec13a0005f633af2d757fc1a70331d56f3eef09e2ff",
+      "regression_tests_passed": 10,
+      "followup_scheduled": false,
+      "model_promotion_authorized": false
+    },
+    "hatun_http_client": {
+      "state": "MERGED_SOURCE_REMOTE_INTEGRATION_UNMEASURED",
+      "repository": "szl-holdings/hatun-mcp",
+      "pull_request": "https://github.com/szl-holdings/hatun-mcp/pull/249",
+      "tested_head": "61eecb09e54d526e54e2f1ea4d895318555668ea",
+      "merge_commit": "8153a6aac9ea0dd758e54d1cbe04b5b9615055cd",
+      "historical_client_tests_per_environment": 13,
+      "historical_hosted_tests": 547,
+      "historical_hosted_subtests": 322,
+      "remote_tool_call_observed": false,
+      "remote_runtime_admitted_origin_established": false,
+      "receipt_signature_verified": false
+    },
+    "mistral_native_hatun_and_glm54": {
+      "state": "HOLD_ACCESS",
+      "live_evaluation_run": false,
+      "native_agent_model": "mistral-large-4",
+      "glm_model": "zai-glm-5-4",
+      "prepared_offline_tests_passed": 17,
+      "prepared_cases": 2,
+      "prepared_generation_ceiling_usd": 1.0,
+      "generated_answers": null,
+      "metrics": null,
+      "observed_cost_usd": null,
+      "blocked_on": [
+        "Existing authorized native provider credential and entitlement",
+        "Admitted Hatun transport and credential channel",
+        "Existing billing guard and exact token-count/usage admission"
+      ],
+      "ollama_alias_availability_does_not_establish_native_provider_entitlement": true,
+      "model_promotion_authorized": false,
+      "prepared_generation_ceiling_scope": "Prepared execution bound only; not an observed account budget or user-stated spending authorization."
+    }
+  },
+  "ollama_coding_contributions": {
+    "nemotron_comparison_historical": {
+      "alias": "nemotron-3.5-super:cloud",
+      "state": "ADOPTED_UNCHANGED_AFTER_EXECUTABLE_VALIDATION",
+      "accepted_methods": [
+        "test_stale_text_binding_is_blocked",
+        "test_zero_vector_is_blocked",
+        "test_qrels_query_mismatch_is_blocked"
+      ],
+      "accepted_methods_sha256": "3ed931ca7e13664076fbac1aed69e8128f832f103adff0b7d01d2505d9d5f596",
+      "before_fix_failures": 3,
+      "after_fix_passed": 3,
+      "final_runner_distinct_tests_passed": 10,
+      "receipt_file_sha256": "52a2b45f4d2c5bc54ee4b8d46b2ebbeca4d7d083eb9a2595b4f73916b4a5d308",
+      "scope": "Standalone offline handoff regressions; not part of merged PR 58."
+    },
+    "nemotron_renderer_followthrough": {
+      "alias": "nemotron-3.5-super:cloud",
+      "state": "ACCEPTED_AFTER_EXECUTABLE_VALIDATION",
+      "symbol": "completeMetric",
+      "request_sha256": "af30186e69c7e7aa6c2bbeb76631535aa2096d8684e94098795cb32d659960ee",
+      "generated_final_content_sha256": "2134ce36d20154baf58904d18f6ae1b734233bdcfd57d603c44307a17036e06b",
+      "accepted_unchanged": true,
+      "independent_tests_passed": 7,
+      "independent_tests_failed": 0,
+      "rejected_raf_candidates": 2,
+      "receipt_file_sha256": "3b8825885cf495d78241baf6bdcae60068f570aa43a8bc7c6265e0b69c977322",
+      "scope": "Finite aggregate totals only when all source inventories are explicitly complete and successful.",
+      "saved_helper_file_sha256": "4223f191d8e364f91771f7e546cc38b8ef67ec40c6e4df7f7e9d68a7c1d92762",
+      "saved_helper_bytes": 685,
+      "raw_final_content_bytes": 684,
+      "normalization": "Exactly one terminal LF byte appended; every preceding byte is unchanged model final content."
+    },
+    "kimi_renderer_followthrough": {
+      "alias": "kimi-k3.1-pro:cloud",
+      "state": "TWO_TESTS_ACCEPTED_UNCHANGED_AFTER_VALIDATION",
+      "started_utc": "2026-12-29T03:20:04.048567+00:00",
+      "request_sha256": "3e3c59fa3094b738cf28faa8cf84e28282545cfafb209234067f2643ba5418fa",
+      "generated_final_content_sha256": "a016bd8deb8a2d8b821a9ce0cbfee75e26c4e54fdb064f3fc15b7d355ebcf95e",
+      "receipt_file_sha256": "c8a4717e176fbe27e1e9a2d93fe2d22903c38988f6c69f6332cd1d8c47ad6713",
+      "accepted_tests": [
+        {
+          "name": "duplicate visibility events keep a single frame chain",
+          "body_sha256": "8be631f70f8d01d68ad947a36246e7580492027edbd2251c563a66729145b207"
+        },
+        {
+          "name": "saved callback is inert after disposal",
+          "body_sha256": "01cb4e485ab6d33f1eb66c8a735ce197a4ed52e1cfe61b69e81a0fae9dd4564e"
+        }
+      ],
+      "rejected_candidate_count": 1,
+      "canonical_javascript_suite_passed": 28,
+      "retained_output": "Final content only; no private reasoning retained."
+    }
+  },
+  "january_5_recheck": {
+    "scope": [
+      "Official Crashtral weights",
+      "GLM-5.4 open weights",
+      "Managed Agents general availability"
+    ],
+    "ovis_comparison_included": false,
+    "new_evaluation_or_production_admission_granted": false
+  },
+  "limitations": [
+    "No organization-wide zero-gap claim.",
+    "Local unsigned records are not independent inference attestation.",
+    "Small historical cohort results do not establish benchmark leadership or refusal quality.",
+    "Source changes and passing tests do not alone prove a deployed remote service."
+  ]
+}
