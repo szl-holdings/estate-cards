@@ -10,7 +10,7 @@ which had no GitHub repo before. It lives in szl-holdings/estate-cards so no new
         holo/collect.py, collect_github.py, render_counts.py, refresh.sh, pypi_org_seed.json
       datasets/
         szl-second-brain-holo-card/        live files at d3bbf7a9 (signed manifest re-issue still open: needs the signing-key holder)
-        szl-frontier-receipts-holo/        reconciled with live 6515001e; README.md and graphs/gauntlet_holo.svg corrected here, not yet published
+        szl-frontier-receipts-holo/        live files at 4944a5a8 (published from estate-cards b52f188f, #54)
     scripts/hf_sync.py                     GitHub -> HF sync; dry run by default; parent_commit on every write
 
 ## Not installed yet
